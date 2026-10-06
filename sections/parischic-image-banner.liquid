@@ -1,0 +1,291 @@
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+
+<div class="parischic-image-banner color-{{ section.settings.color_scheme }} gradient" id="parischic-banner-{{section.id}}">
+  <div class="page-width">
+    {% if section.settings.title != blank %}
+      <div class="center">
+        <h2 class="title inline-richtext {{ section.settings.heading_size }}">
+          {{ section.settings.title }}
+        </h2>
+        {% if section.settings.description != blank %}
+          <div class="rte">{{ section.settings.description }}</div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="parischic-image-banner__grid">
+      {% for block in section.blocks %}
+        <div class="parischic-image-banner__item" {{ block.shopify_attributes }}>
+          <div class="parischic-image-banner__card">
+            {% if block.settings.image != blank %}
+              <div class="parischic-image-banner__image">
+                <img
+                  src="{{ block.settings.image | img_url: '600x' }}"
+                  alt="{{ block.settings.title | escape }}"
+                  loading="lazy"
+                  width="{{ block.settings.image.width }}"
+                  height="{{ block.settings.image.height }}"
+                >
+              </div>
+            {% else %}
+              <div class="parischic-image-banner__placeholder">
+                {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              </div>
+            {% endif %}
+            <div class="parischic-image-banner__content">
+              {% if block.settings.subtitle != blank %}
+                <p class="parischic-image-banner__subtitle">{{ block.settings.subtitle }}</p>
+              {% endif %}
+              {% if block.settings.title != blank %}
+                <h3 class="parischic-image-banner__title">{{ block.settings.title }}</h3>
+              {% endif %}
+              {% if block.settings.description != blank %}
+                <div class="parischic-image-banner__description rte">{{ block.settings.description }}</div>
+              {% endif %}
+              {% if block.settings.button_label != blank %}
+                <a href="{{ block.settings.button_link | default: '#' }}" class="button">
+                  {{ block.settings.button_label }}
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<style>
+  #parischic-banner-{{section.id}} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  .parischic-image-banner__grid {
+    display: grid;
+    grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr);
+    gap: {{ section.settings.grid_gap }}px;
+    margin-top: 24px;
+  }
+  .parischic-image-banner__card {
+    position: relative;
+    overflow: hidden;
+    border-radius: {{ section.settings.border_radius }}px;
+  }
+  .parischic-image-banner__image {
+    aspect-ratio: {{ section.settings.image_ratio }};
+  }
+  .parischic-image-banner__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .parischic-image-banner__placeholder svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .parischic-image-banner__placeholder {
+    aspect-ratio: {{ section.settings.image_ratio }};
+    background: #f0f0f0;
+  }
+  .parischic-image-banner__content {
+    padding: 16px;
+    text-align: {{ section.settings.text_alignment }};
+  }
+  .parischic-image-banner__subtitle {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #a4161a;
+    margin: 0 0 6px;
+  }
+  .parischic-image-banner__title {
+    font-family: var(--font-heading-family);
+    font-size: 18px;
+    font-weight: 600;
+    color: #0a1128;
+    margin: 0 0 8px;
+  }
+  .parischic-image-banner__description {
+    font-size: 14px;
+    color: #666;
+    margin: 0 0 12px;
+  }
+  @media (max-width: 749px) {
+    .parischic-image-banner__grid {
+      grid-template-columns: repeat({{ section.settings.columns_mobile }}, 1fr);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Paris Chic Image Banner",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        { "value": "h2", "label": "Small" },
+        { "value": "h1", "label": "Medium" },
+        { "value": "h0", "label": "Large" }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns desktop",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns mobile",
+      "options": [
+        { "value": "1", "label": "1 column" },
+        { "value": "2", "label": "2 columns" }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "options": [
+        { "value": "1/1", "label": "Square" },
+        { "value": "3/4", "label": "Portrait" },
+        { "value": "4/3", "label": "Landscape" },
+        { "value": "16/9", "label": "Wide" }
+      ],
+      "default": "3/4"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "Gap",
+      "min": 0,
+      "max": 40,
+      "step": 4,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 40,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 36,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 36,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "banner_item",
+      "name": "Banner Item",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Category"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Paris Chic Image Banner",
+      "blocks": [
+        { "type": "banner_item" },
+        { "type": "banner_item" },
+        { "type": "banner_item" }
+      ]
+    }
+  ]
+}
+{% endschema %}

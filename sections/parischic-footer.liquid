@@ -1,0 +1,445 @@
+<style>
+  .footer-parischic {
+    background: #0a1128;
+    color: #f8f5f2;
+    font-family: var(--font-body-family);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .footer-parischic .page-width {
+    max-width: 1370px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  .footer-parischic-top {
+    padding: 60px 0 40px;
+  }
+  .footer-parischic-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+    gap: 40px;
+  }
+  .footer-parischic-brand .footer-logo {
+    max-width: 180px;
+    margin-bottom: 18px;
+    display: block;
+  }
+  .footer-parischic-brand .footer-logo img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .footer-parischic-brand p {
+    font-size: 13px;
+    color: rgba(248, 245, 242, 0.7);
+    margin: 0 0 20px;
+    line-height: 1.8;
+  }
+  .footer-parischic-social {
+    display: flex;
+    gap: 10px;
+  }
+  .footer-parischic-social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(23, 195, 178, 0.15);
+    color: #17c3b2;
+    transition: all 0.3s;
+  }
+  .footer-parischic-social a:hover {
+    background: #17c3b2;
+    color: #0a1128;
+  }
+  .footer-parischic-social svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+  }
+  .footer-parischic h3 {
+    font-family: var(--font-heading-family);
+    font-size: 16px;
+    font-weight: 700;
+    color: #f8f5f2;
+    margin: 0 0 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .footer-parischic-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .footer-parischic-links li {
+    margin-bottom: 8px;
+  }
+  .footer-parischic-links a {
+    color: rgba(248, 245, 242, 0.7);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.3s;
+  }
+  .footer-parischic-links a:hover {
+    color: #17c3b2;
+  }
+  .footer-parischic-newsletter p {
+    font-size: 13px;
+    color: rgba(248, 245, 242, 0.7);
+    margin: 0 0 18px;
+    line-height: 1.8;
+  }
+  .footer-parischic-newsletter-form {
+    display: flex;
+    border-bottom: 1px solid rgba(248, 245, 242, 0.3);
+    margin-bottom: 20px;
+  }
+  .footer-parischic-newsletter-form input {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 12px 0;
+    color: #f8f5f2;
+    font-family: var(--font-body-family);
+    font-size: 13px;
+    outline: none;
+  }
+  .footer-parischic-newsletter-form input::placeholder {
+    color: rgba(248, 245, 242, 0.4);
+  }
+  .footer-parischic-newsletter-form button {
+    background: none;
+    border: none;
+    color: #17c3b2;
+    font-family: var(--font-heading-family);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    padding: 12px 0 12px 15px;
+    transition: color 0.3s;
+  }
+  .footer-parischic-newsletter-form button:hover {
+    color: #f8f5f2;
+  }
+  .footer-parischic-trust {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .footer-parischic-trust span {
+    font-size: 11px;
+    color: rgba(248, 245, 242, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .footer-parischic-trust svg {
+    width: 14px;
+    height: 14px;
+    fill: #17c3b2;
+  }
+  .footer-parischic-bottom {
+    border-top: 1px solid rgba(248, 245, 242, 0.1);
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  .footer-parischic-copyright {
+    font-size: 12px;
+    color: rgba(248, 245, 242, 0.5);
+  }
+  .footer-parischic-copyright a {
+    color: #17c3b2;
+    text-decoration: none;
+  }
+  .footer-parischic-payments {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .footer-parischic-payments svg {
+    width: 36px;
+    height: auto;
+  }
+  @media (max-width: 1024px) {
+    .footer-parischic-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .footer-parischic-brand {
+      grid-column: 1 / -1;
+    }
+    .footer-parischic-newsletter {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 640px) {
+    .footer-parischic-grid {
+      grid-template-columns: 1fr;
+    }
+    .footer-parischic-bottom {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>
+
+<footer class="footer-parischic">
+  <div class="page-width">
+    <div class="footer-parischic-top">
+      <div class="footer-parischic-grid">
+        <div class="footer-parischic-brand">
+          {% if section.settings.logo != blank %}
+            <a href="{{ routes.root_url }}" class="footer-logo">
+              <img src="{{ section.settings.logo | img_url: '360x' }}" alt="{{ shop.name }}" loading="lazy" width="{{ section.settings.logo.width }}" height="{{ section.settings.logo.height }}">
+            </a>
+          {% else %}
+            <h2 class="footer-logo" style="font-family: var(--font-heading-family); font-size: 24px; color: #f8f5f2; margin: 0 0 18px;">{{ shop.name }}</h2>
+          {% endif %}
+          <p>{{ section.settings.brand_description }}</p>
+          <div class="footer-parischic-social">
+            {% if settings.social_instagram_link != blank %}
+              <a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener" aria-label="Instagram">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+              </a>
+            {% endif %}
+            {% if settings.social_tiktok_link != blank %}
+              <a href="{{ settings.social_tiktok_link }}" target="_blank" rel="noopener" aria-label="TikTok">
+                <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+              </a>
+            {% endif %}
+            {% if settings.social_facebook_link != blank %}
+              <a href="{{ settings.social_facebook_link }}" target="_blank" rel="noopener" aria-label="Facebook">
+                <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              </a>
+            {% endif %}
+            {% if settings.social_pinterest_link != blank %}
+              <a href="{{ settings.social_pinterest_link }}" target="_blank" rel="noopener" aria-label="Pinterest">
+                <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+              </a>
+            {% endif %}
+            {% if settings.social_youtube_link != blank %}
+              <a href="{{ settings.social_youtube_link }}" target="_blank" rel="noopener" aria-label="YouTube">
+                <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              </a>
+            {% endif %}
+          </div>
+        </div>
+
+        {% for block in section.blocks %}
+          {% if block.type == 'link_list' %}
+            <div>
+              <h3>{{ block.settings.heading }}</h3>
+              <ul class="footer-parischic-links">
+                {% for link in linklists[block.settings.menu].links %}
+                  <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+        {% endfor %}
+
+        <div class="footer-parischic-newsletter">
+          <h3>{{ section.settings.newsletter_heading }}</h3>
+          <p>{{ section.settings.newsletter_description }}</p>
+          <form method="post" action="/contact#contact_form" accept-charset="UTF-8" class="footer-parischic-newsletter-form">
+            <input type="hidden" name="form_type" value="customer">
+            <input type="hidden" name="utf8" value="✓">
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <input type="email" name="contact[email]" placeholder="{{ section.settings.newsletter_placeholder }}" required>
+            <button type="submit">{{ section.settings.newsletter_button }}</button>
+          </form>
+          <div class="footer-parischic-trust">
+            <span>
+              <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              Secure Checkout
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 002 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+              SSL Encrypted
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+              Easy Returns
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-parischic-bottom">
+      <div class="footer-parischic-copyright">
+        &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ section.settings.copyright_text }}
+        {% if section.settings.show_policy_links %}
+          | <a href="/pages/privacy-policy">Privacy Policy</a>
+          | <a href="/pages/terms-of-service">Terms of Service</a>
+        {% endif %}
+      </div>
+      <div class="footer-parischic-payments">
+        {% if section.settings.show_visa %}
+          <svg viewBox="0 0 38 24"><path fill="#f8f5f2" d="M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3z"/><path fill="#0a1128" d="M14.8 7.7l-2.2 8.6H9.1l-1-4.2c-.2-.8-.4-1.1-.8-1.4-.5-.4-1.3-.7-2-.9l.1-.3h3.4c.5 0 .9.2 1 .8l.9 4.8 2.3-5.6h2.8zm5.9 4.6c0-1.1.5-2 1.3-2.6.6-.4 1.3-.7 2.1-.7.8 0 1.4.2 1.8.4l.3.2-.4 2.3h-.3c-.5-.3-1-.5-1.7-.5-.8 0-1.4.5-1.4 1.3 0 .7.4 1.1 1.2 1.6l.4.2c.9.5 1.5 1.2 1.5 2.2 0 1.4-1.1 2.4-2.8 2.4-1 0-1.8-.2-2.5-.6l.4-2.3h.3c.5.4 1.1.6 1.7.6.8 0 1.3-.4 1.3-1.1 0-.5-.3-1-.8-1.3l-.5-.3c-.8-.5-1.4-1.2-1.4-2.2zm-8.3 0c.2-.7.7-1.2 1.2-1.6.3-.3.7-.5 1.2-.5.6 0 1.1.2 1.4.5l.3.2-.5 2.3H15c-.3-.5-.6-.7-1-.7-.7 0-1.2.5-1.3 1.2-.1.5 0 1 .3 1.5.3.5.7.8 1.2 1l.5.3c.9.5 1.5 1.3 1.5 2.4 0 1.3-1 2.3-2.7 2.3-1 0-1.8-.3-2.4-.7l.4-2.3h.3c.5.4 1 .7 1.7.7.7 0 1.2-.4 1.2-1 0-.6-.3-1-.9-1.4l-.5-.3c-1-.6-1.7-1.4-1.7-2.5z"/></svg>
+        {% endif %}
+        {% if section.settings.show_mastercard %}
+          <svg viewBox="0 0 38 24"><path fill="#f8f5f2" d="M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3z"/><circle fill="#EB001B" cx="15" cy="12" r="7"/><circle fill="#F79E1B" cx="23" cy="12" r="7"/><path fill="#FF5F00" d="M22 12c0-3.9-3.1-7-7-7-1.2 0-2.4.3-3.4.9C9.9 7.9 11 9.9 11 12s-1.1 4.1-2.4 6.1c1 .6 2.2.9 3.4.9 3.9 0 7-3.1 7-7z"/></svg>
+        {% endif %}
+        {% if section.settings.show_amex %}
+          <svg viewBox="0 0 38 24"><path fill="#f8f5f2" d="M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3z"/><path fill="#0a1128" d="M35 1c1.1 0 2 .9 2 2v18c0 1.1-.9 2-2 2H3c-1.1 0-2-.9-2-2V3c0-1.1.9-2 2-2h32"/><text x="5" y="15" font-family="Arial" font-size="8" font-weight="bold" fill="#f8f5f2">AMEX</text></svg>
+        {% endif %}
+        {% if section.settings.show_paypal %}
+          <svg viewBox="0 0 38 24"><path fill="#f8f5f2" d="M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3z"/><path fill="#0a1128" d="M13.2 14.8l.7-4.5h2.8c1.5 0 2.5.3 3 1 .3.4.4.8.3 1.3-.1.9-.5 1.6-1.2 2.1-.7.5-1.5.7-2.5.7h-1.5l-.7 4.5H13.2z"/><path fill="#0a1128" d="M19.9 9.3l-.7 4.5h1.2l.2-1.5c.1-.4.3-.6.6-.7.3-.1.7-.2 1.1-.2h.7c.4.1.7.3.9.6.2.3.2.6.1.9l-.4 2.3c-.1.5-.3.8-.7 1-.4.2-.9.3-1.5.3h-.8l-.2 1.5h1.3c.8 0 1.5-.1 2.1-.4.6-.3 1-.7 1.3-1.3.3-.6.4-1.2.3-1.9 0-.7-.3-1.3-.7-1.8-.5-.5-1.2-.8-2-1-.4-.1-.8-.1-1.3-.1h-1.5z"/></svg>
+        {% endif %}
+        {% if section.settings.show_apple_pay %}
+          <svg viewBox="0 0 38 24"><path fill="#f8f5f2" d="M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3z"/><path fill="#0a1128" d="M17.3 8.1c-.5.6-1.3 1.1-2.1 1-.1-.8.3-1.6.8-2.2.5-.6 1.4-1 2.1-1 .1.8-.2 1.6-.8 2.2zm-1.2 1.8c.6.1 1.3-.2 1.8-.5l.1-.1c-.1-.3-.3-.6-.6-.8-.4-.3-.9-.4-1.4-.4-.6 0-1.2.2-1.6.6-.6.5-1 1.3-1 2.1 0 .1.1.1.1 0 .5-.1 1-.3 1.4-.7.4-.4.7-.8.8-1.2l.1-.1zm-3.6 3.1c.3.3.8.5 1.3.5s1-.2 1.3-.5l.1.1c.2.2.5.3.8.3.5 0 .9-.2 1.2-.5.3-.3.5-.7.5-1.2 0-.5-.2-.9-.5-1.2-.3-.3-.7-.5-1.2-.5-.5 0-.9.2-1.2.5-.3.3-.5.7-.5 1.2 0 .5.2.9.5 1.2l.1.1zm1.1 1.1c-.3-.3-.8-.5-1.3-.5-.5 0-1 .2-1.3.5-.3.3-.5.7-.5 1.2 0 .5.2.9.5 1.2.3.3.8.5 1.3.5.5 0 1-.2 1.3-.5.3-.3.5-.7.5-1.2 0-.5-.2-.9-.5-1.2z"/></svg>
+        {% endif %}
+        {% if section.settings.show_google_pay %}
+          <svg viewBox="0 0 38 24"><path fill="#f8f5f2" d="M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3z"/><path fill="#0a1128" d="M13.2 8.2c-.9-1-2.2-1.6-3.7-1.6-2.8 0-5.1 2.3-5.1 5.1s2.3 5.1 5.1 5.1c1.4 0 2.6-.5 3.5-1.3l-.1-.1c-.9-.8-1.4-1.9-1.4-3.1 0-1.2.5-2.3 1.4-3.1l.3-.1zm-2.5 1.1c.6-.7 1.4-1 2.2-1 .8 0 1.6.3 2.2 1l.2.2c.1.1.2.1.3 0 .7-.7 1.7-1.1 2.7-1.1.6 0 1.2.1 1.7.4l.5.2-.3.5c-.4.7-1.1 1-1.9 1-.5 0-1-.2-1.4-.5-.2-.2-.4-.3-.6-.3-.6 0-1.1.3-1.5.7-.1.1-.2.2-.3.4-.3.5-.8.9-1.4.9-.4 0-.7-.1-1-.4l-.2-.2c-.2-.2-.3-.5-.3-.8 0-.3.1-.6.3-.8l.2-.1zm-1 4.5c-.4 0-.8.1-1.2.3-.4.2-.7.5-.9.9-.2.4-.3.8-.3 1.2 0 .9.4 1.7 1 2.3.6.6 1.4.9 2.3.9.8 0 1.5-.3 2.1-.8.6-.5.9-1.2.9-2v-.1l-.1-.1c-.7-.6-1.6-.9-2.6-.9-.8 0-1.4.2-1.9.6l-.1.1c-.3.2-.5.4-.7.7-.1.2-.2.3-.2.5 0 .4.2.7.4.9.2.2.5.3.8.3.4 0 .7-.1 1-.3.3-.2.5-.5.6-.8h.1c-.1.3-.3.5-.5.7-.2.2-.5.3-.8.3-.3 0-.5-.1-.7-.3-.2-.2-.3-.4-.3-.7 0-.3.1-.5.3-.7.2-.2.4-.4.7-.5.3-.1.6-.2.9-.2.6 0 1.2.2 1.7.5.3.2.5.5.7.8.1.1.2.3.2.5 0 .5-.2.9-.6 1.3-.4.3-.9.5-1.5.5-.7 0-1.4-.3-1.9-.7-.5-.5-.8-1.1-.8-1.9 0-.4.1-.8.3-1.2.2-.4.5-.7.8-.9.4-.3.8-.4 1.3-.4.5 0 1 .2 1.4.5.2.2.4.3.6.3.2 0 .4-.1.6-.3.2-.2.3-.3.3-.5 0-.2-.1-.4-.3-.6-.5-.5-1.1-.7-1.9-.7-.9 0-1.7.3-2.3.9-.6.6-1 1.4-1 2.3 0 .5.1 1 .4 1.4.3.4.6.7 1.1.9.4.2.9.3 1.4.3.5 0 1-.1 1.4-.3.4-.2.7-.5 1-.9.2-.3.4-.7.4-1.1v-.1h-.3c-.2 0-.4.1-.5.2-.3.3-.7.5-1.1.5-.5 0-.9-.2-1.2-.5-.3-.3-.5-.7-.5-1.2 0-.5.2-.9.5-1.2.3-.3.7-.5 1.2-.5.5 0 .9.2 1.2.5.1.1.2.2.4.2.3 0 .5-.1.7-.4.1-.2.2-.4.2-.6 0-.2-.1-.4-.2-.6-.3-.4-.8-.6-1.3-.6-.9 0-1.7.4-2.2 1-.6.6-.9 1.4-.9 2.2 0 .9.4 1.7 1 2.2.6.6 1.4.9 2.3.9.7 0 1.3-.2 1.8-.5.5-.4.8-.9 1-1.5l.1-.1c.2-.5.3-1 .3-1.5 0-.8-.2-1.5-.7-2.2-.5-.6-1.2-1-2-1.3-.2-.1-.5-.1-.8-.2h-.3z"/></svg>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Paris Chic Footer",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Footer Logo"
+    },
+    {
+      "type": "textarea",
+      "id": "brand_description",
+      "label": "Brand Description",
+      "default": "Luxury abaya & modest fashion crafted for the modern woman. Parisian elegance meets Middle Eastern tradition."
+    },
+    {
+      "type": "header",
+      "content": "Newsletter"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Heading",
+      "default": "Join the Club"
+    },
+    {
+      "type": "textarea",
+      "id": "newsletter_description",
+      "label": "Description",
+      "default": "Be the first to know about new arrivals, exclusive drops & member-only discounts."
+    },
+    {
+      "type": "text",
+      "id": "newsletter_placeholder",
+      "label": "Input Placeholder",
+      "default": "Enter your email"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_button",
+      "label": "Button Text",
+      "default": "Subscribe"
+    },
+    {
+      "type": "header",
+      "content": "Footer Bottom"
+    },
+    {
+      "type": "textarea",
+      "id": "copyright_text",
+      "label": "Copyright Text",
+      "default": "All rights reserved."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policy_links",
+      "label": "Show Policy Links",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Payment Icons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_visa",
+      "label": "Visa",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mastercard",
+      "label": "Mastercard",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_amex",
+      "label": "American Express",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_paypal",
+      "label": "PayPal",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_apple_pay",
+      "label": "Apple Pay",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_google_pay",
+      "label": "Google Pay",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_list",
+      "name": "Link List",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Quick Links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Paris Chic Footer",
+      "blocks": [
+        {
+          "type": "link_list",
+          "settings": {
+            "heading": "Quick Links",
+            "menu": "footer"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

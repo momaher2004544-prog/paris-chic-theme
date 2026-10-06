@@ -1,0 +1,410 @@
+<style>
+  #sp-hero-{{ section.id }} {
+    position: relative;
+    overflow: hidden;
+    margin-top: 0;
+    z-index: 5;
+  }
+  #sp-hero-{{ section.id }} .sp-slides-wrapper {
+    position: relative;
+    width: 100%;
+    height: {{ section.settings.slide_height_desktop }}px;
+    overflow: hidden;
+  }
+  #sp-hero-{{ section.id }} .sp-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    z-index: 1;
+  }
+  #sp-hero-{{ section.id }} .sp-slide.active {
+    opacity: 1;
+    z-index: 2;
+  }
+  #sp-hero-{{ section.id }} .sp-slide img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+  #sp-hero-{{ section.id }} .sp-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.3);
+    z-index: 1;
+  }
+  #sp-hero-{{ section.id }} .sp-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 40px 20px;
+    max-width: {{ section.settings.max_width }}px;
+    margin: 0 auto;
+  }
+  #sp-hero-{{ section.id }} .sp-content-inner {
+    text-align: center;
+    color: #fff;
+  }
+  #sp-hero-{{ section.id }} .sp-headline {
+    font-family: var(--font-heading-family);
+    font-size: {{ section.settings.headline_size }}px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  #sp-hero-{{ section.id }} .sp-subtext {
+    font-family: var(--font-body-family);
+    font-size: {{ section.settings.text_size }}px;
+    margin: 0 0 24px;
+    opacity: 0.9;
+    line-height: 1.5;
+    color: #fff;
+  }
+  #sp-hero-{{ section.id }} .sp-btn {
+    display: inline-block;
+    padding: 14px 36px;
+    font-family: var(--font-body-family);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #fff;
+    background: transparent;
+    border: 1px solid #fff;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  #sp-hero-{{ section.id }} .sp-btn:hover {
+    background: #fff;
+    color: #000;
+  }
+  #sp-hero-{{ section.id }} .sp-dots {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 3;
+  }
+  #sp-hero-{{ section.id }} .sp-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  #sp-hero-{{ section.id }} .sp-dot.active {
+    background: #fff;
+  }
+  @media (max-width: 749px) {
+    #sp-hero-{{ section.id }} .sp-slides-wrapper {
+      height: {{ section.settings.slide_height_mobile }}px;
+    }
+    #sp-hero-{{ section.id }} .sp-headline {
+      font-size: {{ section.settings.headline_size_mobile }}px;
+    }
+    #sp-hero-{{ section.id }} .sp-subtext {
+      font-size: {{ section.settings.text_size | times: 0.8 }}px;
+    }
+  }
+</style>
+
+{%- for block in section.blocks limit:1 -%}
+  {%- if block.settings.image != blank -%}
+    <link rel="preload" as="image" href="{{ block.settings.image | image_url: width: 1200 }}" fetchpriority="high">
+  {%- elsif block.settings.bg_image_url != blank -%}
+    <link rel="preload" as="image" href="{{ block.settings.bg_image_url }}" fetchpriority="high">
+  {%- endif -%}
+{%- endfor -%}
+
+<div id="sp-hero-{{ section.id }}" class="sp-hero-slideshow">
+  <div class="sp-slides-wrapper">
+    {%- for block in section.blocks -%}
+      {%- if forloop.first -%}
+        {%- assign first_img = block.settings.image -%}
+        {%- assign first_url = block.settings.bg_image_url -%}
+        <div class="sp-slide active" data-index="{{ forloop.index0 }}" data-slide {{ block.shopify_attributes }}
+          style="background-image: url('{% if first_url != blank %}{{ first_url }}{% elsif first_img != blank %}{{ first_img | image_url: width: 2000 }}{% endif %}');"
+        >
+          {%- if first_img != blank -%}
+            <img
+              src="{{ first_img | image_url: width: 1200 }}"
+              srcset="{{ first_img | image_url: width: 600 }} 600w,
+                      {{ first_img | image_url: width: 900 }} 900w,
+                      {{ first_img | image_url: width: 1200 }} 1200w,
+                      {{ first_img | image_url: width: 1600 }} 1600w"
+              sizes="100vw"
+              alt="{{ first_img.alt | default: block.settings.headline | escape }}"
+              fetchpriority="high"
+              decoding="async"
+              width="1200"
+              height="800"
+              style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0;"
+            >
+          {%- elsif first_url != blank -%}
+            <img
+              src="{{ first_url }}"
+              alt="{{ block.settings.headline | escape }}"
+              fetchpriority="high"
+              decoding="async"
+              width="1200"
+              height="800"
+              style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0;"
+            >
+          {%- endif -%}
+          <div class="sp-overlay"></div>
+          <div class="sp-content">
+            <div class="sp-content-inner">
+              {%- if block.settings.headline != blank -%}
+                <h2 class="sp-headline">{{ block.settings.headline }}</h2>
+              {%- endif -%}
+              {%- if block.settings.subtext != blank -%}
+                <p class="sp-subtext">{{ block.settings.subtext }}</p>
+              {%- endif -%}
+              {%- if block.settings.btn_label != blank and block.settings.btn_link != blank -%}
+                <a href="{{ block.settings.btn_link }}" class="sp-btn">{{ block.settings.btn_label }}</a>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      {%- else -%}
+        <div class="sp-slide" data-index="{{ forloop.index0 }}" data-slide {{ block.shopify_attributes }}
+          style="background-image: url('{% if block.settings.bg_image_url != blank %}{{ block.settings.bg_image_url }}{% else %}{{ block.settings.image | img_url: '2000x' }}{% endif %}');"
+        >
+          <div class="sp-overlay"></div>
+          <div class="sp-content">
+            <div class="sp-content-inner">
+              {%- if block.settings.headline != blank -%}
+                <h2 class="sp-headline">{{ block.settings.headline }}</h2>
+              {%- endif -%}
+              {%- if block.settings.subtext != blank -%}
+                <p class="sp-subtext">{{ block.settings.subtext }}</p>
+              {%- endif -%}
+              {%- if block.settings.btn_label != blank and block.settings.btn_link != blank -%}
+                <a href="{{ block.settings.btn_link }}" class="sp-btn">{{ block.settings.btn_label }}</a>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+
+    <div class="sp-dots">
+      {%- for block in section.blocks -%}
+        <span class="sp-dot{% if forloop.first %} active{% endif %}" data-index="{{ forloop.index0 }}"></span>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const hero = document.getElementById('sp-hero-{{ section.id }}');
+    if (!hero) return;
+    const slides = hero.querySelectorAll('.sp-slide');
+    const dots = hero.querySelectorAll('.sp-dot');
+    let current = 0;
+    const total = slides.length;
+    let interval;
+
+    function goTo(index) {
+      if (index < 0) index = total - 1;
+      if (index >= total) index = 0;
+      slides.forEach(s => s.classList.remove('active'));
+      dots.forEach(d => d.classList.remove('active'));
+      slides[index].classList.add('active');
+      dots[index].classList.add('active');
+      current = index;
+    }
+
+    function next() { goTo(current + 1); }
+
+    function startAuto() {
+      stopAuto();
+      interval = setInterval(next, {{ section.settings.autoplay_interval }});
+    }
+
+    function stopAuto() {
+      if (interval) clearInterval(interval);
+    }
+
+    dots.forEach(function(dot) {
+      dot.addEventListener('click', function() {
+        stopAuto();
+        goTo(parseInt(this.getAttribute('data-index')));
+        startAuto();
+      });
+    });
+
+    if (total > 1) startAuto();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Paris Chic Hero",
+  "class": "section-sp-hero-slideshow-custom",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Slideshow Settings"
+    },
+    {
+      "type": "range",
+      "id": "autoplay_interval",
+      "label": "Autoplay Interval (ms)",
+      "min": 2000,
+      "max": 9500,
+      "step": 500,
+      "default": 3000,
+      "unit": "ms"
+    },
+    {
+      "type": "number",
+      "id": "slide_height_desktop",
+      "label": "Slide Height Desktop (px)",
+      "default": 600
+    },
+    {
+      "type": "number",
+      "id": "slide_height_mobile",
+      "label": "Slide Height Mobile (px)",
+      "default": 400
+    },
+    {
+      "type": "number",
+      "id": "max_width",
+      "label": "Max Content Width (px)",
+      "default": 1200
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "headline_size",
+      "label": "Headline Size Desktop (px)",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "default": 42,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "headline_size_mobile",
+      "label": "Headline Size Mobile (px)",
+      "min": 16,
+      "max": 40,
+      "step": 2,
+      "default": 26,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Subtext Size (px)",
+      "min": 12,
+      "max": 30,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Background Image (Shopify Upload)"
+        },
+        {
+          "type": "url",
+          "id": "bg_image_url",
+          "label": "Or Background Image URL",
+          "info": "Paste a CDN URL to override the uploaded image above."
+        },
+        {
+          "type": "text",
+          "id": "headline",
+          "label": "Headline",
+          "default": "Your Headline Here"
+        },
+        {
+          "type": "text",
+          "id": "subtext",
+          "label": "Subtext"
+        },
+        {
+          "type": "text",
+          "id": "btn_label",
+          "label": "Button Label"
+        },
+        {
+          "type": "url",
+          "id": "btn_link",
+          "label": "Button Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Paris Chic Hero",
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "headline": "Redefine Your Look",
+            "subtext": "Discover timeless elegance with Paris Chic",
+            "btn_label": "SHOP NOW",
+            "btn_link": "/collections/all"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "headline": "Summer Collection",
+            "subtext": "Embrace effortless Parisian style for every occasion",
+            "btn_label": "EXPLORE",
+            "btn_link": "/collections/all"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "headline": "Parisian Style",
+            "subtext": "Curated pieces for every occasion",
+            "btn_label": "DISCOVER",
+            "btn_link": "/collections/all"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

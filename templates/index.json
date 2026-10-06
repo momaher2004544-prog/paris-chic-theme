@@ -1,0 +1,82 @@
+{
+  "sections": {
+    "parischic-hero": {
+      "type": "parischic-hero-slideshow",
+      "blocks": {
+        "slide1": {
+          "type": "slide",
+          "settings": {
+            "subtext": "Discover timeless elegance with Paris Chic",
+            "btn_label": "SHOP NOW",
+            "btn_link": "/collections/all",
+            "headline": "Redefine Your Look"
+          }
+        },
+        "slide2": {
+          "type": "slide",
+          "settings": {
+            "subtext": "Embrace effortless Parisian style for every occasion",
+            "btn_label": "EXPLORE",
+            "btn_link": "/collections/all",
+            "headline": "Summer Collection"
+          }
+        },
+        "slide3": {
+          "type": "slide",
+          "settings": {
+            "subtext": "Curated pieces for every occasion",
+            "btn_label": "DISCOVER",
+            "btn_link": "/collections/all",
+            "headline": "Parisian Style"
+          }
+        }
+      },
+      "block_order": [
+        "slide1",
+        "slide2",
+        "slide3"
+      ],
+      "settings": {
+        "autoplay_interval": 3000,
+        "slide_height_desktop": 600,
+        "slide_height_mobile": 400,
+        "max_width": 1200,
+        "headline_size": 42,
+        "headline_size_mobile": 26,
+        "text_size": 16
+      }
+    },
+    "featured-collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Featured products",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "all",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "full_width": false,
+        "show_view_all": false,
+        "view_all_style": "solid",
+        "enable_desktop_slider": false,
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 56,
+        "padding_bottom": 68
+      }
+    }
+  },
+  "order": [
+    "parischic-hero",
+    "featured-collection"
+  ]
+}

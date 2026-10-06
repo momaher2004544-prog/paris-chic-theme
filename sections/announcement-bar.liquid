@@ -1,0 +1,412 @@
+{%- if section.settings.enable_announcement and section.blocks.size > 0 -%}
+  {%- liquid
+    assign arrow = section.settings.arrow_active
+    assign hasCountDown = section.blocks | where: 'type', 'countdown'
+    assign hasCountDown = hasCountDown[0]
+    assign timeScroll = 5 | times: section.blocks.size
+  -%}
+  <style type="text/css">
+    @keyframes SlideLeft {0% {transform: translate3d(0,0,0)} 100% {transform: translate3d(-100%,0,0)}}
+    #shopify-section-{{ section.id }} .announcement-bar-custom {padding-top: {{ section.settings.padding_top }}px;padding-bottom: {{ section.settings.padding_bottom }}px;background: {{ section.settings.bg_color_text }};color: {{ section.settings.color_text }};}
+    #shopify-section-{{ section.id }} .announcement-bar-custom .layout--scroll {max-width: 100%;padding-left: 0; padding-right: 0;overflow: hidden;text-align: right;}
+    .header-full-width #shopify-section-announcement-bar .announcement-bar-custom .layout--scroll {padding-left: 0;padding-right: 0}
+    .announcement-bar-custom .layout--scroll .row {display: inline-block;text-align: left; white-space: nowrap}
+    .announcement-bar-custom__item-scroll {display: inline-block;width: max-content;will-change: transform,width;}
+    .announcement-bar-custom .layout--scroll .announcement-bar-custom__item-scroll{animation: SlideLeft {{ timeScroll }}s linear infinite}
+    .announcement-bar-custom .layout--scroll:hover .announcement-bar-custom__item-scroll,
+    .announcement-bar-custom .layout--scroll:focus .announcement-bar-custom__item-scroll {animation-play-state: paused}
+    .announcement-bar-custom .layout--scroll .announcement-bar-custom__message {width: auto;vertical-align: middle}
+    .announcement-bar-custom .layout--scroll .announcement-bar-custom__message .message,
+    .announcement-bar-custom .layout--scroll .announcement-bar-custom__message p {padding: 5px 12.5px}
+    .announcement-bar-custom .announcement-bar-custom__message svg {display: inline-block;vertical-align: middle;width: 16px;height: 16px}
+    .announcement-bar-custom .layout--scroll .announcement-bar-custom__message .underline {text-decoration: underline;text-decoration-thickness: 1px;text-underline-offset: 4px}
+    #shopify-section-{{ section.id }} .announcement-bar-custom__message, #shopify-section-{{ section.id }} .announcement-bar-custom__message .message, #shopify-section-{{ section.id }} .announcement-bar-custom__message a, #shopify-section-{{ section.id }} .announcement-bar-custom__message p, #shopify-section-{{ section.id }} .top-mesage-countdown {
+      color: {{ section.settings.color_text }};font-size: {{ section.settings.font_size_text | append: 'px' }};font-style: {{ section.settings.font_style_text }};font-weight: {{ section.settings.font_weight_text }};
+    }
+    .announcement-bar-custom .announcement-close.hasCountDown {width: 21px;height: 21px}
+    #shopify-section-{{ section.id }} .announcement-bar-custom .announcement-close svg {fill: {{ section.settings.color_text }}}
+    #shopify-section-{{ section.id }} .announcement-bar-custom .announcement-countdown .clock-item{color: var(--countdown-text-color);border: 1px solid var(--countdown-text-border);background-color: var(--countdown-text-background)}
+    #shopify-section-{{ section.id }} .announcement-bar-custom .announcement-countdown .clock-item:before{color: {{ section.settings.color_text }}}
+    {%- if arrow == true -%}
+      #shopify-section-{{ section.id }} .announcement-bar-custom .layout--slider .row{max-width: {{section.settings.content_max_width | append: '%'}}; margin: 0 auto}
+      #shopify-section-{{ section.id }} .announcement-bar-custom .announcement-nav svg{fill: {{ section.settings.color_text }};color: {{ section.settings.color_text }}}
+    {%- endif -%}
+    .announcement-bar-custom .layout--slider .announcement-bar-custom__message{display: none}
+    .announcement-bar-custom .layout--slider .announcement-bar-custom__message{display: none}
+    .announcement-bar-custom .layout--slider .announcement-bar-custom__message.active{display: inline-block}
+
+    {%- if section.settings.bg_image_announcement != blank -%}
+    #shopify-section-{{ section.id }} .announcement-bar-custom {
+      background-image: url({{ section.settings.bg_image_announcement | img_url: '2048x'}});
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+    }
+    {%- endif -%}
+
+    @media (max-width: 1400px){
+      {%- if arrow == true -%}
+        #shopify-section-{{ section.id }} .announcement-bar-custom .layout--slider .row{max-width: 50%}
+      {%- endif -%}
+    }
+    @media (max-width: 1199px){
+      {%- if arrow == true -%}
+        #shopify-section-{{ section.id }} .announcement-bar-custom .layout--slider .row{ max-width: 90%}
+      {%- endif -%}
+    }
+    @media (max-width: 1024px){
+      .announcement-bar-custom .announcement-countdown+.announcement-close{top: 20%}
+      #shopify-section-{{ section.id }} .announcement-bar-custom__message .message.font-size-mb {font-size: calc({{ section.settings.font_size_text | append: 'px' }} - 2px)}
+    }
+    @media (max-width: 749px){
+      {%- if section.settings.bg_image_announcement != blank -%}
+      .announcement-bar-custom{background-position: inherit}
+      .announcement-bar-custom .announcement-countdown+.announcement-close{top: 18%}
+      {%- endif -%}
+      {%- if arrow == true -%}
+        #shopify-section-{{ section.id }} .announcement-bar-custom .layout--slider .row{max-width: 100%}
+        .announcement-bar-custom .announcement-nav{display: none !important}
+      {%- endif -%}
+      #shopify-section-{{ section.id }} .announcement-bar-custom__message .message.font-size-mb {font-size: calc({{ section.settings.font_size_text | append: 'px' }} - 4px)}
+      #shopify-section-{{ section.id }} .announcement-bar-custom__message p.custom {font-size: 12px; font-weight: 400;letter-spacing: -0.01em;padding-left: 0;padding-right: 0;}
+    }
+  </style>
+
+  <announcement-bar-component class="announcement-bar-custom d-block" role="region" aria-label="{{ 'sections.header.announcement' | t }}">
+    <script>
+      if (window.announcementClosed) {
+        document.querySelector('.announcement-bar-custom').remove();
+      }
+    </script>
+    <div class="page-width layout--{{ section.settings.layout }}">
+      <div class="row{% if arrow == true %} has-arrows{% endif %}" {% if section.blocks.size > 1 and section.settings.layout == 'slider' %}data-announcement-bar data-arrows="{{arrow}}"{% endif %}>
+        {%- if section.settings.layout == 'scroll' -%}
+          {%- liquid
+            if section.blocks.size <= 10
+              assign limitItems = 13 | minus: section.blocks.size
+            else
+              assign limitItems = 2
+            endif
+          -%}
+          {%- for i in (1..limitItems) -%}
+            <div class="announcement-bar-custom__item-scroll">
+              {%- for block in section.blocks -%}
+                {%- case block.type -%}
+                  {%- when 'announcement' -%}
+                    {%- if block.settings.text != blank -%}
+                      <div class="announcement-bar-custom__message text-center" id="{{block.id}}" style="--button-color-style: {{ block.settings.btn_color }};--button-border-style: {{ block.settings.btn_border_color }};--button-background-style: {{ block.settings.btn_bg_color }}">{{ block.settings.text }}</div>
+                    {%- endif -%}
+                  {%- when 'countdown' -%}
+                    <div class="announcement-bar-custom__message text-center" id="{{block.id}}" style="--countdown-text-color: {{ block.settings.color_countdown_text }};--countdown-text-background: {{ block.settings.bg_color_countdown }};--countdown-text-border: {{ block.settings.border_color_countdown }}">
+                      {%- if block.settings.top_message_text != blank -%}
+                        <div class="top-mesage-countdown">{{ block.settings.top_message_text }}</div>
+                      {%- endif -%}
+                      {%- if block.settings.annou_countdown != blank -%}
+                        <div class="announcement-countdown" data-countdown-announcement data-countdown-value="{{ block.settings.annou_countdown }}"></div>
+                      {%- endif -%}
+                    </div>
+                {%- endcase -%}
+              {%- endfor -%}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'announcement' -%}
+                {%- if block.settings.text != blank -%}
+                  <div class="announcement-bar-custom__message text-center" id="{{block.id}}" style="--button-color-style: {{ block.settings.btn_color }};--button-border-style: {{ block.settings.btn_border_color }};--button-background-style: {{ block.settings.btn_bg_color }}">{{ block.settings.text }}</div>
+                {%- endif -%}
+              {%- when 'countdown' -%}
+                <div class="announcement-bar-custom__message text-center" id="{{block.id}}" style="--countdown-text-color: {{ block.settings.color_countdown_text }};--countdown-text-background: {{ block.settings.bg_color_countdown }};--countdown-text-border: {{ block.settings.border_color_countdown }}">
+                  {% if block.settings.top_message_text != blank %}
+                    <div class="top-mesage-countdown">{{ block.settings.top_message_text }}</div>
+                  {% endif %}
+                  {% if block.settings.annou_countdown != blank %}
+                    <div class="announcement-countdown" data-countdown-announcement data-countdown-value="{{ block.settings.annou_countdown }}"></div>
+                  {% endif %}
+                </div>
+            {%- endcase -%}
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.enable_close -%}
+        <button type="button" class="announcement-close clearfix{% if hasCountDown != blank %} hasCountDown{% endif %}" data-close-announcement aria-label="{{ 'general.common.close' | t }}">&#x2715;</button>
+      {%- endif -%}
+    </div>
+  </announcement-bar-component>
+
+  <script>
+    if (typeof announcementBar === 'undefined'){
+      class AnnouncementBar extends HTMLElement {
+        constructor() {
+          super();
+        }
+
+        connectedCallback() {
+          this.closeAnnouncementButton = this.querySelector('[data-close-announcement]');
+          this.announcementBarSlider = this.querySelector('[data-announcement-bar]');
+          this.announcementHasSlides = this.announcementBarSlider?.querySelectorAll('.announcement-bar-custom__message').length > 1;
+
+          if (AnnouncementBar.getCookie('announcement') == 'closed') {
+            this.remove();
+          } else {
+            this.style.opacity = 1;
+            this.style.visibility = 'visible';
+          };
+
+          this.initAnnouncementBarSlider();
+          this.closeAnnouncementButton?.addEventListener('click', this.closeAnnouncementBar.bind(this));
+        }
+
+        closeAnnouncementBar(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          this.remove();
+          AnnouncementBar.setCookie('announcement', 'closed', 1);
+        }
+
+        initAnnouncementBarSlider() {
+          if (this.announcementHasSlides && !this._interval) {
+            const messages = this.announcementBarSlider.querySelectorAll('.announcement-bar-custom__message');
+            let currentIdx = 0;
+            const show = (idx) => {
+              messages.forEach((m, i) => m.classList.toggle('active', i === idx));
+            };
+            show(0);
+            this._interval = setInterval(() => {
+              currentIdx = (currentIdx + 1) % messages.length;
+              show(currentIdx);
+            }, 4000);
+          }
+        }
+
+        static setCookie(cname, cvalue, exdays) {
+          const d = new Date();
+          d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000));
+          const expires = 'expires=' + d.toUTCString();
+          document.cookie = cname + '=' + cvalue + ';' + expires + ';path=/';
+        }
+
+        static getCookie(cname) {
+          const name = cname + '=';
+          const ca = document.cookie.split(';');
+          for (var i = 0; i < ca.length; i++) {
+            var c = ca[i];
+            while (c.charAt(0) === ' ') {
+              c = c.substring(1);
+            }
+            if (c.indexOf(name) === 0) {
+              return c.substring(name.length, c.length);
+            }
+          }
+          return '';
+        }
+      }
+
+      customElements.define('announcement-bar-component', AnnouncementBar);
+      var announcementBar = AnnouncementBar;
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Paris Chic Announcement",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_announcement",
+      "label": "Enable Announcement",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "default": "slider",
+      "options": [
+        { "value": "slider", "label": "Slider" },
+        { "value": "scroll", "label": "Scroll (Marquee)" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_close",
+      "label": "Enable Close Button",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_announcement",
+      "label": "Background Image"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_text",
+      "label": "Background Color",
+      "default": "#0a1128"
+    },
+    {
+      "type": "range",
+      "id": "font_size_text",
+      "label": "Font Size",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "font_style_text",
+      "label": "Font Style",
+      "default": "normal",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" },
+        { "value": "oblique", "label": "Oblique" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "font_weight_text",
+      "label": "Font Weight",
+      "default": "500",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra Bold" },
+        { "value": "900", "label": "Black" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "arrow_active",
+      "label": "Show Arrows",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "label": "Content Max Width",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 38
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top Padding",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom Padding",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    }
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Announcement",
+      "settings": [
+        {
+          "type": "html",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Welcome to Paris Chic</p>"
+        },
+        {
+          "type": "color",
+          "id": "btn_color",
+          "label": "Button Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "btn_border_color",
+          "label": "Button Border Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "btn_bg_color",
+          "label": "Button Background Color",
+          "default": "transparent"
+        }
+      ]
+    },
+    {
+      "type": "countdown",
+      "name": "Countdown Timer",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "top_message_text",
+          "label": "Message Above Timer",
+          "default": "Limited-time Offer!"
+        },
+        {
+          "type": "textarea",
+          "id": "annou_countdown",
+          "label": "Countdown Date",
+          "default": "Dec 31, 2026 18:00:00",
+          "info": "Format: Mon DD, YYYY HH:MM:SS"
+        },
+        {
+          "type": "color",
+          "id": "color_countdown_text",
+          "label": "Countdown Text Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "border_color_countdown",
+          "label": "Countdown Border Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "bg_color_countdown",
+          "label": "Countdown Background Color",
+          "default": "transparent"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Paris Chic Announcement",
+      "blocks": [
+        { "type": "announcement" }
+      ]
+    }
+  ]
+}
+{% endschema %}
