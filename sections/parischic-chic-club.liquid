@@ -1,0 +1,128 @@
+<style>
+  #sp-chic-{{ section.id }} {
+    background: #EFEAE4;
+    padding: 48px 0;
+  }
+  #sp-chic-{{ section.id }} .sp-chic__inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 8.3vw, 120px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+  }
+  #sp-chic-{{ section.id }} .sp-chic__copy { max-width: 620px; }
+  #sp-chic-{{ section.id }} .sp-chic__title {
+    font-family: var(--font-heading-family);
+    font-size: clamp(26px, 2.5vw, 36px);
+    font-weight: 600;
+    color: #0A1128;
+    margin: 0 0 8px;
+    line-height: 1.3;
+  }
+  #sp-chic-{{ section.id }} .sp-chic__body {
+    font-family: var(--font-body-family);
+    font-size: 16px;
+    line-height: 1.625;
+    color: #0A1128;
+    margin: 0;
+  }
+  #sp-chic-{{ section.id }} .sp-chic__form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  #sp-chic-{{ section.id }} .sp-chic__input {
+    width: 320px;
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid #DDD8D0;
+    border-radius: 0;
+    background: #fff;
+    font-family: var(--font-body-family);
+    font-size: 14px;
+    color: #0A1128;
+    box-sizing: border-box;
+  }
+  #sp-chic-{{ section.id }} .sp-chic__input::placeholder { color: #8a8f9e; }
+  #sp-chic-{{ section.id }} .sp-chic__input:focus { outline: 2px solid #A4161A; outline-offset: 1px; }
+  #sp-chic-{{ section.id }} .sp-chic__submit {
+    height: 48px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 2px;
+    background: #A4161A;
+    color: #F8F5F2;
+    font-family: var(--font-body-family);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .0857em;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .2s;
+  }
+  #sp-chic-{{ section.id }} .sp-chic__submit:hover { background: #8B1216; }
+  #sp-chic-{{ section.id }} .sp-chic__msg {
+    font-family: var(--font-body-family);
+    font-size: 14px;
+    color: #0A1128;
+    margin: 8px 0 0;
+  }
+  #sp-chic-{{ section.id }} .sp-chic__msg--error { color: #A4161A; }
+  @media (max-width: 989px) {
+    #sp-chic-{{ section.id }} .sp-chic__inner { flex-direction: column; align-items: flex-start; gap: 24px; }
+    #sp-chic-{{ section.id }} .sp-chic__form { width: 100%; flex-wrap: wrap; }
+    #sp-chic-{{ section.id }} .sp-chic__input { flex: 1 1 240px; width: auto; min-width: 0; }
+  }
+</style>
+
+<div id="sp-chic-{{ section.id }}" class="sp-chic">
+  <div class="sp-chic__inner">
+    <div class="sp-chic__copy">
+      <h2 class="sp-chic__title">{{ section.settings.title | default: 'Join the Chic Club' }}</h2>
+      <p class="sp-chic__body">{{ section.settings.body | default: 'New designers, new arrivals and members-only offers. Get 25% off your first online order.' }}</p>
+    </div>
+
+    {%- form 'customer', class: 'sp-chic__form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter,chic-club">
+      <label class="visually-hidden" for="sp-chic-email-{{ section.id }}">{{ 'sections.parischic_home.chic_placeholder' | t }}</label>
+      <input
+        id="sp-chic-email-{{ section.id }}"
+        class="sp-chic__input"
+        type="email"
+        name="contact[email]"
+        placeholder="{{ 'sections.parischic_home.chic_placeholder' | t }}"
+        autocomplete="email"
+        required
+      >
+      <button class="sp-chic__submit" type="submit">{{ 'sections.parischic_home.chic_button' | t }}</button>
+    {%- endform -%}
+  </div>
+  {%- if form.posted_successfully? -%}
+    <div class="sp-chic__inner">
+      <p class="sp-chic__msg">{{ 'sections.parischic_home.chic_success' | t }}</p>
+    </div>
+  {%- elsif form.errors -%}
+    <div class="sp-chic__inner">
+      <p class="sp-chic__msg sp-chic__msg--error">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Paris Chic Chic Club",
+  "tag": "section",
+  "class": "section-parischic-chic-club",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Join the Chic Club" },
+    { "type": "textarea", "id": "body", "label": "Body", "default": "New designers, new arrivals and members-only offers. Get 25% off your first online order." }
+  ],
+  "presets": [
+    { "name": "Paris Chic Chic Club" }
+  ]
+}
+{% endschema %}

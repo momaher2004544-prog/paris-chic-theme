@@ -135,6 +135,121 @@
   </div>
 </div>
 
+<div class="contact-info-section">
+  <div class="page-width">
+    <div class="contact-info-grid">
+      <div class="contact-info-block">
+        <h3 class="contact-info-heading">{{ 'sections.contact_page.info_heading' | t }}</h3>
+        <p class="contact-info-live-help">{{ 'sections.contact_page.info_body' | t }}</p>
+        <ul class="contact-info-list">
+          <li>
+            <span class="contact-info-label">{{ 'sections.contact_page.info_phone_label' | t }}</span>
+            <a href="tel:+971543101985" dir="ltr" lang="en">+971 54 310 1985</a>
+          </li>
+          <li>
+            <span class="contact-info-label">Email:</span>
+            <a href="mailto:Support@parischic.ae">Support@parischic.ae</a>
+          </li>
+          <li>
+            <span class="contact-info-label">{{ 'sections.contact_page.info_address_label' | t }}</span>
+            <span>{{ 'sections.contact_page.info_address' | t }}</span>
+          </li>
+          <li>
+            <span class="contact-info-label">{{ 'sections.contact_page.info_hours_label' | t }}</span>
+            <span dir="ltr" lang="en">{{ 'sections.contact_page.info_hours' | t }}</span>
+          </li>
+        </ul>
+      </div>
+      <div class="contact-info-block">
+        <h3 class="contact-info-heading">{{ 'sections.contact_page.map_heading' | t }}</h3>
+        <div class="contact-info-map">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12140.612036153349!2d55.35030863288087!3d25.222587912214287!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5d778cffffff%3A0xf49b6296189d22d5!2z2YXZiNmEINiv2KjZiiDZgdmK2LPYqtmK2YHYp9mEINiz2YrYqtmK!5e0!3m2!1sar!2seg!4v1775184129132!5m2!1sar!2seg"
+            width="100%"
+            height="320"
+            style="border:0;border-radius:8px;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Paris Chic at Dubai Festival City"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.contact-info-section {
+  background: #f8f5f2;
+  padding: 5rem 0;
+}
+.contact-info-heading {
+  font-family: var(--font-heading-family);
+  font-size: 2.2rem;
+  color: #0f2e50;
+  margin: 0 0 2rem;
+  font-weight: 400;
+}
+.contact-info-live-help {
+  font-family: var(--font-body-family);
+  font-size: 1.5rem;
+  color: rgba(15, 46, 80, 0.75);
+  line-height: 1.7;
+  margin: 0 0 2.5rem;
+  max-width: 520px;
+}
+.contact-info-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.contact-info-list li {
+  display: flex;
+  gap: 0.8rem;
+  font-family: var(--font-body-family);
+  font-size: 1.5rem;
+  color: #0f2e50;
+  line-height: 1.6;
+  margin-bottom: 1.2rem;
+}
+.contact-info-label {
+  font-weight: 600;
+  white-space: nowrap;
+  min-width: 12rem;
+  color: #A4161A;
+}
+.contact-info-list a {
+  color: #0f2e50;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.contact-info-list a:hover {
+  color: #A4161A;
+}
+.contact-info-map {
+  max-width: 600px;
+}
+.contact-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: start;
+}
+@media (max-width: 749px) {
+  .contact-info-grid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  .contact-info-heading {
+    font-size: 1.8rem;
+  }
+  .contact-info-label {
+    min-width: 10rem;
+  }
+}
+</style>
+
 {% schema %}
 {
   "name": "t:sections.contact-form.name",

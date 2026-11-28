@@ -70,6 +70,49 @@
   {%- endfor -%}
 {%- endif -%}
 
+{%- assign warranty_icon = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>' -%}
+
+<div class="product-warranty-trust">
+  <div class="product-warranty-trust__icon">{{ warranty_icon }}</div>
+  <div class="product-warranty-trust__content">
+    <span class="product-warranty-trust__title">{{ 'products.product.warranty_title' | t }}</span>
+    <span class="product-warranty-trust__text">{{ 'products.product.warranty_text' | t }}</span>
+  </div>
+</div>
+
+<style>
+  .product-warranty-trust {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 0;
+    border-top: 1px solid rgba(15, 46, 80, 0.1);
+    margin-top: 8px;
+  }
+  .product-warranty-trust__icon {
+    color: #17C5B8;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .product-warranty-trust__content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .product-warranty-trust__title {
+    font-family: var(--font-body-family);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #0f2e50;
+  }
+  .product-warranty-trust__text {
+    font-family: var(--font-body-family);
+    font-size: 1.2rem;
+    color: rgba(15, 46, 80, 0.7);
+    line-height: 1.4;
+  }
+</style>
+
 {%- if rendered_disclosures_count > 0 -%}
   {{ 'component-disclosures.css' | asset_url | stylesheet_tag }}
 

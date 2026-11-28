@@ -122,6 +122,12 @@ if (!customElements.get('pickup-availability-drawer')) {
 
       show(focusElement) {
         this.focusElement = focusElement;
+        const header = document.querySelector('.section-header') || document.querySelector('.header-wrapper');
+        if (header) {
+          const headerBottom = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
+          this.style.top = `${headerBottom}px`;
+          this.style.height = `calc(100vh - ${headerBottom}px)`;
+        }
         this.setAttribute('open', '');
         document.body.addEventListener('click', this.onBodyClick);
         document.body.classList.add('overflow-hidden');

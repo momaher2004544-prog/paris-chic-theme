@@ -1,0 +1,104 @@
+<style>
+  #sp-conf-{{ section.id }} {
+    background: #EFEAE4;
+    border-top: 1px solid #EFEAE4;
+    border-bottom: 1px solid #EFEAE4;
+    padding: 24px 0;
+  }
+  #sp-conf-{{ section.id }} .sp-cf__inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 8.3vw, 120px);
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  #sp-conf-{{ section.id }} .sp-cf__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    flex: 1 1 0;
+  }
+  #sp-conf-{{ section.id }} .sp-cf__icon {
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    color: #0A1128;
+  }
+  #sp-conf-{{ section.id }} .sp-cf__icon svg { width: 20px; height: 20px; display: block; }
+  #sp-conf-{{ section.id }} .sp-cf__title {
+    font-family: var(--font-body-family);
+    font-size: 14px;
+    font-weight: 600;
+    color: #0A1128;
+    margin: 0 0 2px;
+    line-height: 1.4;
+  }
+  #sp-conf-{{ section.id }} .sp-cf__desc {
+    font-family: var(--font-body-family);
+    font-size: 12px;
+    line-height: 1.5;
+    color: #43485C;
+    margin: 0;
+  }
+  @media (max-width: 989px) {
+    #sp-conf-{{ section.id }} .sp-cf__inner { flex-wrap: wrap; gap: 20px 24px; }
+    #sp-conf-{{ section.id }} .sp-cf__item { flex: 1 1 40%; }
+  }
+  @media (max-width: 549px) {
+    #sp-conf-{{ section.id }} .sp-cf__item { flex: 1 1 100%; }
+  }
+</style>
+
+<div id="sp-conf-{{ section.id }}" class="sp-cf">
+  <div class="sp-cf__inner">
+    <div class="sp-cf__item">
+      <span class="sp-cf__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      </span>
+      <span>
+        <span class="sp-cf__title">{{ 'sections.parischic_home.confidence_free_title' | t }}</span>
+        <span class="sp-cf__desc">{{ 'sections.parischic_home.confidence_free_desc' | t }}</span>
+      </span>
+    </div>
+    <div class="sp-cf__item">
+      <span class="sp-cf__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+      </span>
+      <span>
+        <span class="sp-cf__title">{{ 'sections.parischic_home.confidence_returns_title' | t }}</span>
+        <span class="sp-cf__desc">{{ 'sections.parischic_home.confidence_returns_desc' | t }}</span>
+      </span>
+    </div>
+    <div class="sp-cf__item">
+      <span class="sp-cf__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 21l1.9-4.9A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/></svg>
+      </span>
+      <span>
+        <span class="sp-cf__title">{{ 'sections.parischic_home.confidence_whatsapp_title' | t }}</span>
+        <span class="sp-cf__desc">{{ 'sections.parischic_home.confidence_whatsapp_desc' | t }}</span>
+      </span>
+    </div>
+    <div class="sp-cf__item">
+      <span class="sp-cf__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+      </span>
+      <span>
+        <span class="sp-cf__title">{{ 'sections.parischic_home.confidence_payment_title' | t }}</span>
+        <span class="sp-cf__desc">{{ 'sections.parischic_home.confidence_payment_desc' | t }}</span>
+      </span>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Shop with Confidence",
+  "tag": "section",
+  "class": "section-parischic-confidence",
+  "settings": [],
+  "presets": [
+    { "name": "Paris Chic Shop with Confidence" }
+  ]
+}
+{% endschema %}

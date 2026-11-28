@@ -1,0 +1,362 @@
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'component-slider.css' | asset_url | stylesheet_tag }}
+{{ 'quick-add.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+
+<style>
+  #sp-eyewear-{{ section.id }} {
+    background: #F8F5F2;
+    padding: 25px 0 64px;
+  }
+  #sp-eyewear-{{ section.id }} .sp-ew__inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 8.3vw, 120px);
+  }
+  #sp-eyewear-{{ section.id }} .sp-ew__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  #sp-eyewear-{{ section.id }} .sp-ew__title {
+    font-family: var(--font-heading-family);
+    font-size: clamp(26px, 2.5vw, 36px);
+    font-weight: 600;
+    color: #0A1128;
+    margin: 0;
+    line-height: 1.3;
+  }
+  #sp-eyewear-{{ section.id }} .sp-ew__arrows {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  #sp-eyewear-{{ section.id }} .sp-ew__arrow {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #DDD8D0;
+    background: #fff;
+    color: #0A1128;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  #sp-eyewear-{{ section.id }} .sp-ew__arrow:hover { background: #0A1128; color: #F8F5F2; }
+  #sp-eyewear-{{ section.id }} .sp-ew__arrow svg { width: 18px; height: 18px; }
+  #sp-eyewear-{{ section.id }} .sp-ew__tabs {
+    display: flex;
+    gap: 36px;
+    margin-top: 16px;
+    border-bottom: 1px solid #DDD8D0;
+  }
+  #sp-eyewear-{{ section.id }} .sp-ew__tab {
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 0 0 12px;
+    margin-bottom: -1px;
+    font-family: var(--font-body-family);
+    font-size: 14px;
+    font-weight: 600;
+    color: #43485C;
+    cursor: pointer;
+    transition: color .2s, border-color .2s;
+  }
+  #sp-eyewear-{{ section.id }} .sp-ew__tab[aria-selected="true"] {
+    color: #0A1128;
+    border-bottom-color: #0A1128;
+  }
+  #sp-eyewear-{{ section.id }} .sp-ew__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  #sp-eyewear-{{ section.id }} .sp-ew__chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 16px;
+    border: 1px solid #DDD8D0;
+    border-radius: 999px;
+    font-family: var(--font-body-family);
+    font-size: 14px;
+    font-weight: 500;
+    color: #0A1128;
+    text-decoration: none;
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  #sp-eyewear-{{ section.id }} .sp-ew__chip:hover { background: #0A1128; color: #F8F5F2; border-color: #0A1128; }
+  #sp-eyewear-{{ section.id }} .sp-ew__panel { margin-top: 24px; }
+  #sp-eyewear-{{ section.id }} .sp-ew__panel[hidden] { display: none; }
+  #sp-eyewear-{{ section.id }} .sp-ew__track {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+  #sp-eyewear-{{ section.id }} .sp-ew__track::-webkit-scrollbar { display: none; }
+  #sp-eyewear-{{ section.id }} .sp-ew__item {
+    flex: 0 0 282px;
+    max-width: 282px;
+    scroll-snap-align: start;
+    list-style: none;
+  }
+  #sp-eyewear-{{ section.id }} .sp-ew__intro {
+    flex: 0 0 282px;
+    min-height: 369px;
+    background: #0A1128;
+    color: #F8F5F2;
+    border-radius: 2px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 10px;
+    text-decoration: none;
+    scroll-snap-align: start;
+  }
+  #sp-eyewear-{{ section.id }} .sp-ew__intro h3 {
+    font-family: var(--font-heading-family);
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0;
+    color: #F8F5F2;
+  }
+  #sp-eyewear-{{ section.id }} .sp-ew__intro p {
+    font-family: var(--font-body-family);
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+    color: rgba(248,245,242,.75);
+  }
+  #sp-eyewear-{{ section.id }} .sp-ew__intro span {
+    font-family: var(--font-body-family);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: underline;
+    margin-top: 8px;
+  }
+  #sp-eyewear-{{ section.id }} .sp-ew__dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  #sp-eyewear-{{ section.id }} .sp-ew__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 0;
+    padding: 0;
+    background: #DDD8D0;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  #sp-eyewear-{{ section.id }} .sp-ew__dot.is-active { background: #0A1128; }
+  @media (max-width: 749px) {
+    #sp-eyewear-{{ section.id }} .sp-ew__arrows { display: none; }
+    #sp-eyewear-{{ section.id }} .sp-ew__item,
+    #sp-eyewear-{{ section.id }} .sp-ew__intro { flex-basis: 78%; max-width: 78%; }
+    #sp-eyewear-{{ section.id }} .sp-ew__tabs { gap: 24px; overflow-x: auto; }
+  }
+</style>
+
+<div id="sp-eyewear-{{ section.id }}" class="sp-ew">
+  <div class="sp-ew__inner">
+    <div class="sp-ew__head">
+      <h2 class="sp-ew__title">{{ section.settings.title | default: 'Eyewear' }}</h2>
+      <div class="sp-ew__arrows">
+        <button type="button" class="sp-ew__arrow" data-dir="-1" aria-label="{{ 'general.slider.previous_slide' | t }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button type="button" class="sp-ew__arrow" data-dir="1" aria-label="{{ 'general.slider.next_slide' | t }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="sp-ew__tabs" role="tablist">
+      {%- assign tabs = '' -%}
+      {%- assign tab_optical = section.settings.tab_optical_collection -%}
+      {%- assign tab_sun = section.settings.tab_sunglasses_collection -%}
+      <button type="button" class="sp-ew__tab" role="tab" aria-selected="true" aria-controls="sp-panel-{{ section.id }}-0" id="sp-tab-{{ section.id }}-0">
+        {{ section.settings.tab_optical_label | default: 'Optical Frames' }}
+      </button>
+      <button type="button" class="sp-ew__tab" role="tab" aria-selected="false" aria-controls="sp-panel-{{ section.id }}-1" id="sp-tab-{{ section.id }}-1">
+        {{ section.settings.tab_sunglasses_label | default: 'Sunglasses' }}
+      </button>
+    </div>
+
+    <div class="sp-ew__chips">
+      {%- if section.settings.chip_men_label != blank -%}
+        <a class="sp-ew__chip" href="{{ section.settings.chip_men_link | default: routes.all_products_collection_url }}">{{ section.settings.chip_men_label }}</a>
+      {%- endif -%}
+      {%- if section.settings.chip_women_label != blank -%}
+        <a class="sp-ew__chip" href="{{ section.settings.chip_women_link | default: routes.all_products_collection_url }}">{{ section.settings.chip_women_label }}</a>
+      {%- endif -%}
+      {%- if section.settings.chip_kids_label != blank -%}
+        <a class="sp-ew__chip" href="{{ section.settings.chip_kids_link | default: routes.all_products_collection_url }}">{{ section.settings.chip_kids_label }}</a>
+      {%- endif -%}
+    </div>
+
+    {%- for i in (0..1) -%}
+      {%- assign panel_index = i -%}
+      {%- if panel_index == 0 -%}
+        {%- assign coll = section.settings.tab_optical_collection -%}
+      {%- else -%}
+        {%- assign coll = section.settings.tab_sunglasses_collection -%}
+      {%- endif -%}
+      <div class="sp-ew__panel" id="sp-panel-{{ section.id }}-{{ panel_index }}" role="tabpanel" aria-labelledby="sp-tab-{{ section.id }}-{{ panel_index }}" {% unless panel_index == 0 %}hidden{% endunless %} data-panel="{{ panel_index }}">
+        <ul class="sp-ew__track" role="list">
+          {%- if section.settings.show_intro_card -%}
+            <li class="sp-ew__intro-item">
+              <a class="sp-ew__intro" href="{{ coll.url | default: routes.all_products_collection_url }}">
+                <h3>{{ section.settings.intro_title | default: 'Frames for every day' }}</h3>
+                {%- if section.settings.intro_text != blank -%}
+                  <p>{{ section.settings.intro_text }}</p>
+                {%- endif -%}
+                <span>{{ section.settings.intro_link_label | default: 'Pick your frame' }} &rarr;</span>
+              </a>
+            </li>
+          {%- endif -%}
+          {%- if coll != blank and coll.products.size > 0 -%}
+            {%- assign lazy = true -%}
+            {%- for product in coll.products limit: section.settings.products_to_show -%}
+              <li class="sp-ew__item">
+                {% render 'card-product',
+                  card_product: product,
+                  media_aspect_ratio: 'portrait',
+                  show_secondary_image: true,
+                  show_vendor: true,
+                  show_rating: false,
+                  lazy_load: lazy,
+                  section_id: section.id,
+                  quick_add: 'standard',
+                  product_view_context: 'collection'
+                %}
+              </li>
+              {%- assign lazy = true -%}
+            {%- endfor -%}
+          {%- else -%}
+            {%- for i in (1..section.settings.products_to_show) -%}
+              <li class="sp-ew__item">
+                {% render 'card-product', media_aspect_ratio: 'portrait', lazy_load: false, placeholder_image: 'product-apparel-1' %}
+              </li>
+            {%- endfor -%}
+          {%- endif -%}
+        </ul>
+        <div class="sp-ew__dots" data-dots="{{ panel_index }}"></div>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('sp-eyewear-{{ section.id }}');
+  if (!root) return;
+  var tabs = root.querySelectorAll('.sp-ew__tab');
+  var panels = root.querySelectorAll('.sp-ew__panel');
+
+  function activate(index) {
+    tabs.forEach(function (t, i) { t.setAttribute('aria-selected', i === index ? 'true' : 'false'); });
+    panels.forEach(function (p, i) { p.hidden = i !== index; });
+    buildDots(index);
+  }
+  tabs.forEach(function (t, i) { t.addEventListener('click', function () { activate(i); }); });
+
+  function buildDots(index) {
+    var panel = panels[index];
+    if (!panel) return;
+    var track = panel.querySelector('.sp-ew__track');
+    var dotWrap = panel.querySelector('.sp-ew__dots');
+    if (!track || !dotWrap) return;
+    var items = track.querySelectorAll('.sp-ew__item, .sp-ew__intro-item');
+    if (items.length <= 1) { dotWrap.innerHTML = ''; return; }
+    dotWrap.innerHTML = '';
+    items.forEach(function (item, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sp-ew__dot';
+      b.setAttribute('aria-label', 'Slide ' + (i + 1));
+      b.addEventListener('click', function () {
+        track.scrollTo({ left: item.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+      });
+      dotWrap.appendChild(b);
+    });
+    updateDots(track, dotWrap);
+  }
+
+  function updateDots(track, dotWrap) {
+    var items = track.querySelectorAll('.sp-ew__item, .sp-ew__intro-item');
+    var dots = dotWrap.querySelectorAll('.sp-ew__dot');
+    var closest = 0, min = Infinity;
+    items.forEach(function (item, i) {
+      var d = Math.abs((item.offsetLeft - track.offsetLeft) - track.scrollLeft);
+      if (d < min) { min = d; closest = i; }
+    });
+    dots.forEach(function (d, i) { d.classList.toggle('is-active', i === closest); });
+  }
+
+  panels.forEach(function (panel, index) {
+    var track = panel.querySelector('.sp-ew__track');
+    var dotWrap = panel.querySelector('.sp-ew__dots');
+    if (track) {
+      track.addEventListener('scroll', function () { if (dotWrap) updateDots(track, dotWrap); }, { passive: true });
+    }
+    buildDots(index);
+  });
+
+  root.querySelectorAll('.sp-ew__arrow').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var panel = root.querySelector('.sp-ew__panel:not([hidden])');
+      var track = panel && panel.querySelector('.sp-ew__track');
+      var item = track && track.querySelector('.sp-ew__item, .sp-ew__intro-item');
+      if (!track || !item) return;
+      track.scrollBy({ left: (item.offsetWidth + 24) * parseInt(btn.dataset.dir, 10), behavior: 'smooth' });
+    });
+  });
+
+  buildDots(0);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Paris Chic Eyewear",
+  "tag": "section",
+  "class": "section-parischic-eyewear",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Eyewear" },
+    { "type": "header", "content": "Tabs" },
+    { "type": "text", "id": "tab_optical_label", "label": "Optical tab label", "default": "Optical Frames" },
+    { "type": "collection", "id": "tab_optical_collection", "label": "Optical collection" },
+    { "type": "text", "id": "tab_sunglasses_label", "label": "Sunglasses tab label", "default": "Sunglasses" },
+    { "type": "collection", "id": "tab_sunglasses_collection", "label": "Sunglasses collection" },
+    { "type": "header", "content": "Gender chips" },
+    { "type": "text", "id": "chip_men_label", "label": "Men label", "default": "Men" },
+    { "type": "url", "id": "chip_men_link", "label": "Men link" },
+    { "type": "text", "id": "chip_women_label", "label": "Women label", "default": "Women" },
+    { "type": "url", "id": "chip_women_link", "label": "Women link" },
+    { "type": "text", "id": "chip_kids_label", "label": "Kids label", "default": "Kids" },
+    { "type": "url", "id": "chip_kids_link", "label": "Kids link" },
+    { "type": "header", "content": "Intro card" },
+    { "type": "checkbox", "id": "show_intro_card", "label": "Show intro card", "default": true },
+    { "type": "text", "id": "intro_title", "label": "Intro title", "default": "Find your frame" },
+    { "type": "textarea", "id": "intro_text", "label": "Intro text", "default": "Discover independent designers from Paris and beyond." },
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 8, "step": 1, "default": 4 }
+  ],
+  "presets": [
+    { "name": "Paris Chic Eyewear" }
+  ]
+}
+{% endschema %}

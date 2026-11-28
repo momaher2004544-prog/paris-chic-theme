@@ -1,0 +1,253 @@
+<style>
+  .brands-parischic {
+    background: #fff;
+    padding: 4.8rem 0 5.6rem;
+    border-bottom: 0;
+  }
+  .brands-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.6rem;
+    text-align: start;
+    margin-bottom: 2.8rem;
+  }
+  .brands-header h2 {
+    font-family: var(--font-heading-family);
+    font-size: 3.6rem;
+    color: #161616;
+    margin: 0;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    border: 0;
+    padding: 0;
+  }
+  .brands-header a {
+    font-family: var(--font-body-family);
+    font-size: 1.4rem;
+    color: #161616;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .brands-header a:hover {
+    text-decoration: underline;
+  }
+  .brands-carousel-wrapper { position: relative; }
+  .brands-scroll {
+    display: flex;
+    gap: 2.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 1rem;
+    min-height: 340px;
+  }
+  .brands-scroll::-webkit-scrollbar { height: 4px; }
+  .brands-scroll::-webkit-scrollbar-thumb { background: #c8c2b8; border-radius: 2px; }
+  .brands-card {
+    flex: 0 0 290px;
+    scroll-snap-align: start;
+    background: #f7f5f2;
+    border: 1px solid rgba(20,24,32,0.06);
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brands-card-image {
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+  .brands-card-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .brands-card-name {
+    font-family: var(--font-heading-family);
+    font-size: 22px;
+    font-weight: 600;
+    color: #0f2e50;
+    margin: 0 0 2rem;
+    text-transform: none;
+  }
+  .brands-card .pc-btn {
+    width: 80%;
+    display: block;
+    margin: 0 auto;
+  }
+  .brands-card-placeholder { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 3rem; font-weight: 700; color: #09bec5; background: #fff; border-radius: 8px; }
+  .brands-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #0f2e50;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: all 0.3s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .brands-nav-btn:hover { background: #1a2748; }
+  .brands-nav-btn--prev { left: -22px; }
+  .brands-nav-btn--next { right: -22px; }
+  .brands-nav-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 640px) {
+    .brands-scroll { gap: 1rem; padding-left: 1.5rem; padding-right: 1.5rem; }
+    .brands-card { flex: 0 0 calc(100vw - 3rem); }
+    .brands-nav-btn { display: none; }
+  }
+</style>
+
+<div class="brands-parischic" id="designer-spotlight">
+  <div class="page-width">
+    <div class="brands-header">
+      <h2>{% if request.locale.iso_code contains 'ar' %}مصممون مميزون{% else %}{{ section.settings.title }}{% endif %}</h2>
+      <a href="/collections">{% if request.locale.iso_code contains 'ar' %}كل المصممين{% else %}{{ section.settings.subtitle }}{% endif %} →</a>
+    </div>
+    <div class="brands-carousel-wrapper">
+      <button class="brands-nav-btn brands-nav-btn--prev" aria-label="Previous">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="brands-scroll" tabindex="0" role="list" aria-label="Brand carousel">
+        {% for block in section.blocks %}
+          <div class="brands-card" role="listitem" {{ block.shopify_attributes }}>
+            <div class="brands-card-image">
+              {% if block.settings.image != blank %}
+                <img src="{{ block.settings.image | img_url: '300x' }}" alt="{{ block.settings.name }}" loading="lazy" width="300" height="300">
+              {% elsif block.settings.image_url != blank %}
+                <img src="{{ block.settings.image_url }}" alt="{{ block.settings.name }}" loading="lazy" width="300" height="300" style="object-fit:contain;">
+              {% else %}
+                <div class="brands-card-placeholder">{{ block.settings.name | slice: 0, 2 | upcase }}</div>
+              {% endif %}
+            </div>
+            <h3 class="brands-card-name">{{ block.settings.name }}</h3>
+            <a href="{{ block.settings.link }}" class="pc-btn pc-btn--primary">{% if request.locale.iso_code contains 'ar' %}تسوق الآن{% else %}{{ block.settings.button_text }}{% endif %}</a>
+          </div>
+        {% endfor %}
+      </div>
+      <button class="brands-nav-btn brands-nav-btn--next" aria-label="Next">
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  document.querySelectorAll('.brands-carousel-wrapper').forEach(function(wrapper) {
+    var scroller = wrapper.querySelector('.brands-scroll');
+    var card = scroller.querySelector('.brands-card');
+    var distance = card.offsetWidth + 40;
+
+    function smoothScrollTo(targetLeft, duration) {
+      var startLeft = scroller.scrollLeft;
+      var change = targetLeft - startLeft;
+      var startTime = null;
+      function animate(currentTime) {
+        if (!startTime) startTime = currentTime;
+        var elapsed = currentTime - startTime;
+        var progress = Math.min(elapsed / duration, 1);
+        var eased = progress < 0.5 ? 2*progress*progress : 1-Math.pow(-2*progress+2,2)/2;
+        scroller.scrollLeft = startLeft + change * eased;
+        if (progress < 1) requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+    }
+
+    var prevBtn = wrapper.querySelector('.brands-nav-btn--prev');
+    var nextBtn = wrapper.querySelector('.brands-nav-btn--next');
+    if (prevBtn) prevBtn.addEventListener('click', function() {
+      smoothScrollTo(scroller.scrollLeft - distance, 700);
+    });
+    if (nextBtn) nextBtn.addEventListener('click', function() {
+      smoothScrollTo(scroller.scrollLeft + distance, 700);
+    });
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Paris Chic Brands",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "The Brands We Carry"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Discover our curated selection of premium eyewear"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Brand Image"
+        },
+        {
+          "type": "text",
+          "id": "image_url",
+          "label": "Image URL (fallback)",
+          "info": "Used when no uploaded image is set. Paste a CDN URL."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Brand Name",
+          "default": "Brand Name"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Collection Link",
+          "info": "Link to the brand's collection page"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Shop Now"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Paris Chic Brands",
+      "blocks": [
+        { "type": "brand", "settings": { "name": "Anne et Valentin", "button_text": "Shop Now", "link": "/collections/anne-et-valentin" } },
+        { "type": "brand", "settings": { "name": "IZIPIZI", "button_text": "Shop Now", "link": "/collections/izipizi" } },
+        { "type": "brand", "settings": { "name": "Le Petit Lunetier", "button_text": "Shop Now", "link": "/collections/le-petit-lunetier" } },
+        { "type": "brand", "settings": { "name": "Lesca", "button_text": "Shop Now", "link": "/collections/lesca" } },
+        { "type": "brand", "settings": { "name": "BALI", "button_text": "Shop Now", "link": "/collections/bali" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

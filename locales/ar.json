@@ -1,0 +1,780 @@
+{
+  "general": {
+    "password_page": {
+      "login_form_heading": "ادخُل إلى المتجر باستخدام كلمة المرور:",
+      "login_password_button": "ادخُل باستخدام كلمة المرور",
+      "login_form_password_label": "كلمة المرور",
+      "login_form_password_placeholder": "كلمة المرور الخاصة بك",
+      "login_form_error": "كلمة المرور خاطئة!",
+      "login_form_submit": "ادخُل",
+      "admin_link_html": "هل أنت صاحب المتجر؟ <a href=\"/admin\" class=\"link underlined-link\">سجّل الدخول من هنا</a>",
+      "powered_by_shopify_html": "يُشغَّل هذا المتجر بواسطة {{ shopify }}"
+    },
+    "social": {
+      "alt_text": {
+        "share_on_facebook": "شارك على Facebook",
+        "share_on_twitter": "شارك على X",
+        "share_on_pinterest": "شارك على Pinterest"
+      },
+      "links": {
+        "twitter": "X (Twitter)",
+        "facebook": "Facebook",
+        "pinterest": "Pinterest",
+        "instagram": "Instagram",
+        "tumblr": "Tumblr",
+        "snapchat": "Snapchat",
+        "youtube": "YouTube",
+        "vimeo": "Vimeo",
+        "tiktok": "TikTok"
+      }
+    },
+    "continue_shopping": "متابعة التسوّق",
+    "pagination": {
+      "label": "التنقّل بين الصفحات",
+      "page": "صفحة {{ number }}",
+      "next": "الصفحة التالية",
+      "previous": "الصفحة السابقة"
+    },
+    "search": {
+      "search": "بحث",
+      "reset": "مسح مصطلح البحث"
+    },
+    "cart": {
+      "view": "عرض السلّة ({{ count }})",
+      "view_empty_cart": "عرض السلّة",
+      "item_added": "تمت إضافة المنتج إلى سلّتك"
+    },
+    "share": {
+      "close": "إغلاق المشاركة",
+      "copy_to_clipboard": "نسخ الرابط",
+      "share_url": "الرابط",
+      "success_message": "تم نسخ الرابط إلى الحافظة"
+    },
+    "slider": {
+      "of": "من",
+      "next_slide": "المرور إلى اليمين",
+      "previous_slide": "المرور إلى اليسار",
+      "name": "شرائح مرئية"
+    }
+  },
+  "newsletter": {
+    "label": "البريد الإلكتروني",
+    "success": "شكرًا لاشتراكك",
+    "button_label": "اشتراك"
+  },
+  "accessibility": {
+    "skip_to_text": "انتقل إلى المحتوى",
+    "skip_to_product_info": "انتقل إلى معلومات المنتج",
+    "close": "إغلاق",
+    "unit_price_separator": "لكل",
+    "vendor": "المورّد:",
+    "error": "خطأ",
+    "refresh_page": "يؤدي اختيار مختلف إلى تحديث الصفحة بالكامل.",
+    "link_messages": {
+      "new_window": "يُفتتح في نافذة جديدة.",
+      "external": "يُفتتح موقعًا خارجيًا."
+    },
+    "loading": "جارٍ التحميل...",
+    "total_reviews": "إجمالي التقييمات",
+    "star_reviews_info": "{{ rating_value }} من {{ rating_max }} نجوم",
+    "collapsible_content_title": "محتوى قابل للطيّ",
+    "complementary_products": "منتجات مكمّلة"
+  },
+  "blogs": {
+    "article": {
+      "blog": "المدوّنة",
+      "read_more_title": "اقرأ المزيد: {{ title }}",
+      "comments": {
+        "one": "تعليق {{ count }}",
+        "other": "{{ count }} تعليقات"
+      },
+      "moderated": "يرجى ملاحظة أن التعليقات تحتاج إلى موافقة قبل نشرها.",
+      "comment_form_title": "اترك تعليقًا",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "message": "التعليق",
+      "post": "نشر التعليق",
+      "back_to_blog": "العودة إلى المدوّنة",
+      "share": "شارك هذا المقال",
+      "success": "تم نشر تعليقك بنجاح! شكرًا لك!",
+      "success_moderated": "تم نشر تعليقك بنجاح. سننشره بعد قليل، حيث أن مدوّنتنا تخضع للإشراف."
+    }
+  },
+  "onboarding": {
+    "product_title": "عنوان منتج تجريبي",
+    "collection_title": "اسم مجموعتك"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "أضف إلى السلّة",
+      "choose_options": "اختر الخيارات",
+      "choose_product_options": "اختر الخيارات لـ {{ product_name }}",
+      "description": "الوصف",
+      "inventory_in_stock": "متوفر",
+      "inventory_in_stock_show_count": "{{ quantity }} متوفر",
+      "inventory_low_stock": "الكمية محدودة",
+      "inventory_low_stock_show_count": "الكمية محدودة: {{ quantity }} متبقية",
+      "inventory_out_of_stock": "غير متوفر",
+      "inventory_out_of_stock_continue_selling": "متوفر",
+      "sku": "رمز المنتج",
+      "on_sale": "تخفيض",
+      "product_variants": "خيارات المنتج",
+      "media": {
+        "gallery_viewer": "عارض المعرض",
+        "load_image": "تحميل الصورة {{ index }} في عرض المعرض",
+        "load_model": "تحميل النموذج ثلاثي الأبعاد {{ index }} في عرض المعرض",
+        "load_video": "تشغيل الفيديو {{ index }} في عرض المعرض",
+        "image_available": "الصورة {{ index }} متاحة الآن في عرض المعرض",
+        "open_media": "فتح الوسائط {{ index }} في النافذة المنبثقة",
+        "play_model": "تشغيل العارض ثلاثي الأبعاد",
+        "play_video": "تشغيل الفيديو"
+      },
+      "nested_label": "{{ title }} لـ {{ parent_title }}",
+      "quantity": {
+        "label": "الكمية",
+        "input_label": "الكمية لـ {{ product }}",
+        "increase": "زيادة الكمية لـ {{ product }}",
+        "decrease": "تقليل الكمية لـ {{ product }}",
+        "minimum_of": "الحد الأدنى {{ quantity }}",
+        "maximum_of": "الحد الأقصى {{ quantity }}",
+        "multiples_of": "مضاعفات {{ quantity }}",
+        "min_of": "الحد الأدنى {{ quantity }}",
+        "max_of": "الحد الأقصى {{ quantity }}",
+        "in_cart_html": "<span class=\"quantity-cart\">{{ quantity }}</span> في السلّة",
+        "in_cart_aria_label": "الكمية ({{ quantity }} في السلّة)",
+        "note": "عرض قواعد الكمية"
+      },
+      "volume_pricing": {
+        "title": "التسعير بالجملة",
+        "note": "تسعير بالجملة متاح",
+        "minimum": "{{ quantity }}+",
+        "price_at_each_html": "بسعر {{ price }} للقطعة",
+        "price_range": "{{ minimum }} - {{ maximum }}"
+      },
+      "pickup_availability": {
+        "view_store_info": "عرض معلومات المتجر",
+        "check_other_stores": "التحقق من التوفر في متاجر أخرى",
+        "pick_up_available": "الاستلام متاح",
+        "pick_up_available_at_html": "الاستلام متاح في <span class=\"color-foreground\">{{ location_name }}</span>",
+        "pick_up_unavailable_at_html": "الاستلام غير متاح حاليًا في <span class=\"color-foreground\">{{ location_name }}</span>",
+        "unavailable": "تعذّر تحميل معلومات التوفر للاستلام",
+        "refresh": "تحديث"
+      },
+      "price": {
+        "from_price_html": "يبدأ من {{ price }}",
+        "regular_price": "السعر العادي",
+        "sale_price": "سعر التخفيض",
+        "unit_price": "سعر الوحدة"
+      },
+      "share": "شارك هذا المنتج",
+      "sold_out": "نفذ من المخزون",
+      "unavailable": "غير متاح",
+      "vendor": "المورّد",
+      "value_unavailable": "{{ option_value }} - غير متاح",
+      "variant_sold_out_or_unavailable": "الخيار نفد أو غير متاح",
+      "trust": {
+        "free_shipping": "شحن مجاني للطلبات فوق ٥٠٠ درهم",
+        "easy_returns": "إرجاع سهل خلال ١٤ يومًا",
+        "secure_checkout": "دفع آمن"
+      },
+      "video_exit_message": "يُفتح {{ title }} فيديو ملء الشاشة في نفس النافذة.",
+      "view_full_details": "عرض التفاصيل الكاملة",
+      "xr_button": "عرض في مساحتك",
+      "xr_button_label": "عرض في مساحتك، يُحمّل العنصر في نافذة الواقع المعزّز",
+      "taxes_included": "الضرائب مشمولة.",
+      "duties_included": "الرسوم الجمركية مشمولة.",
+      "duties_and_taxes_included": "الرسوم الجمركية والضرائب مشمولة.",
+      "warranty_title": "ضمان سنة واحدة",
+      "warranty_text": "جميع الإطارات مغطاة بضمان سنة واحدة ضد عيوب التصنيع.",
+      "shipping_policy_html": "<a href=\"{{ link }}\">الشحن</a> يُحسب عند إتمام الطلب."
+    },
+    "modal": {
+      "label": "معرض الوسائط"
+    },
+    "facets": {
+      "filter_and_operator_subtitle": "مطابقة الكل",
+      "apply": "تطبيق",
+      "clear": "مسح",
+      "clear_all": "إزالة الكل",
+      "from": "من",
+      "filter_and_sort": "تصفية وترتيب",
+      "filter_by_label": "تصفية:",
+      "filter_button": "تصفية",
+      "filters_selected": {
+        "one": "{{ count }} مُحدَّد",
+        "other": "{{ count }} مُحدَّدة"
+      },
+      "filter_selected_accessibility": "{{ type }} ({{ count }} فلاتر مُحدَّدة)",
+      "show_more": "عرض المزيد",
+      "show_less": "عرض أقل",
+      "max_price": "أعلى سعر هو {{ price }}",
+      "product_count": {
+        "one": "{{ product_count }} من {{ count }} منتج",
+        "other": "{{ product_count }} من {{ count }} منتجات"
+      },
+      "product_count_simple": {
+        "one": "{{ count }} منتج",
+        "other": "{{ count }} منتجات"
+      },
+      "reset": "إعادة تعيين",
+      "sort_button": "ترتيب",
+      "sort_by_label": "ترتيب حسب:",
+      "to": "إلى",
+      "clear_filter": "إزالة الفلتر"
+    }
+  },
+  "templates": {
+    "search": {
+      "no_results": "لم يتم العثور على نتائج لـ “{{ terms }}”. تحقق من الإملاء أو استخدم كلمة أو عبارة مختلفة.",
+      "page": "صفحة",
+      "products": "منتجات",
+      "results_pages_with_count": {
+        "one": "{{ count }} صفحة",
+        "other": "{{ count }} صفحات"
+      },
+      "results_suggestions_with_count": {
+        "one": "{{ count }} اقتراح",
+        "other": "{{ count }} اقتراحات"
+      },
+      "results_products_with_count": {
+        "one": "{{ count }} منتج",
+        "other": "{{ count }} منتجات"
+      },
+      "results_with_count": {
+        "one": "{{ count }} نتيجة",
+        "other": "{{ count }} نتائج"
+      },
+      "results_with_count_and_term": {
+        "one": "{{ count }} نتيجة وُجدت لـ “{{ terms }}”",
+        "other": "{{ count }} نتائج وُجدت لـ “{{ terms }}”"
+      },
+      "title": "نتائج البحث",
+      "search_for": "البحث عن “{{ terms }}”",
+      "suggestions": "اقتراحات",
+      "pages": "صفحات"
+    },
+    "cart": {
+      "cart": "السلّة"
+    },
+    "contact": {
+      "form": {
+        "title": "نموذج الاتصال",
+        "name": "الاسم",
+        "email": "البريد الإلكتروني",
+        "phone": "رقم الهاتف",
+        "comment": "الرسالة",
+        "send": "إرسال",
+        "post_success": "شكرًا لاتصالك بنا. سنردّ عليك في أقرب وقت ممكن.",
+        "error_heading": "يرجى تعديل ما يلي:"
+      }
+    },
+    "404": {
+      "title": "الصفحة غير موجودة",
+      "subtext": "404"
+    }
+  },
+  "sections": {
+    "nav": {
+      "home": "الرئيسية",
+      "all_products": "جميع المنتجات",
+      "collections": "المجموعات",
+      "contact": "اتصل بنا",
+      "about": "من نحن",
+      "feedback": "آرائكم"
+    },
+    "trust_badges": {
+      "secure_checkout": "الدفع الآمن",
+      "secure_checkout_text": "معالجة الدفع المشفرة بـ SSL",
+      "free_delivery": "توصيل مجاني",
+      "free_delivery_text": "شحن مجاني على الطلبات فوق 500 درهم",
+      "easy_returns": "إرجاع خلال 14 يوم",
+      "easy_returns_text": "إرجاع سهل خلال 14 يومًا",
+      "visit_us": "زورنا",
+      "visit_us_text": "جرّب النظارات في متجرنا بدبي",
+      "payment_options": "خيارات الدفع",
+      "payment_options_text": "فيزا، ماستركارد، أمريكان إكسبريس والمزيد"
+    },
+    "about": {
+      "hero_title": "عن باريس شيك",
+      "hero_subtitle": "حيث تلتقي الأناقة الباريسية بالفخامة الشرقية",
+      "hero_btn_1": "تسوّق المجموعة",
+      "hero_btn_2": "قصتنا",
+      "story_title": "قصة باريس شيك",
+      "story_paragraph_1": "ولدت باريس شيك من شغف بالأزياء المستقلة والأناقة الباريسية. مستوحاة من شوارع باريس ومصنوعة بأعلى معايير الدقة، تجمع نظاراتنا بين التصميم الخالد والتعبير العصري.",
+      "story_paragraph_2": "كل إطار يحكي قصة — عن الثقة، عن الأناقة، عن امرأة تعرف ما تريد. من أزقة لوماريه إلى الكثبان الذهبية في الخليج العربي، باريس شيك لمن يجرؤ على التميز.",
+      "story_paragraph_3": "نؤمن بأن الفخامة ليست مجرد سعر — إنها تجربة. لهذا صُممت كل زوج من نظارات باريس شيك لتمنحك الشعور بالقوة والأناقة والتميز без اعتذار.",
+      "team_title": "تعرّف على الفريق",
+      "team_member_1_name": "أمينة خوري",
+      "team_member_1_role": "مديرة إبداعية",
+      "team_member_2_name": "جان بيير دوبوا",
+      "team_member_2_role": "رئيس قسم التصميم",
+      "team_member_3_name": "ليلى حسن",
+      "team_member_3_role": "مديرة العلامة التجارية"
+    },
+    "why_us": {
+      "heading": "لماذا باريس شيك",
+      "slide_1_heading": "الإبداع",
+      "slide_1_bullet_1_label": "فنية:",
+      "slide_1_bullet_1_text": "تصاميم مختارة بعناية من مبدعين مستقلين تتجاوز صيحات السوق العامة",
+      "slide_1_bullet_2_label": "روح باريسية:",
+      "slide_1_bullet_2_text": "كل إطار يُختار لشخصيته الفريدة وروحه الفنية.",
+      "slide_1_bullet_3_label": "إطلالة مميزة:",
+      "slide_1_bullet_3_text": "نظارات مميزة لمن يفضلون الريادة لا الاتباع.",
+      "slide_2_heading": "جودة تشعر بها",
+      "slide_2_bullet_1_label": "تراث فرنسي:",
+      "slide_2_bullet_1_text": "إطارات أصلية 'صنع في فرنسا'، مصقولة يدوياً من أسيتات فاخرة ومتينة.",
+      "slide_2_bullet_2_label": "فخامة خفيفة:",
+      "slide_2_bullet_2_text": "مصممة بخبرة لتوفير مقاس مريح يتحمل أسلوب الحياة النشط.",
+      "slide_2_bullet_3_label": "حماية كاملة:",
+      "slide_2_bullet_3_text": "عدسات عالية الوضوح مع حماية قصوى من الأشعة فوق البنفسجية ولمسة نهائية خالية من العيوب.",
+      "slide_3_heading": "تصميم باريسي في دبي",
+      "slide_3_bullet_1_label": "أناقة أوروبية، سهولة محلية:",
+      "slide_3_bullet_1_text": "تصميم فاخر يوصلك إلى باب منزلك مع شحن مجاني داخل الإمارات.",
+      "slide_3_bullet_2_label": "حسب جدولك:",
+      "slide_3_bullet_2_text": "استمتع بالتوصيل في اليوم التالي أو احجز جلسة قياس حصرية 'جرب قبل الشراء'.",
+      "slide_3_bullet_3_label": "أناقة بلا مخاطر:",
+      "slide_3_bullet_3_text": "تسوق بثقة بفضل سياسة الإرجاع السلسة لمدة 14 يوماً.",
+      "slide_4_heading": "ضمان سنة واحدة",
+      "slide_4_bullet_1_label": "عيوب التصنيع:",
+      "slide_4_bullet_1_text": "جميع الإطارات مغطاة بضمان سنة واحدة ضد عيوب التصنيع.",
+      "slide_4_bullet_2_label": "راحة بالك:",
+      "slide_4_bullet_2_text": "نحن نضمن جودة إطاراتنا بتغطية ضمان شاملة.",
+      "slide_4_bullet_3_label": "بدون متاعب:",
+      "slide_4_bullet_3_text": "ما عليك سوى التواصل معنا وسنقوم بإصلاح أو استبدال إطارك بدون أي تكلفة إضافية."
+    },
+    "story": {
+      "tagline": "تراثنا",
+      "heading": "قصة باريس شيك",
+      "paragraph": "وُلدت باريس شيك من شغف بالأزياء المستقلة والأناقة الباريسية. مستوحاة من شوارع باريس ومصنوعة بأعلى معايير الدقة، تجمع نظاراتنا بين التصميم الخالد والتعبير العصري. كل إطار يُروى قصة — عن الثقة، عن الأناقة، عن امرأة تعرف ما تريد.",
+      "cta_button": "اكتشف قصتنا"
+    },
+    "frame_moment": {
+      "heading": "إطار اللحظة",
+      "slide_1_heading": "حقاً. تبدو رائعة بهذا الشكل.",
+      "slide_1_text": "تجمع قطع النظارات الباريسية هذه بين الأناقة والراحة بكل سهولة. خفيفة الوزن لكنها متينة، توفر مقاساً مثالياً مع جعل كل إطلالة مميزة. أنيقة ومتعددة الاستخدامات ومصنوعة من أجود المواد، إنها مثالية للارتداء اليومي أو المناسبات الخاصة.",
+      "slide_2_heading": "تأكّد فور رؤيتها",
+      "slide_2_text": "تحوّل قطع النظارات الباريسية هذه أي إطلالة بأناقة لا مثيل لها. خفيفة ومتينة في آن واحد، توفر راحة تدوم طوال اليوم مع لمسة من الفخامة تناسب أي مناسبة.",
+      "slide_3_heading": "انطباع يدوم",
+      "slide_3_text": "تحدث قطع النظارات الباريسية هذه تأثيراً مذهلاً مع كل نظرة. صممت للراحة والأناقة، وتتناسب بشكل مثالي وتبرز ملامحك. متينة ومتعددة الاستخدامات، إنها مثالية للارتداء طوال اليوم.",
+      "slide_4_heading": "فخامة تشعر بها",
+      "slide_4_text": "تقدم قطع النظارات الباريسية هذه راحة فاخرة مع رفع مستوى أناقتك. خفيفة الوزن ومثالية المقاس، يمكن ارتداؤها طوال اليوم دون أي تنازل. مصنوعة من أجود المواد، إنها مثالية للعمل أو الخروجات أو التنزه في المدينة."
+    },
+    "upgrade_cta": {
+      "heading": "ارتقِ بتجربة نظاراتك",
+      "subtext": "استكشف مجموعة واسعة من النظارات الأنيقة واعثر على المقاس المثالي لك",
+      "button_label": "تسوق الآن"
+    },
+    "feedback": {
+      "feedback_title": "شاركنا تجربتك",
+      "feedback_subtitle": "ملاحظاتك تساعدنا في خلق تجارب نظارات استثنائية",
+      "rating_label": "التقييم",
+      "name_label": "الاسم",
+      "name_placeholder": "اسمك",
+      "email_label": "البريد الإلكتروني",
+      "email_placeholder": "بريدك@الإلكتروني.com",
+      "message_label": "ملاحظاتك",
+      "message_placeholder": "شاركنا تجربتك معنا...",
+      "submit_button": "إرسال الملاحظات",
+      "success_message": "شكراً لملاحظاتك! نحن نقدر رأيك.",
+      "reviews_title": "ماذا يقول عملاؤنا",
+      "review_1_text": "إطارات مذهلة حقاً. الجودة استثنائية والمقاس مثالي.",
+      "review_1_name": "سوفي م.",
+      "review_2_text": "أناقة باريسية حقيقية. هذه النظارات الشمسية هي عمل فني.",
+      "review_2_name": "لوران د.",
+      "review_3_text": "حرفية فاخرة بأعلى مستوى. تستحق كل درهم.",
+      "review_3_name": "إيما ك."
+    },
+    "parischic_footer": {
+      "newsletter_heading": "انضم إلى Chic Club",
+      "newsletter_text": "اشترك في نشرتنا الإخبارية واحصل على جميع التحديثات الحصرية والوصول المبكر والخصومات.",
+      "newsletter_placeholder": "أدخل بريدك الإلكتروني",
+      "newsletter_button": "إرسال",
+      "shop_heading": "تسوق",
+      "link_home": "الرئيسية",
+      "link_shop": "تسوق",
+      "link_about": "من نحن",
+      "link_search": "بحث",
+      "link_contact": "اتصل بنا",
+      "link_privacy": "سياسة الخصوصية",
+      "link_refund": "سياسة الاسترجاع والاسترداد",
+      "link_faq": "الأسئلة الشائعة",
+      "join_chic_club": "انضم إلى Chic Club",
+      "sign_up_discount": "سجّل واحصل على خصم 25% على أول طلب",
+      "hours": "الاثنين–السبت 10ص–10م · الأحد 10ص–12ص",
+      "get_directions": "احصل على الاتجاهات",
+      "all_rights_reserved": "جميع الحقوق محفوظة"
+    },
+    "reserve_fitting": {
+      "name_placeholder": "اسمك الكامل",
+      "name_error": "الرجاء إدخال اسمك (حرفان على الأقل).",
+      "email_placeholder": "بريدك@الإلكتروني.com",
+      "email_error": "الرجاء إدخال بريد إلكتروني صحيح.",
+      "phone_label": "رقم الهاتف",
+      "phone_placeholder": "+971 5x xxx xxxx",
+      "phone_error": "الرجاء إدخال رقم هاتف صحيح.",
+      "preferred_date": "التاريخ المفضل",
+      "preferred_time": "الوقت المفضل",
+      "time_placeholder": "اختر وقتاً",
+      "time_morning": "صباحاً (10 صباحاً - 12 ظهراً)",
+      "time_afternoon": "بعد الظهر (2 ظهراً - 5 مساءً)",
+      "time_evening": "مساءً (6 مساءً - 8 مساءً)",
+      "additional_notes": "ملاحظات إضافية",
+      "message_placeholder": "هل هناك إطارات معينة ترغب في تجربتها؟",
+      "date_error": "الرجاء اختيار تاريخ مفضل.",
+      "modal_title": "احجز جلسة قياس",
+      "modal_subtitle": "احجز موعداً خاصاً في بوتيكنا بدبي",
+      "submit_button": "احجز جلستي",
+      "confirmation_heading": "شكراً لك",
+      "confirmation_message": "تم إرسال طلب حجز جلسة القياس. سنتواصل معك خلال 24 ساعة لتأكيد موعدك.",
+      "close_button": "إغلاق"
+    },
+    "product_page": {
+      "tab_description": "الوصف",
+      "tab_reviews": "التقييمات",
+      "tab_shipping": "الشحن والاسترجاع",
+      "reserve_fitting_btn": "احجز موعداً",
+      "or_call": "أو اتصل على",
+      "share": "مشاركة",
+      "you_may_also_like": "قد يعجبك أيضاً",
+      "shipping_returns_text": "إرجاع سهل خلال ١٤ يومًا على المنتجات غير المستعملة مع الملصقات. للتفاصيل، زوروا صفحة <a href=\"/pages/refund-return-policy\">سياسة الاسترجاع</a>."
+    },
+    "header": {
+      "menu": "القائمة"
+    },
+    "page": {
+      "title": "عنوان الصفحة"
+    },
+    "footer": {
+      "payment": "طرق الدفع"
+    },
+    "featured_blog": {
+      "onboarding_title": "مقال المدونة",
+      "onboarding_content": "قدم لعملائك ملخصاً لمقال مدونتك",
+      "view_all": "عرض الكل"
+    },
+    "featured_collection": {
+      "view_all": "عرض الكل"
+    },
+    "collection_template": {
+      "title": "المجموعة"
+    },
+    "product_tags": {
+      "handmade_in_france": "مصنوعة يدويًا في فرنسا",
+      "premium_acetate": "أسيتات فاخرة",
+      "uv_protection": "حماية 100% من الأشعة فوق البنفسجية",
+      "anti_blue_light": "عدسات مضادة للضوء الأزرق",
+      "prescription_ready": "إمكانية تركيب عدسات طبية",
+      "sunglasses": "نظارات شمسية",
+      "optical": "نظارات طبية"
+    },
+    "cart": {
+      "title": "سلتك",
+      "empty": "سلتك فارغة",
+      "note": "تعليمات خاصة للطلب",
+      "estimated_total": "المجموع التقديري",
+      "login": {
+        "title": "هل لديك حساب؟"
+      },
+      "taxes_included_shipping_at_checkout_without_policy": "الضرائب مشمولة. الخصم والشحن يحسب عند الدفع.",
+      "duties_and_taxes_included_shipping_at_checkout_without_policy": "الرسوم الجمركية والضرائب مشمولة. الخصم والشحن يحسب عند الدفع.",
+      "taxes_at_checkout_shipping_at_checkout_without_policy": "الضرائب والخصم والشحن تحسب عند الدفع.",
+      "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "الرسوم الجمركية مشمولة. الضرائب والخصم والشحن تحسب عند الدفع.",
+      "new_estimated_total": "المجموع التقديري الجديد",
+      "checkout": "الدفع",
+      "cart_error": "حدث خطأ أثناء تحديث سلتك. الرجاء المحاولة مرة أخرى.",
+      "headings": {
+        "product": "المنتج",
+        "price": "السعر",
+        "quantity": "الكمية",
+        "total": "المجموع"
+      },
+      "product_disclosure": "الإفصاح عن المنتج"
+    },
+    "quick_order_list": {
+      "product": "المنتج",
+      "variant": "الخيار",
+      "product_total": "المجموع الفرعي للمنتج",
+      "variant_total": "المجموع الفرعي للخيار",
+      "total_items": "إجمالي العناصر",
+      "remove_all": "إزالة الكل"
+    },
+    "slideshow": {
+      "carousel": "عرض الشرائح",
+      "slide": "شريحة",
+      "load_slide": "تحميل الشريحة",
+      "next_slideshow": "الشريحة التالية",
+      "previous_slideshow": "الشريحة السابقة",
+      "pause_slideshow": "إيقاف العرض مؤقتاً",
+      "play_slideshow": "تشغيل العرض"
+    },
+    "visit_us": {
+      "subtitle": "جرّب قبل الشراء في دبي",
+      "title": "تفضّل التجربة بنفسك؟",
+      "body": "اكتشف مجموعتنا الكاملة أونلاين، حيث إطارك التالي على بُعد نقرة واحدة.\n\nتفضّل التجربة بنفسك؟\nزُر مقرّنا في دبي فستيفال سيتي مول، واستمتع بجلسة تصميم شخصية لاختيار الإطار المناسب لك.",
+      "button_1_text": "ابحث عن متجرنا",
+      "button_2_text": "احجز موعدًا للتجربة",
+      "button_3_text": "← انضم إلى Chic Club",
+      "offer_line": "سجّل واحصل على خصم 25% على أول طلب"
+    },
+    "hero": {
+      "heading": "وُلدت في باريس. مستوحاة من العالم.",
+      "subtitle": "نظارات مختارة من مصممين مستقلين، انطلقت من باريس وامتدت إلى عواصم الموضة. كل مجموعة تحمل نظرة خاصة وقصة تخصها.",
+      "button_1": "تعرّف على المصممين",
+      "button_2": "تسوق الوصول الجديد",
+      "badge_title": "حصرياً لدى باريس شيك",
+      "badge_text": "اختر نظارتك"
+    },
+    "parischic_home": {
+      "announcement": "توصيل مجاني في الإمارات",
+      "search_placeholder": "ابحث عن الإطارات والمصممين"
+    },
+    "brands": {
+      "title": "العلامات التجارية المتاحة لدينا",
+      "button": "تسوق الآن"
+    },
+    "best_sellers": {
+      "title": "الأكثر مبيعًا",
+      "button": "عرض المزيد"
+    },
+    "paris_chic_story": {
+      "title": "قصة Paris Chic",
+      "body": "تأسست Paris Chic من شغف حقيقي بالأزياء المستقلة والأناقة الباريسية الراقية. مستوحاة من شوارع باريس الساحرة ومصنوعة بأعلى درجات العناية بأدق التفاصيل، لتجمع نظاراتنا بين التصاميم الكلاسيكية وأساليب التعبير العصرية."
+    },
+    "why_paris_chic": {
+      "title": "لماذا Paris Chic",
+      "creativity": "الإبداع",
+      "creativity_artistry": "لمسة فنية: تصاميم مختارة بعناية من قِبل مبدعين مستقلين تبتعد تماماً عن الموديلات التجارية التقليدية",
+      "creativity_dna": "بصمة باريس: تم اختيار كل إطار ليعكس طابعاً فريداً وروحاً فنية",
+      "creativity_look": "إطلالة استثنائية: نظارات مميزة مُصممة لأولئك الذين يفضلون التميز",
+      "quality": "جودة يمكنك الشعور بها",
+      "quality_heritage": "التراث الفرنسي: إطارات أصلية صُنعت في فرنسا، مصقولة يدويًا ومصنوعة من مادة الأسيتات الفاخرة لتدوم معك طويلاً.",
+      "quality_luxury": "فخامة خفيفة الوزن: صُممت باحترافية لتمنحك راحة فائقة وثباتاً مثالياً يلائم أسلوب حياة مليء بالحيوية.",
+      "quality_protection": "حماية متكاملة: عدسات فائقة الوضوح توفر أقصى حماية من الأشعة فوق البنفسجية بمعدل UV400 مع مظهر نهائي خالٍ من العيوب.",
+      "design_dubai": "تصميم باريسي في دبي",
+      "design_elegance": "أناقة أوروبية بلمسة محلية: تصاميم فاخرة تصلك مباشرة إلى باب منزلك مع خدمة الشحن المجاني داخل الإمارات.",
+      "design_schedule": "بما يناسب وقتك: استمتع بخدمة التوصيل في اليوم التالي، أو احجز تجربة قياس حصرية في المتجر عبر خدمة جرّب قبل الشراء.",
+      "design_risk_free": "تسوق بلا قلق: تسوق بكل ثقة بفضل سياسة الإرجاع السلسة المتاحة على مدار 14 يوماً."
+    },
+    "about_page": {
+      "our_story": "قصتنا",
+      "our_vision": "رؤيتنا",
+      "our_mission": "رسالتنا",
+      "what_we_stand_for": "القيم التي نمثلها"
+    },
+    "contact_page": {
+      "get_in_touch": "هل لديك سؤال أو تعليق؟",
+      "contact_body": "نود أن نسمع منك - يرجى استخدام النموذج لإرسال رسالتك أو أفكارك إلينا.",
+      "info_heading": "تواصل معنا",
+      "info_body": "إذا كان لديك مشكلة أو سؤال يتطلب مساعدة فورية، يمكنك التواصل معنا مباشرة عبر الهاتف أو البريد الإلكتروني. فريقنا جاهز لمساعدتك في العثور على الإطار المثالي.",
+      "info_phone_label": "الهاتف:",
+      "info_address_label": "العنوان:",
+      "info_address": "دبي فستيفال سيتي، دبي، الإمارات العربية المتحدة",
+      "info_hours_label": "ساعات العمل:",
+      "info_hours": "الاثنين–السبت ١٠:٠٠ صباحًا–١٠:٠٠ مساءً، الأحد ١٠:٠٠ صباحًا–١٢:٠٠ منتصف الليل",
+      "map_heading": "زورنا في دبي فستيفال سيتي",
+      "hours_mon_sat": "الاثنين إلى السبت: 10:00 صباحًا - 10:00 مساءً",
+      "hours_sun": "الأحد: 10:00 صباحًا - 12:00 منتصف الليل"
+    },
+    "store_page": {
+      "intro": "تفضل بزيارة متجرنا في دبي فستيفال سيتي واكتشف أحدث مجموعات النظارات لدينا",
+      "location": "الطابق الأرضي - المدخل A - الجانب الشمالي",
+      "mall": "دبي فستيفال سيتي مول",
+      "city": "دبي، الإمارات العربية المتحدة"
+    },
+    "chic_club": {
+      "title": "انضم إلى Chic Club",
+      "subtitle": "كن أول من يعرف عن المنتجات الجديدة والمعاينات الحصرية والعروض الأعضاء فقط.",
+      "offer_line": "سجّل اليوم واحصل على خصم 25% على أول طلب أونلاين.",
+      "benefit_1_title": "وصول مبكر",
+      "benefit_1_desc": "كن أول من يتسوق المجموعات الجديدة قبل إطلاقها للعامة.",
+      "benefit_2_title": "عروض حصرية",
+      "benefit_2_desc": "خصومات وعروض خاصة للأعضاء على مدار العام.",
+      "benefit_3_title": "هدية ترحيبية",
+      "benefit_3_desc": "احصل على خصم 25% على أول طلب عند انضمامك إلى Chic Club.",
+      "button_text": "إنشاء حساب",
+      "already_member": "لديك حساب بالفعل؟",
+      "login_link": "تسجيل الدخول",
+      "redirecting": "جاري تحويلك إلى صفحة التسجيل..."
+    },
+    "refund_policy": {
+      "intro": "نريدك أن تكون راضيًا تمامًا عن مشترياتك. يرجى قراءة سياسة الاسترداد والإرجاع بعناية.",
+      "return_14_days": "يجب إرجاع المنتجات في غضون 14 يومًا من التسليم بحالتها الأصلية مع إرفاق الملصقات.",
+      "exchange_30_days": "يمكنك استبدال المنتجات في غضون 30 يومًا من التسليم، شريطة أن تكون بحالتها الأصلية مع الملصقات.",
+      "refund_processing": "بمجرد استلامنا للمنتج المرتجع، سنقوم بفحصه ومعالجة استرداد أموالك في غضون 5-7 أيام عمل."
+    },
+    "privacy_policy": {
+      "intro": "تصف سياسة الخصوصية هذه كيفية جمعنا واستخدامنا وحمايتنا لمعلوماتك الشخصية عند زيارتك لموقعنا الإلكتروني أو إجراء عملية شراء."
+    },
+    "policy_page": {
+      "breadcrumb_home": "الرئيسية",
+      "trust_title": "لماذا تتسوق من باريس شيك",
+      "trust_secure_title": "مدفوعات آمنة",
+      "trust_secure_text": "إتمام شراء مشفر مع حماية SSL",
+      "trust_returns_title": "إرجاع سهل",
+      "trust_returns_text": "سياسة إرجاع لمدة 14 يوماً، بدون أسئلة",
+      "trust_shipping_title": "شحن سريع",
+      "trust_shipping_text": "يُوصَل إلى باب منزلك في جميع أنحاء الإمارات",
+      "continue_shopping": "مواصلة التسوق"
+    }
+  },
+  "localization": {
+    "country_label": "الدولة/المنطقة",
+    "language_label": "اللغة",
+    "update_language": "تحديث اللغة",
+    "update_country": "تحديث الدولة/المنطقة",
+    "search": "بحث",
+    "popular_countries_regions": "الدول/المناطق الشائعة",
+    "country_results_count": "{{ count }} دول/مناطق وُجدت"
+  },
+  "customer": {
+    "account": {
+      "title": "الحساب",
+      "details": "تفاصيل الحساب",
+      "view_addresses": "عرض العناوين",
+      "return": "العودة إلى تفاصيل الحساب"
+    },
+    "account_fallback": "الحساب",
+    "activate_account": {
+      "title": "تفعيل الحساب",
+      "subtext": "أنشئ كلمة المرور لتفعيل حسابك.",
+      "password": "كلمة المرور",
+      "password_confirm": "تأكيد كلمة المرور",
+      "submit": "تفعيل الحساب",
+      "cancel": "رفض الدعوة"
+    },
+    "addresses": {
+      "title": "العناوين",
+      "default": "الافتراضي",
+      "add_new": "إضافة عنوان جديد",
+      "edit_address": "تعديل العنوان",
+      "first_name": "الاسم الأول",
+      "last_name": "اسم العائلة",
+      "company": "الشركة",
+      "address1": "العنوان 1",
+      "address2": "العنوان 2",
+      "city": "المدينة",
+      "country": "الدولة/المنطقة",
+      "province": "المحافظة",
+      "zip": "الرمز البريدي",
+      "phone": "الهاتف",
+      "set_default": "تعيين كعنوان افتراضي",
+      "add": "إضافة العنوان",
+      "update": "تحديث العنوان",
+      "cancel": "إلغاء",
+      "edit": "تعديل",
+      "delete": "حذف",
+      "delete_confirm": "هل أنت متأكد أنك ترغب في حذف هذا العنوان؟"
+    },
+    "log_in": "تسجيل الدخول",
+    "log_out": "تسجيل الخروج",
+    "login_page": {
+      "cancel": "إلغاء",
+      "create_account": "إنشاء حساب",
+      "email": "البريد الإلكتروني",
+      "forgot_password": "نسيت كلمة المرور؟",
+      "guest_continue": "متابعة",
+      "guest_title": "المتابعة كضيف",
+      "password": "كلمة المرور",
+      "title": "تسجيل الدخول",
+      "sign_in": "تسجيل الدخول",
+      "submit": "إرسال",
+      "alternate_provider_separator": "أو"
+    },
+    "order": {
+      "title": "الطلب {{ name }}",
+      "date_html": "تم الطلب في {{ date }}",
+      "cancelled_html": "تم إلغاء الطلب في {{ date }}",
+      "cancelled_reason": "السبب: {{ reason }}",
+      "billing_address": "عنوان الفواتير",
+      "payment_status": "حالة الدفع",
+      "shipping_address": "عنوان الشحن",
+      "fulfillment_status": "حالة التسليم",
+      "discount": "الخصم",
+      "shipping": "الشحن",
+      "tax": "الضريبة",
+      "product": "المنتج",
+      "sku": "رمز المنتج",
+      "price": "السعر",
+      "quantity": "الكمية",
+      "total": "المجموع",
+      "total_refunded": "المُستردّ",
+      "fulfilled_at_html": "تم التسليم {{ date }}",
+      "track_shipment": "تتبّع الشحنة",
+      "tracking_url": "رابط التتبّع",
+      "tracking_company": "شركة الشحن",
+      "tracking_number": "رقم الشحنة",
+      "subtotal": "المجموع الفرعي",
+      "total_duties": "الرسوم الجمركية"
+    },
+    "orders": {
+      "title": "سجل الطلبات",
+      "order_number": "الطلب",
+      "order_number_link": "رقم الطلب {{ number }}",
+      "date": "التاريخ",
+      "payment_status": "حالة الدفع",
+      "fulfillment_status": "حالة التسليم",
+      "total": "المجموع",
+      "none": "لم تقم بأي طلبات حتى الآن."
+    },
+    "recover_password": {
+      "title": "إعادة تعيين كلمة المرور",
+      "subtext": "سنرسل لك بريدًا إلكترونيًا لإعادة تعيين كلمة المرور",
+      "success": "لقد أرسلنا لك بريدًا إلكترونيًا يحتوي على رابط لتحديث كلمة المرور."
+    },
+    "register": {
+      "title": "إنشاء حساب",
+      "first_name": "الاسم الأول",
+      "last_name": "اسم العائلة",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "submit": "إنشاء",
+      "phone": "رقم الهاتف"
+    },
+    "reset_password": {
+      "title": "إعادة تعيين كلمة مرور الحساب",
+      "subtext": "أدخل كلمة مرور جديدة",
+      "password": "كلمة المرور",
+      "password_confirm": "تأكيد كلمة المرور",
+      "submit": "إعادة تعيين كلمة المرور"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "how_to_use_gift_card": "استخدم رمز بطاقة الهدايا عبر الإنترنت أو رمز الاستجابة السريعة في المتجر",
+      "title": "رصيد بطاقة الهدايا الخاص بك بقيمة {{ value }} لـ {{ shop }}!",
+      "subtext": "بطاقة الهدايا الخاصة بك",
+      "gift_card_code": "رمز بطاقة الهدايا",
+      "shop_link": "زيارة المتجر عبر الإنترنت",
+      "add_to_apple_wallet": "إضافة إلى Apple Wallet",
+      "qr_image_alt": "رمز الاستجابة السريعة — امسح لاسترداد بطاقة الهدايا",
+      "copy_code": "نسخ رمز بطاقة الهدايا",
+      "expiration_date": "تنتهي صلاحيته في {{ expires_on }}",
+      "copy_code_success": "تم نسخ الرمز بنجاح",
+      "expired": "منتهية الصلاحية"
+    }
+  },
+  "recipient": {
+    "form": {
+      "checkbox": "أرغب في إرسال هذا كهدية",
+      "expanded": "تم توسيع نموذج مستلم بطاقة الهدايا",
+      "collapsed": "تم طيّ نموذج مستلم بطاقة الهدايا",
+      "email_label": "البريد الإلكتروني للمستلم",
+      "email_label_optional_for_no_js_behavior": "البريد الإلكتروني للمستلم (اختياري)",
+      "email": "البريد الإلكتروني",
+      "name_label": "اسم المستلم (اختياري)",
+      "name": "الاسم",
+      "message_label": "الرسالة (اختياري)",
+      "message": "الرسالة",
+      "max_characters": "الحد الأقصى {{ max_chars }} حرفًا",
+      "send_on": "YYYY-MM-DD",
+      "send_on_label": "إرسال في (اختياري)"
+    }
+  },
+  "contact": {
+    "form": {
+      "message": "الرسالة",
+      "preferred_date": "التاريخ المفضل"
+    }
+  },
+  "post_message": "المشاركات"
+}

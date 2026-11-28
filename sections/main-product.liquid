@@ -97,6 +97,13 @@
                   >
                     {{- block.settings.text -}}
                   </p>
+                {%- when 'vendor' -%}
+                  <p
+                    class="product__text caption-with-letter-spacing"
+                    {{ block.shopify_attributes }}
+                  >
+                    {{- product.vendor -}}
+                  </p>
                 {%- when 'title' -%}
                   <div class="product__title" {{ block.shopify_attributes }}>
                     <h1>{{ product.title | escape }}</h1>
@@ -141,6 +148,22 @@
                       {{ form | payment_terms }}
                     {%- endform -%}
                   </div>
+                {%- when 'hot_stock' -%}
+                  {%- if product.available -%}
+                  <div class="product__hot-stock" {{ block.shopify_attributes }}>
+                    <span class="hot-stock-icon">🔥</span>
+                    <span class="hot-stock-text">{{ block.settings.hot_stock_text }}</span>
+                  </div>
+                  <script>
+                    (function() {
+                      var el = document.querySelector('.product__hot-stock .hot-stock-text');
+                      if (el) {
+                        var n = Math.floor(Math.random() * 2) + 2;
+                        el.textContent = el.textContent.replace(/\d+/, n);
+                      }
+                    })();
+                  </script>
+                  {%- endif -%}
                 {%- when 'inventory' -%}
                   <p
                     class="product__inventory{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.inventory_management != 'shopify' %} visibility-hidden{% endif %}"
@@ -560,9 +583,9 @@
                           <div class="summary__title">
                             {%- if block.settings.make_collapsible_row -%}
                               {% render 'icon-accordion', icon: block.settings.icon %}
-                              <h2 class="h4 accordion__title">{{ block.settings.block_heading }}</h2>
+                              <h2 class="h4 accordion__title">{{ 'sections.product_page.you_may_also_like' | t }}</h2>
                             {%- else -%}
-                              <h2 class="h3 accordion__title">{{ block.settings.block_heading }}</h2>
+                              <h2 class="h3 accordion__title">{{ 'sections.product_page.you_may_also_like' | t }}</h2>
                             {%- endif -%}
                           </div>
                           {%- if block.settings.make_collapsible_row -%}
@@ -686,6 +709,19 @@
                       <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
                     {%- endif -%}
                   </product-recommendations>
+                {%- when 'reserve_fitting' -%}
+                  <div class="product__reserve-fitting" {{ block.shopify_attributes }}>
+                    <a href="#" class="pc-btn pc-btn--outline" onclick="openReserveFitting(); return false;">
+                      {{ 'sections.product_page.reserve_fitting_btn' | t }}
+                    </a>
+                    {% if block.settings.show_phone != blank %}
+                      <span class="reserve-fitting-phone">{{ 'sections.product_page.or_call' | t }} <span dir="ltr" lang="en">+971 54 310 1985</span></span>
+                    {% endif %}
+                  </div>
+                  <style>
+                    .product__reserve-fitting { margin: 1.5rem 0; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+                    .reserve-fitting-phone { font-family: var(--font-body-family); font-size: 1.2rem; color: rgba(15,46,80,0.6); }
+                  </style>
                 {%- when 'icon-with-text' -%}
                   {% render 'icon-with-text', block: block %}
               {%- endcase -%}
@@ -746,12 +782,105 @@
         endif
       -%}
 
+      {%- if collection -%}
+        <script type="application/ld+json">
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": {{ 'general.breadcrumb.home' | t | json }},
+                "item": {{ request.origin | json }}
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": {{ collection.title | json }},
+                "item": {{ request.origin | append: collection.url | json }}
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": {{ product.title | json }},
+                "item": {{ request.origin | append: product.url | json }}
+              }
+            ]
+          }
+        </script>
+      {%- endif -%}
+
       <script type="application/ld+json">
         {{ product | structured_data }}
       </script>
     </div>
   </product-component>
 </product-info>
+
+{%- if section.settings.show_product_tabs -%}
+<div class="product-tabs-parischic page-width">
+  <div class="product-tabs-nav">
+    <button class="product-tab-btn active" data-tab="tab-description">{{ 'sections.product_page.tab_description' | t }}</button>
+    <button class="product-tab-btn" data-tab="tab-reviews">{{ 'sections.product_page.tab_reviews' | t }}</button>
+    <button class="product-tab-btn" data-tab="tab-shipping">{{ 'sections.product_page.tab_shipping' | t }}</button>
+  </div>
+  <div class="product-tab-content active" id="tab-description">
+    <div class="rte">{{ product.description }}</div>
+  </div>
+  <div class="product-tab-content" id="tab-reviews">
+    <div id="shopify-product-reviews" data-id="{{ product.id }}">{{ product.metafields.spr.reviews }}</div>
+  </div>
+  <div class="product-tab-content" id="tab-shipping">
+    <div class="rte"><p>{{ 'sections.product_page.shipping_returns_text' | t | raw }}</p></div>
+  </div>
+</div>
+<style>
+.product-tabs-parischic { margin: 4rem auto; }
+.product-tabs-nav { display: flex; border-bottom: 1px solid #e0ddd9; gap: 0; }
+.product-tab-btn { flex: 1; padding: 1.2rem 2rem; background: none; border: none; font-family: var(--font-body-family); font-size: 1.3rem; text-transform: uppercase; letter-spacing: 0.1em; cursor: pointer; color: rgba(15,46,80,0.5); transition: all 0.2s; border-bottom: 2px solid transparent; }
+.product-tab-btn.active, .product-tab-btn:hover { color: #0f2e50; border-bottom-color: #0f2e50; }
+.product-tab-content { display: none; padding: 2rem 0; }
+.product-tab-content.active { display: block; }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var btns = document.querySelectorAll('.product-tab-btn');
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      btns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelectorAll('.product-tab-content').forEach(function(c){ c.classList.remove('active'); });
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+});
+</script>
+{%- endif -%}
+
+{%- if section.settings.show_sticky_atc -%}
+<sticky-atc class="sticky-atc-parischic">
+  <div class="page-width sticky-atc-inner">
+    <div class="sticky-atc-info">
+      <span class="sticky-atc-title">{{ product.title }}</span>
+      <span class="sticky-atc-price">{{ product.selected_or_first_available_variant.price | money }}</span>
+    </div>
+    <button class="sticky-atc-button button" onclick="document.querySelector('.product-form__submit')?.click()">
+      Add to Cart
+    </button>
+  </div>
+</sticky-atc>
+<style>
+sticky-atc { display: none; }
+@media (max-width: 749px) {
+  sticky-atc { display: block; position: fixed; bottom: 0; left: 0; right: 0; background: #fff; z-index: 100; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); }
+  .sticky-atc-inner { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.5rem; gap: 1rem; }
+  .sticky-atc-title { font-family: var(--font-accent-family); font-size: 1.3rem; text-transform: uppercase; letter-spacing: 0.05em; display: block; }
+  .sticky-atc-price { font-family: var(--font-body-family); font-size: 1.4rem; color: #0f2e50; }
+  .sticky-atc-button { flex-shrink: 0; background: #A4161A; color: #fff; border: none; border-radius: 0; padding: 1rem 2.5rem; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.1em; cursor: pointer; font-family: var(--font-body-family); }
+}
+</style>
+{%- endif -%}
 
 {% schema %}
 {
@@ -793,6 +922,11 @@
           "label": "t:sections.main-product.blocks.text.settings.text_style.label"
         }
       ]
+    },
+    {
+      "type": "vendor",
+      "name": "t:sections.main-product.blocks.vendor.name",
+      "limit": 1
     },
     {
       "type": "title",
@@ -940,6 +1074,51 @@
           "default": true,
           "label": "t:sections.main-product.blocks.buy_buttons.settings.show_gift_card_recipient.label",
           "info": "t:sections.main-product.blocks.buy_buttons.settings.show_gift_card_recipient.info"
+        }
+      ]
+    },
+    {
+      "type": "hot_stock",
+      "name": "Hot Stock",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "hot_stock_text",
+          "label": "Hot Stock Text",
+          "default": "🔥 Bought by 47 people in the last 24 hours",
+          "info": "Social proof text shown below buy buttons"
+        }
+      ]
+    },
+    {
+      "type": "reserve_fitting",
+      "name": "Reserve Fitting",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Reserve a Fitting"
+        },
+        {
+          "type": "url",
+          "id": "page_url",
+          "label": "Page URL",
+          "info": "Link to the reserve fitting page. Defaults to /pages/reserve-fitting"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_phone",
+          "label": "Show phone number",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "phone_text",
+          "label": "Phone text",
+          "default": "Or call +971 xx xxx xxxx"
         }
       ]
     },
@@ -2152,6 +2331,18 @@
       "id": "enable_sticky_info",
       "default": true,
       "label": "t:sections.main-product.settings.enable_sticky_info.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_tabs",
+      "default": true,
+      "label": "Show product tabs (Description / Reviews / Shipping)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sticky_atc",
+      "default": true,
+      "label": "Show sticky Add to Cart on mobile"
     },
     {
       "type": "color_scheme",

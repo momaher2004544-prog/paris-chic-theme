@@ -1,19 +1,14 @@
-<link rel="stylesheet" href="{{ 'component-list-menu.css' | asset_url }}" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{{ 'component-search.css' | asset_url }}" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{{ 'component-menu-drawer.css' | asset_url }}" media="print" onload="this.media='all'">
-<link
-  rel="stylesheet"
-  href="{{ 'component-cart-notification.css' | asset_url }}"
-  media="print"
-  onload="this.media='all'"
->
+{{ 'component-list-menu.css' | asset_url | stylesheet_tag }}
+{{ 'component-search.css' | asset_url | stylesheet_tag }}
+{{ 'component-menu-drawer.css' | asset_url | stylesheet_tag }}
+{{ 'component-cart-notification.css' | asset_url | stylesheet_tag }}
 
 {%- if settings.predictive_search_enabled -%}
-  <link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" media="print" onload="this.media='all'">
+  {{ 'component-price.css' | asset_url | stylesheet_tag }}
 {%- endif -%}
 
 {%- if section.settings.menu_type_desktop == 'mega' -%}
-  <link rel="stylesheet" href="{{ 'component-mega-menu.css' | asset_url }}" media="print" onload="this.media='all'">
+  {{ 'component-mega-menu.css' | asset_url | stylesheet_tag }}
 {%- endif -%}
 
 <style>
@@ -38,6 +33,10 @@
 
   .menu-drawer-container {
     display: flex;
+  }
+
+  .section-header.shopify-section-group-header-group {
+    z-index: 6;
   }
 
   .list-menu {
@@ -79,6 +78,7 @@
 {%- style -%}
   .header {
     padding: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px 3rem {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px 3rem;
+    min-height: 42px;
   }
 
   .section-header {
@@ -96,6 +96,206 @@
     .header {
       padding-top: {{ section.settings.padding_top }}px;
       padding-bottom: {{ section.settings.padding_bottom }}px;
+      min-height: 36px;
+    }
+  }
+
+  .header-wrapper {
+    background: #0A1128;
+  }
+  .header-wrapper .header__icon,
+  .header-wrapper .header__icon .svg-wrapper {
+    color: #F8F5F2;
+  }
+  .header__menu-item {
+    text-transform: none !important;
+    letter-spacing: 0.01em !important;
+    font-size: 1.4rem !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    padding: 0.6rem 1.1rem !important;
+    color: #F8F5F2;
+  }
+  .header__menu-item:hover {
+    text-decoration: none !important;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+  }
+  .header__menu-item span {
+    text-decoration: none !important;
+  }
+  .header__submenu .header__menu-item {
+    text-transform: uppercase !important;
+    letter-spacing: 0.12em !important;
+    font-size: 1rem !important;
+    font-weight: 400 !important;
+    text-decoration: none !important;
+  }
+  [dir="rtl"] .header__menu-item,
+  [dir="rtl"] .header__submenu .header__menu-item {
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 600;
+    font-size: 1.5rem !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+  .header__heading-logo-wrapper img {
+    max-height: 56px;
+    width: auto;
+  }
+  @media screen and (max-width: 749px) {
+    .header__heading-logo-wrapper img {
+      max-height: 44px;
+    }
+  }
+  .header__icons {
+    gap: 0.6rem;
+  }
+  .header__icon {
+    width: 28px;
+    height: 28px;
+  }
+  .header__icon .svg-wrapper {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
+  }
+  .header__icon .svg-wrapper > svg,
+  .header__icon svg {
+    width: 100%;
+    height: 100%;
+  }
+  .header__icon--cart .svg-wrapper,
+  .header__icon--cart .icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 auto;
+  }
+  .header__icon--cart {
+    margin-right: 0;
+    margin-left: 0;
+  }
+  .header__icon .cart-count-bubble {
+    top: -5px;
+    bottom: auto;
+    left: auto;
+    right: -6px;
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+    line-height: 1;
+  }
+
+  .header-lang-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0.4rem 0 0.8rem;
+    color: #F8F5F2;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .header-lang-bar__link {
+    font-family: var(--font-body-family);
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    color: #B5B8C4;
+    text-decoration: none;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: none;
+  }
+  .header-lang-bar__link:hover {
+    color: #fff;
+    text-shadow: none;
+  }
+  .header-lang-bar__link.is-active {
+    color: #0A1128;
+    background: #EFEAE4;
+    font-weight: 600;
+  }
+  .header-lang-bar__link.is-active:hover {
+    color: #0A1128;
+    text-shadow: none;
+  }
+  .header-lang-bar__sep {
+    color: #B5B8C4;
+    font-size: 1.1rem;
+    user-select: none;
+  }
+  .header-lang-bar__flag {
+    width: 18px;
+    height: 12px;
+    border-radius: 2px;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.25);
+  }
+  .pc-header-search {
+    display: none;
+  }
+  @media screen and (min-width: 990px) {
+    .header--middle-left .header__icons > .header__search {
+      display: none;
+    }
+    .pc-header-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 180px;
+      max-width: 260px;
+      margin-right: auto;
+      background: transparent;
+      border: 1px solid #DDD8D0;
+      border-radius: 999px;
+      padding: 0 14px;
+      height: 38px;
+      color: #B5B8C4;
+    }
+    .pc-header-search input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      font: inherit;
+      font-size: 1.3rem;
+      outline: none;
+      padding: 0;
+    }
+    .pc-header-search input::placeholder {
+      color: #B5B8C4;
+    }
+    .header--middle-left .header__icons {
+      width: 100%;
+    }
+    .header.page-width {
+      max-width: 1440px;
+      padding-left: clamp(20px, 8.3vw, 120px);
+      padding-right: clamp(20px, 8.3vw, 120px);
+    }
+  }
+  @media screen and (max-width: 989px) {
+    .header-lang-bar {
+      display: inline-flex;
+      align-items: center;
+      margin: 0;
+      flex: 0 0 auto;
+    }
+    .header-lang-bar__link {
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      padding: 3px 7px;
+    }
+    .menu-drawer .header-lang-bar {
+      display: none;
+    }
+  }
+  @media screen and (min-width: 990px) {
+    .menu-drawer .header-lang-bar {
+      display: none;
     }
   }
 {%- endstyle -%}
@@ -135,11 +335,18 @@
     if localization.available_countries.size > 1 and section.settings.enable_country_selector or section.settings.enable_language_selector and localization.available_languages.size > 1
       assign localization_forms = true
     endif
+
+    if request.locale.iso_code contains 'ar'
+      assign main_menu = linklists['main-menu-ar']
+    endif
+    unless main_menu != blank
+      assign main_menu = section.settings.menu
+    endunless
   -%}
   <header class="header header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if localization_forms %} header--has-localizations{% endif %}">
     {%- liquid
       if section.settings.menu != blank
-        render 'header-drawer'
+        render 'header-drawer', menu: main_menu
       endif
 
       if section.settings.logo_position == 'top-center' or section.settings.menu == blank
@@ -152,28 +359,9 @@
         <h1 class="header__heading">
       {%- endif -%}
       <a href="{{ routes.root_url }}" class="header__heading-link link link--text focus-inset">
-        {%- if settings.logo != blank -%}
           <div class="header__heading-logo-wrapper">
-            {%- assign logo_alt = settings.logo.alt | default: shop.name | escape -%}
-            {%- assign logo_height = settings.logo_width | divided_by: settings.logo.aspect_ratio -%}
-            {% capture sizes %}(max-width: {{ settings.logo_width | times: 2 }}px) 50vw, {{ settings.logo_width }}px{% endcapture %}
-            {% capture widths %}{{ settings.logo_width }}, {{ settings.logo_width | times: 1.5 | round }}, {{ settings.logo_width | times: 2 }}{% endcapture %}
-            {{
-              settings.logo
-              | image_url: width: 600
-              | image_tag:
-                class: 'header__heading-logo motion-reduce',
-                widths: widths,
-                height: logo_height,
-                width: settings.logo_width,
-                alt: logo_alt,
-                sizes: sizes,
-                preload: true
-            }}
+            <img src="{{ 'logo.avif' | asset_url }}" alt="{{ shop.name }}" class="header__heading-logo motion-reduce" width="180" height="auto" loading="lazy">
           </div>
-        {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
-        {%- endif -%}
       </a>
       {%- if request.page_type == 'index' -%}
         </h1>
@@ -183,9 +371,9 @@
     {%- liquid
       if section.settings.menu != blank
         if section.settings.menu_type_desktop == 'dropdown'
-          render 'header-dropdown-menu'
+          render 'header-dropdown-menu', menu: main_menu
         elsif section.settings.menu_type_desktop != 'drawer'
-          render 'header-mega-menu'
+          render 'header-mega-menu', menu: main_menu
         endif
       endif
     %}
@@ -195,28 +383,9 @@
         <h1 class="header__heading">
       {%- endif -%}
       <a href="{{ routes.root_url }}" class="header__heading-link link link--text focus-inset">
-        {%- if settings.logo != blank -%}
           <div class="header__heading-logo-wrapper">
-            {%- assign logo_alt = settings.logo.alt | default: shop.name | escape -%}
-            {%- assign logo_height = settings.logo_width | divided_by: settings.logo.aspect_ratio -%}
-            {% capture sizes %}(min-width: 750px) {{ settings.logo_width }}px, 50vw{% endcapture %}
-            {% capture widths %}{{ settings.logo_width }}, {{ settings.logo_width | times: 1.5 | round }}, {{ settings.logo_width | times: 2 }}{% endcapture %}
-            {{
-              settings.logo
-              | image_url: width: 600
-              | image_tag:
-                class: 'header__heading-logo',
-                widths: widths,
-                height: logo_height,
-                width: settings.logo_width,
-                alt: logo_alt,
-                sizes: sizes,
-                preload: true
-            }}
+            <img src="{{ 'logo.avif' | asset_url }}" alt="{{ shop.name }}" class="header__heading-logo" width="180" height="auto" loading="lazy">
           </div>
-        {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
-        {%- endif -%}
       </a>
       {%- if request.page_type == 'index' -%}
         </h1>
@@ -224,6 +393,18 @@
     {%- endif -%}
 
     <div class="header__icons{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header__icons--localization header-localization{% endif %}">
+      <form action="{{ routes.search_url }}" method="get" role="search" class="pc-header-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="visually-hidden" for="HeaderInlineSearch">{{ 'general.search.search' | t }}</label>
+        <input id="HeaderInlineSearch" type="search" name="q" placeholder="{{ 'sections.parischic_home.search_placeholder' | t }}" autocomplete="off">
+        <input type="hidden" name="options[prefix]" value="last">
+      </form>
+      <div class="header-lang-bar" data-header-lang-bar>
+        <a href="/" class="header-lang-bar__link{% unless request.locale.iso_code contains 'ar' %} is-active{% endunless %}" hreflang="en" lang="en">EN</a>
+        <span class="header-lang-bar__sep" aria-hidden="true">|</span>
+        <a href="/ar-ae" class="header-lang-bar__link{% if request.locale.iso_code contains 'ar' %} is-active{% endif %}" hreflang="ar" lang="ar">العربية</a>
+        <svg class="header-lang-bar__flag" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="4" fill="#00732f"/><rect y="4" width="18" height="4" fill="#fff"/><rect y="8" width="18" height="4" fill="#000"/><rect width="5" height="12" fill="#ff0000"/></svg>
+      </div>
       <div class="desktop-localization-wrapper">
         {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
           <localization-form class="small-hide medium-hide" data-prevent-hide>
@@ -236,7 +417,7 @@
           </localization-form>
         {% endif %}
 
-        {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
+        {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 and section.settings.show_native_language_dropdown -%}
           <localization-form class="small-hide medium-hide" data-prevent-hide>
             {%- form 'localization', id: 'HeaderLanguageForm', class: 'localization-form' -%}
               <div>
@@ -303,6 +484,7 @@
       </a>
     </div>
   </header>
+
 </{{ header_tag }}>
 
 {%- if settings.cart_type == 'notification' -%}
@@ -517,7 +699,8 @@
       "type": "link_list",
       "id": "menu",
       "default": "main-menu",
-      "label": "t:sections.header.settings.menu.label"
+      "label": "t:sections.header.settings.menu.label",
+      "info": "t:sections.header.settings.menu.info"
     },
     {
       "type": "select",
@@ -605,6 +788,13 @@
     },
     {
       "type": "checkbox",
+      "id": "show_native_language_dropdown",
+      "default": false,
+      "label": "Show native Shopify language dropdown",
+      "info": "When disabled, only the custom pill-style EN/AR toggle is shown. Enable once Arabic is published in Shopify Admin."
+    },
+    {
+      "type": "checkbox",
       "id": "enable_customer_avatar",
       "default": true,
       "label": "t:sections.header.settings.enable_customer_avatar.label",
@@ -636,7 +826,7 @@
       "step": 4,
       "unit": "px",
       "label": "t:sections.all.padding.padding_top",
-      "default": 20
+      "default": 12
     },
     {
       "type": "range",
@@ -646,7 +836,7 @@
       "step": 4,
       "unit": "px",
       "label": "t:sections.all.padding.padding_bottom",
-      "default": 20
+      "default": 12
     }
   ],
   "blocks": [

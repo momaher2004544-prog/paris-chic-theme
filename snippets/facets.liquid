@@ -77,7 +77,8 @@
                     </a>
                   </facet-remove>
                 </div>
-                {%- for filter in results.filters -%}
+                {%- for filter in results.filters -%}{%- if filter.label != 'Color' -%}
+                  
                   {%- for value in filter.active_values -%}
                     <facet-remove>
                       <a href="{{ value.url_to_remove }}" class="active-facets__button active-facets__button--light">
@@ -108,13 +109,15 @@
                       </facet-remove>
                     {%- endif -%}
                   {% endif %}
-                {%- endfor -%}
+                
+                {%- endif -%}{%- endfor -%}
               </div>
             {%- endif -%}
 
             <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
             {% comment %} Filters for both horizontal and vertical filter {% endcomment %}
-            {%- for filter in results.filters -%}
+            {%- for filter in results.filters -%}{%- if filter.label != 'Color' -%}
+              
               {% liquid
                 assign total_active_values = total_active_values | plus: filter.active_values.size
                 assign presentation = filter.presentation | default: default_presentation
@@ -338,12 +341,14 @@
                     </div>
                   </details>
               {% endcase %}
-            {%- endfor -%}
+            
+            {%- endif -%}{%- endfor -%}
           </div>
           {% comment %} Pills after filtes on filter type horizontal {% endcomment %}
           {%- if filter_type == 'horizontal' -%}
             <div class="active-facets active-facets-desktop">
-              {%- for filter in results.filters -%}
+              {%- for filter in results.filters -%}{%- if filter.label != 'Color' -%}
+                
                 {%- for value in filter.active_values -%}
                   <facet-remove>
                     <a href="{{ value.url_to_remove }}" class="active-facets__button active-facets__button--light">
@@ -374,7 +379,8 @@
                     </facet-remove>
                   {%- endif -%}
                 {% endif %}
-              {%- endfor -%}
+              
+              {%- endif -%}{%- endfor -%}
               <facet-remove class="active-facets__button-wrapper">
                 <a href="{{ results_url }}" class="active-facets__button-remove underlined-link">
                   <span>{{ 'products.facets.clear_all' | t }}</span>
@@ -513,7 +519,8 @@
               class="mobile-facets__main has-submenu gradient"
             >
               {%- if enable_filtering -%}
-                {%- for filter in results.filters -%}
+                {%- for filter in results.filters -%}{%- if filter.label != 'Color' -%}
+                  
                   {% liquid
                     assign presentation = filter.presentation | default: default_presentation
                     if presentation == 'image'
@@ -718,7 +725,8 @@
                         </div>
                       </details>
                   {% endcase %}
-                {%- endfor -%}
+                
+                {%- endif -%}{%- endfor -%}
               {%- endif -%}
 
               {%- if enable_sorting -%}
@@ -788,7 +796,8 @@
   </menu-drawer>
 
   <div class="active-facets active-facets-mobile medium-hide large-up-hide">
-    {%- for filter in results.filters -%}
+    {%- for filter in results.filters -%}{%- if filter.label != 'Color' -%}
+      
       {%- for value in filter.active_values -%}
         <facet-remove>
           <a href="{{ value.url_to_remove }}" class="active-facets__button active-facets__button--light">
@@ -820,7 +829,8 @@
           </facet-remove>
         {%- endif -%}
       {%- endif -%}
-    {%- endfor -%}
+    
+    {%- endif -%}{%- endfor -%}
     <facet-remove class="active-facets__button-wrapper">
       <a href="{{ results_url }}" class="active-facets__button-remove underlined-link">
         <span>{{ 'products.facets.clear_all' | t }}</span>
@@ -901,7 +911,8 @@
     <facet-filters-form class="facets facets-pill small-hide">
       <form id="FacetFiltersPillsForm" class="facets__form">
         <div class="active-facets active-facets-desktop">
-          {%- for filter in results.filters -%}
+          {%- for filter in results.filters -%}{%- if filter.label != 'Color' -%}
+            
             {%- for value in filter.active_values -%}
               <facet-remove>
                 <a href="{{ value.url_to_remove }}" class="active-facets__button active-facets__button--light">
@@ -933,7 +944,8 @@
                 </facet-remove>
               {%- endif -%}
             {%- endif -%}
-          {%- endfor -%}
+          
+          {%- endif -%}{%- endfor -%}
           <facet-remove class="active-facets__button-wrapper">
             <a href="{{ results_url }}" class="active-facets__button-remove underlined-link">
               <span>{{ 'products.facets.clear_all' | t }}</span>

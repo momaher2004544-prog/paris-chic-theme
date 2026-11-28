@@ -1,0 +1,163 @@
+<div class="parischic-story">
+  <div class="parischic-story-inner">
+    <div class="parischic-story-content">
+      <span class="parischic-story-tagline">{{ 'sections.story.tagline' | t }}</span>
+      <h2 class="parischic-story-title">{{ 'sections.story.heading' | t }}</h2>
+      <div class="parischic-story-underline"></div>
+      <p class="parischic-story-text">
+        {{ 'sections.story.paragraph' | t }}
+      </p>
+      <a href="/pages/about-paris-chic" class="pc-btn pc-btn--primary">{{ 'sections.story.cta_button' | t }}</a>
+    </div>
+    <div class="parischic-story-media">
+      <div class="parischic-story-image-wrapper">
+        <img
+          class="parischic-story-image"
+          src="https://cdn.shopify.com/s/files/1/0973/5851/2427/files/action-image-generation-action-input-prompt-ultra-realistic-high-fashion-photography-for-an-eyewear-brand-named-paris-chic-a-stylish-woman-wearing-elegant-black-cat-eye-sunglasses-sta.png?v=1782549988&width=800"
+          alt="{{ 'sections.story.heading' | t }}"
+          loading="lazy"
+        >
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.parischic-story {
+  background: #f8f5f2;
+  padding: 6rem 2rem;
+}
+.parischic-story-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 5rem;
+}
+.parischic-story-content {
+  width: 45%;
+  flex-shrink: 0;
+}
+.parischic-story-media {
+  width: 55%;
+}
+.parischic-story-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 5 / 7;
+  max-height: 600px;
+}
+.parischic-story-image-wrapper::after {
+  content: '';
+  position: absolute;
+  bottom: -2rem;
+  right: -2rem;
+  width: 80%;
+  height: 80%;
+  border: 2px solid #17C5B8;
+  z-index: 0;
+  pointer-events: none;
+}
+.parischic-story-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: 1;
+}
+.parischic-story-tagline {
+  display: inline-block;
+  font-family: var(--font-body-family);
+  font-size: 2rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #17C5B8;
+  margin-bottom: 0.5rem;
+}
+.parischic-story-title {
+  font-family: var(--font-heading-family);
+  font-size: 3.6rem;
+  color: #0f2e50;
+  margin-bottom: 1rem;
+  line-height: 1.15;
+}
+.parischic-story-underline {
+  width: 50px;
+  height: 2px;
+  background: #17C5B8;
+  margin-bottom: 2rem;
+}
+.parischic-story-text {
+  font-family: var(--font-body-family);
+  font-size: 1.5rem;
+  line-height: 1.8;
+  color: #0f2e50;
+  opacity: 0.85;
+  margin-bottom: 2.5rem;
+}
+[dir="rtl"] .parischic-story-tagline {
+  font-family: 'Tajawal', sans-serif;
+  letter-spacing: 0;
+}
+[dir="rtl"] .parischic-story-title {
+  font-family: 'El Messiri', serif;
+  letter-spacing: 0;
+}
+[dir="rtl"] .parischic-story-text {
+  font-family: 'Tajawal', sans-serif;
+  text-align: right;
+  line-height: 2.0;
+  letter-spacing: 0;
+}
+@media (max-width: 989px) {
+  .parischic-story-inner {
+    gap: 3rem;
+  }
+  .parischic-story-content {
+    width: 48%;
+  }
+  .parischic-story-media {
+    width: 52%;
+  }
+  .parischic-story-title {
+    font-size: 3rem;
+  }
+}
+@media (max-width: 749px) {
+  .parischic-story {
+    padding: 4rem 1.5rem;
+  }
+  .parischic-story-inner {
+    flex-direction: column-reverse;
+    gap: 2.5rem;
+  }
+  .parischic-story-content,
+  .parischic-story-media {
+    width: 100%;
+  }
+  .parischic-story-title {
+    font-size: 2.6rem;
+  }
+  .parischic-story-text {
+    font-size: 1.4rem;
+  }
+  .parischic-story-image-wrapper::after {
+    display: none;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Paris Chic Story",
+  "tag": "section",
+  "class": "section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Paris Chic Story"
+    }
+  ]
+}
+{% endschema %}

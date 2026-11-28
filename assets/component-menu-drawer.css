@@ -34,7 +34,7 @@ menu-drawer > details[open] > summary::before {
   top: 100%;
   width: 100%;
   padding: 0;
-  background-color: rgb(var(--color-background));
+  background: #0a1128 !important;
   overflow-x: hidden;
   filter: drop-shadow(
     var(--drawer-shadow-horizontal-offset) var(--drawer-shadow-vertical-offset) var(--drawer-shadow-blur-radius)
@@ -74,6 +74,7 @@ details[open].menu-opening > .menu-drawer__submenu {
 .menu-drawer__inner-container {
   position: relative;
   height: 100%;
+  background: #0a1128;
 }
 
 .menu-drawer__navigation-container {
@@ -89,9 +90,9 @@ details[open].menu-opening > .menu-drawer__submenu {
 }
 
 .menu-drawer__inner-submenu {
-  height: 100%;
+  height: auto;
   overflow-x: hidden;
-  overflow-y: auto;
+  overflow-y: visible;
 }
 
 .js .menu-drawer__menu li {
@@ -134,15 +135,15 @@ details[open].menu-opening > .menu-drawer__submenu {
 }
 
 .js .menu-drawer__submenu {
-  position: absolute;
-  top: 0;
+  position: relative;
+  top: auto;
   width: 100%;
-  bottom: 0;
-  left: 0;
-  background-color: rgb(var(--color-background));
-  z-index: 1;
-  transform: translateX(100%);
-  visibility: hidden;
+  bottom: auto;
+  left: auto;
+  background-color: transparent;
+  z-index: auto;
+  transform: none;
+  visibility: visible;
 }
 
 .js .menu-drawer__submenu .menu-drawer__submenu {
@@ -150,17 +151,21 @@ details[open].menu-opening > .menu-drawer__submenu {
 }
 
 .menu-drawer__close-button {
-  margin-top: 1.5rem;
-  padding: 1.2rem 2.6rem 1.2rem 3rem;
+  margin-top: 0;
+  padding: 1rem 3rem;
   text-decoration: none;
-  display: flex;
+  display: none;
   align-items: center;
-  font-size: 1.4rem;
+  font-size: 1.2rem;
   width: 100%;
   background-color: transparent;
   font-family: var(--font-body-family);
   font-style: var(--font-body-style);
   text-align: left;
+  color: rgba(var(--color-foreground), 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
 }
 
 .menu-drawer__close-button .svg-wrapper {
@@ -240,4 +245,38 @@ details[open].menu-opening > .menu-drawer__submenu {
     filter: none !important;
     transition: none !important;
   }
+}
+
+/* Paris Chic — light text on navy drawer background */
+.menu-drawer,
+.menu-drawer__menu-item,
+.menu-drawer__accordion-trigger {
+  color: #f8f5f2;
+}
+.menu-drawer__menu-item--active {
+  color: #f8f5f2;
+  background-color: rgba(248, 245, 242, 0.1);
+}
+.menu-drawer__menu-item:hover,
+.menu-drawer__accordion-trigger:hover {
+  color: #f8f5f2;
+  background-color: rgba(248, 245, 242, 0.08);
+}
+.menu-drawer__menu-item--active:hover {
+  background-color: rgba(248, 245, 242, 0.14);
+}
+.menu-drawer__close-button {
+  color: rgba(248, 245, 242, 0.7);
+}
+.menu-drawer__close-button:hover {
+  color: #f8f5f2;
+}
+.menu-drawer__utility-links {
+  background-color: rgba(248, 245, 242, 0.05);
+}
+.menu-drawer__utility-links .list-social__link .icon {
+  color: #f8f5f2;
+}
+.menu-drawer__account {
+  color: rgba(248, 245, 242, 0.85);
 }

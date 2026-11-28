@@ -35,8 +35,11 @@
         class="grid product-grid grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down"
         role="list"
       >
+        {% assign available_recommendations = recommendations.products | where: 'available' %}
+        {% assign unavailable_recommendations = recommendations.products | where: 'available', false %}
+        {% assign sorted_recommendations = available_recommendations | concat: unavailable_recommendations %}
         {% assign skip_card_product_styles = false %}
-        {% for recommendation in recommendations.products %}
+        {% for recommendation in sorted_recommendations %}
           <li class="grid__item">
             {% render 'card-product',
               card_product: recommendation,

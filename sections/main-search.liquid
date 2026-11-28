@@ -256,8 +256,12 @@
                 class="grid product-grid  grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop"
                 role="list"
               >
+                {%- assign search_products_available = search.results | where: 'available' -%}
+                {%- assign search_products_unavailable = search.results | where: 'available', false -%}
+                {%- assign search_other = search.results | where: 'object_type', 'article' | concat: search.results | where: 'object_type', 'page' -%}
+                {%- assign sorted_search_results = search_products_available | concat: search_other | concat: search_products_unavailable -%}
                 {%- assign skip_card_product_styles = false -%}
-                {%- for item in search.results -%}
+                {%- for item in sorted_search_results -%}
                   {% assign lazy_load = false %}
                   {%- if forloop.index > 2 -%}
                     {%- assign lazy_load = true -%}

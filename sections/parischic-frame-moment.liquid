@@ -1,0 +1,120 @@
+<div class="frame-moment">
+  <h2 class="frame-moment-title">{{ 'sections.frame_moment.heading' | t }}</h2>
+  <div class="frame-moment-inner">
+    <div class="frame-moment-left">
+      <div class="frame-moment-card frame-moment-card--top">
+        <img src="" alt="{{ 'sections.frame_moment.slide_1_heading' | t }}" id="frame-img-after" loading="lazy">
+      </div>
+      <div class="frame-moment-card frame-moment-card--bottom">
+        <img src="" alt="{{ 'sections.frame_moment.slide_1_heading' | t }}" id="frame-img-before" loading="lazy">
+      </div>
+    </div>
+    <div class="frame-moment-right">
+      <h3 id="frame-moment-heading">{{ 'sections.frame_moment.slide_1_heading' | t }}</h3>
+      <span class="frame-moment-stars">★★★★★</span>
+      <p class="frame-moment-text" id="frame-moment-text">{{ 'sections.frame_moment.slide_1_text' | t }}</p>
+      <div class="frame-moment-nav">
+        <button class="frame-moment-prev" id="frame-moment-prev" aria-label="Previous">
+          <svg width="24" height="12" viewBox="0 0 24 12"><path d="M18 1 L6 6 L18 11" stroke="#0f2e50" stroke-width="1.5" fill="none"/></svg>
+        </button>
+        <span class="frame-moment-counter" id="frame-moment-counter">1 / 4</span>
+        <button class="frame-moment-next" id="frame-moment-next" aria-label="Next">
+          <svg width="24" height="12" viewBox="0 0 24 12"><path d="M6 1 L18 6 L6 11" stroke="#0f2e50" stroke-width="1.5" fill="none"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var CDN = 'https://cdn.shopify.com/s/files/1/0973/5851/2427/files/';
+  var slides = [
+    { before: 'LEPETITLUNETIER3494_1.webp?width=400', after: 'LEPETITLUNETIER5144_1.webp?width=400', heading: {{ 'sections.frame_moment.slide_1_heading' | t | json }}, text: {{ 'sections.frame_moment.slide_1_text' | t | json }} },
+    { before: 'LEPETITLUNETIER20531_1.webp?width=400', after: 'LEPETITLUNETIER3504_1.webp?width=400', heading: {{ 'sections.frame_moment.slide_2_heading' | t | json }}, text: {{ 'sections.frame_moment.slide_2_text' | t | json }} },
+    { before: 'ef_slmsepac02_2-izi_e_sun_tortoise_polarized_vue2_1.jpg?width=400', after: 'f8_slmscc01_2-izi_c_sun_black_vue2_1_1.jpg?width=400', heading: {{ 'sections.frame_moment.slide_3_heading' | t | json }}, text: {{ 'sections.frame_moment.slide_3_text' | t | json }} },
+    { before: 'f5_slmscc236_00_2-izi_c_sun_golden_green_vue2.png?width=400', after: 'f5_slmscc237_00_2-izi_c_sun_frozen_blue_vue2.png?width=400', heading: {{ 'sections.frame_moment.slide_4_heading' | t | json }}, text: {{ 'sections.frame_moment.slide_4_text' | t | json }} }
+  ];
+
+  var current = 0;
+  var total = slides.length;
+  var headingEl = document.getElementById('frame-moment-heading');
+  var textEl = document.getElementById('frame-moment-text');
+  var beforeImg = document.getElementById('frame-img-before');
+  var afterImg = document.getElementById('frame-img-after');
+  var counterEl = document.getElementById('frame-moment-counter');
+  var prevBtn = document.getElementById('frame-moment-prev');
+  var nextBtn = document.getElementById('frame-moment-next');
+
+  function updateArrows() {
+    prevBtn.classList.toggle('disabled', current === 0);
+    nextBtn.classList.toggle('disabled', current === total - 1);
+  }
+
+  function goTo(index) {
+    current = index;
+    var slide = slides[current];
+    headingEl.style.opacity = 0;
+    textEl.style.opacity = 0;
+    setTimeout(function() {
+      headingEl.textContent = slide.heading;
+      textEl.textContent = slide.text;
+      beforeImg.src = CDN + slide.before;
+      afterImg.src = CDN + slide.after;
+      counterEl.textContent = (current + 1) + ' / ' + total;
+      headingEl.style.opacity = 1;
+      textEl.style.opacity = 1;
+    }, 150);
+    updateArrows();
+  }
+
+  prevBtn.addEventListener('click', function() { if (current > 0) goTo(current - 1); });
+  nextBtn.addEventListener('click', function() { if (current < total - 1) goTo(current + 1); });
+
+  goTo(0);
+})();
+</script>
+
+<style>
+.frame-moment{background:#f8f5f2;padding:60px 2rem;border-top:2px solid #00ced1;width:100%;box-sizing:border-box}
+.frame-moment-title{text-align:center;font-family:var(--font-heading-family);font-size:3.6rem;color:#0f2e50;margin:0 0 3rem}
+.frame-moment-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:60px}
+.frame-moment-left{width:50%;position:relative;height:480px;overflow:visible;flex-shrink:0}
+.frame-moment-right{width:50%;padding-left:40px}
+.frame-moment-right h3{font-family:var(--font-heading-family);font-size:2.8rem;color:#0f2e50;margin:0 0 0.5rem;line-height:1.2}
+.frame-moment-stars{display:block;font-size:2rem;color:#0f2e50;letter-spacing:0.1em;margin-bottom:1.5rem}
+.frame-moment-text{font-family:var(--font-body-family);font-size:1.4rem;line-height:1.7;color:#333;margin:0 0 2rem}
+.frame-moment-nav{display:flex;align-items:center;justify-content:center;gap:1.5rem}
+.frame-moment-nav button{background:none;border:none;cursor:pointer;padding:0;display:flex;align-items:center;opacity:1;transition:opacity 0.2s}
+.frame-moment-nav button:hover{opacity:0.7}
+.frame-moment-nav button.disabled{opacity:0.3;cursor:default}
+.frame-moment-nav button svg{display:block}
+.frame-moment-counter{font-family:var(--font-body-family);font-size:1.3rem;color:#0f2e50}
+.frame-moment-card{position:absolute;background:#fff;border:1px solid #09bec5;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.08);overflow:visible}
+.frame-moment-card img{width:100%;height:100%;object-fit:cover;display:block;border-radius:12px}
+.frame-moment-card--top{width:260px;height:300px;top:0;left:25%;transform:rotate(10deg);z-index:2}
+.frame-moment-card--bottom{width:260px;height:300px;bottom:0;left:10%;transform:rotate(-10deg);z-index:1}
+@media(max-width:749px){
+.frame-moment-inner{flex-direction:column;gap:2rem}
+.frame-moment-left,.frame-moment-right{width:100%}
+.frame-moment-left{height:380px}
+.frame-moment-right{padding:0}
+.frame-moment-card--top,.frame-moment-card--bottom{width:200px;height:240px}
+.frame-moment-title{font-size:2.6rem}
+.frame-moment-right h3{font-size:2.2rem}
+}
+</style>
+
+{% schema %}
+{
+  "name": "Frame of the Moment",
+  "tag": "section",
+  "class": "section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Frame of the Moment"
+    }
+  ]
+}
+{% endschema %}

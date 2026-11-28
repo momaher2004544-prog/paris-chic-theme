@@ -2,12 +2,27 @@
   Renders a standard dropdown style menu for the header.
 
   Usage:
-  {% render 'header-dropdown-menu' %}
+  {% render 'header-dropdown-menu', menu: main_menu %}
 {% endcomment %}
+
+{%- liquid
+  assign nav_menu = menu | default: section.settings.menu
+-%}
 
 <nav class="header__inline-menu">
   <ul class="list-menu list-menu--inline" role="list">
-    {%- for link in section.settings.menu.links -%}
+    {%- for link in nav_menu.links -%}
+      {%- assign link_title = link.title -%}
+      {%- if request.locale.iso_code contains 'ar' -%}
+        {%- case link.handle -%}
+          {%- when 'home' %}{%- assign link_title = 'sections.nav.home' | t -%}
+          {%- when 'all-products' or 'all_products' %}{%- assign link_title = 'sections.nav.all_products' | t -%}
+          {%- when 'collections' %}{%- assign link_title = 'sections.nav.collections' | t -%}
+          {%- when 'contact' %}{%- assign link_title = 'sections.nav.contact' | t -%}
+          {%- when 'about' or 'about-paris-chic' or 'about_paris_chic' %}{%- assign link_title = 'sections.nav.about' | t -%}
+          {%- when 'feedback' %}{%- assign link_title = 'sections.nav.feedback' | t -%}
+        {%- endcase -%}
+      {%- endif -%}
       <li>
         {%- if link.links != blank -%}
           <header-menu>
@@ -21,7 +36,7 @@
                     class="header__active-menu-item"
                   {% endif %}
                 >
-                  {{- link.title | escape -}}
+                  {{- link_title | escape -}}
                 </span>
                 {{- 'icon-caret.svg' | inline_asset_content -}}
               </summary>
@@ -36,7 +51,7 @@
                     {%- if childlink.links == blank -%}
                       <a
                         id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
-                        href="{{ childlink.url }}"
+                        href="{{ locale_prefix }}{{ childlink.url }}"
                         class="header__menu-item list-menu__item link link--text focus-inset caption-large{% if childlink.current %} list-menu__item--active{% endif %}"
                         {% if childlink.current %}
                           aria-current="page"
@@ -61,7 +76,7 @@
                             <li>
                               <a
                                 id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
-                                href="{{ grandchildlink.url }}"
+                                href="{{ locale_prefix }}{{ grandchildlink.url }}"
                                 class="header__menu-item list-menu__item link link--text focus-inset caption-large{% if grandchildlink.current %} list-menu__item--active{% endif %}"
                                 {% if grandchildlink.current %}
                                   aria-current="page"
@@ -82,7 +97,7 @@
         {%- else -%}
           <a
             id="HeaderMenu-{{ link.handle }}"
-            href="{{ link.url }}"
+            href="{{ locale_prefix }}{{ link.url }}"
             class="header__menu-item list-menu__item link link--text focus-inset"
             {% if link.current %}
               aria-current="page"
@@ -93,7 +108,7 @@
                 class="header__active-menu-item"
               {% endif %}
             >
-              {{- link.title | escape -}}
+              {{- link_title | escape -}}
             </span>
           </a>
         {%- endif -%}

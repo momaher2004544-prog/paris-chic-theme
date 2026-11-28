@@ -1,0 +1,184 @@
+<div class="parischic-about-hero">
+  <div class="parischic-about-hero-bg" style="background-image: url('https://cdn.shopify.com/s/files/1/0973/5851/2427/files/action-image-generation-action-input-prompt-cinematic-photography-of-a-confident-woman-standing-on-a-parisian-balcony-wearing-elegant-eyewear-eiffel-tower-in-background-golden-ho.png?v=1782630000&width=1600');"></div>
+  <div class="parischic-about-hero-overlay">
+    <h1 class="parischic-about-hero-title">{{ 'sections.about.hero_title' | t }}</h1>
+    <p class="parischic-about-hero-subtitle">{{ 'sections.about.hero_subtitle' | t }}</p>
+    <div class="parischic-about-hero-buttons">
+      <a href="/collections/all" class="pc-btn pc-btn--primary">{{ 'sections.about.hero_btn_1' | t }}</a>
+      <a href="/collections/all" class="pc-btn pc-btn--outline">{{ 'sections.about.hero_btn_2' | t }}</a>
+    </div>
+  </div>
+</div>
+
+<div class="parischic-about-story">
+  <div class="parischic-about-story-inner">
+    <div class="parischic-about-story-image-wrap">
+      <img
+        class="parischic-about-story-image"
+        src="https://cdn.shopify.com/s/files/1/0973/5851/2427/files/action-image-generation-action-input-prompt-ultra-realistic-high-fashion-photography-for-an-eyewear-brand-named-paris-chic-a-stylish-woman-wearing-elegant-black-cat-eye-sunglasses-sta.png?v=1782549988&width=800"
+        alt="{{ 'sections.about.story_title' | t }}"
+        loading="lazy"
+      >
+    </div>
+    <div class="parischic-about-story-content">
+      <h2 class="parischic-about-story-title">{{ 'sections.about.story_title' | t }}</h2>
+      <div class="parischic-about-story-underline"></div>
+      <p class="parischic-about-story-text">
+        {{ 'sections.about.story_paragraph_1' | t }}
+      </p>
+      <p class="parischic-about-story-text">
+        {{ 'sections.about.story_paragraph_2' | t }}
+      </p>
+      <p class="parischic-about-story-text">
+        {{ 'sections.about.story_paragraph_3' | t }}
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="parischic-about-team">
+  <div class="parischic-about-team-inner">
+    <h2 class="parischic-about-team-title">{{ 'sections.about.team_title' | t }}</h2>
+    <div class="parischic-about-team-underline"></div>
+    <div class="parischic-about-team-grid">
+      <div class="parischic-about-team-card">
+        <div class="parischic-about-team-image-wrap">
+          <img
+            class="parischic-about-team-image"
+            src="https://cdn.shopify.com/s/files/1/0973/5851/2427/files/action-image-generation-action-input-prompt-professional-portrait-photo-of-a-confident-elegant-woman-in-her-30s-wearing-a-cream-blazer-neutral-studio-lighting-clean-background-sophisticated-bus.png?v=1782551299&width=400"
+            alt="{{ 'sections.about.team_member_1_name' | t }}"
+            loading="lazy"
+          >
+        </div>
+        <h3 class="parischic-about-team-name">{{ 'sections.about.team_member_1_name' | t }}</h3>
+        <p class="parischic-about-team-role">{{ 'sections.about.team_member_1_role' | t }}</p>
+      </div>
+      <div class="parischic-about-team-card">
+        <div class="parischic-about-team-image-wrap">
+          <img
+            class="parischic-about-team-image"
+            src="https://cdn.shopify.com/s/files/1/0973/5851/2427/files/action-image-generation-action-input-prompt-professional-portrait-photo-of-a-stylish-man-in-his-40s-wearing-a-navy-suit-modern-corporate-headshot-clean-background-confident-expression-fashion-in.png?v=1782551299&width=400"
+            alt="{{ 'sections.about.team_member_2_name' | t }}"
+            loading="lazy"
+          >
+        </div>
+        <h3 class="parischic-about-team-name">{{ 'sections.about.team_member_2_name' | t }}</h3>
+        <p class="parischic-about-team-role">{{ 'sections.about.team_member_2_role' | t }}</p>
+      </div>
+      <div class="parischic-about-team-card">
+        <div class="parischic-about-team-image-wrap">
+          <img
+            class="parischic-about-team-image"
+            src="https://cdn.shopify.com/s/files/1/0973/5851/2427/files/action-image-generation-action-input-prompt-professional-portrait-photo-of-a-warm-friendly-woman-in-her-20s-with-long-dark-hair-wearing-a-white-top-natural-daylight-clean-background-approachable-smi.png?v=1782551299&width=400"
+            alt="{{ 'sections.about.team_member_3_name' | t }}"
+            loading="lazy"
+          >
+        </div>
+        <h3 class="parischic-about-team-name">{{ 'sections.about.team_member_3_name' | t }}</h3>
+        <p class="parischic-about-team-role">{{ 'sections.about.team_member_3_role' | t }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.parischic-about-hero {
+  position: relative;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8rem 2rem;
+  overflow: hidden;
+}
+.parischic-about-hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+.parischic-about-hero-bg::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 46, 80, 0.45);
+}
+.parischic-about-hero-overlay {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+}
+.parischic-about-hero-title {
+  font-family: var(--font-heading-family);
+  font-size: 4.8rem;
+  color: #0f2e50;
+  margin: 0 0 1rem;
+  font-weight: 700;
+  font-style: italic;
+  text-shadow: 0 2px 8px rgba(255,255,255,0.3);
+}
+.parischic-about-hero-subtitle {
+  font-family: var(--font-body-family);
+  font-size: 1.8rem;
+  color: #0f2e50;
+  font-style: italic;
+  margin: 0 0 2.5rem;
+  font-weight: 500;
+}
+.parischic-about-hero-buttons {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+  .parischic-about-hero-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+  .parischic-about-story-inner {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .parischic-about-story-image-wrap,
+  .parischic-about-story-content {
+    width: 100%;
+  }
+  .parischic-about-story-title {
+    font-size: 2.4rem;
+  }
+  .parischic-about-team-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+  .parischic-about-team-card {
+    width: 100%;
+    max-width: 300px;
+  }
+  .parischic-about-team-title {
+    font-size: 2.4rem;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Paris Chic About",
+  "tag": "section",
+  "class": "section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Paris Chic About"
+    }
+  ]
+}
+{% endschema %}

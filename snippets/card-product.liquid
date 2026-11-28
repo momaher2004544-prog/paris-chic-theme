@@ -28,6 +28,34 @@
   {{ 'quick-order-list.css' | asset_url | stylesheet_tag }}
   {{ 'quantity-popover.css' | asset_url | stylesheet_tag }}
 {%- endunless -%}
+
+{%- style -%}
+.card__vendor-badge { position: absolute; top: 12px; left: 12px; z-index: 2; background: #17C5B8; color: #fff; font-family: var(--font-body-family); font-size: 1.1rem; padding: 0.3rem 0.8rem; border-radius: 2px; text-transform: none; letter-spacing: 0.02em; font-weight: 500; pointer-events: none; }
+.card__wishlist { position: absolute; top: 12px; right: 12px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #d4d0c9; background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; }
+.card__wishlist:hover { border-color: #0f2e50; }
+.card__wishlist svg { width: 16px; height: 16px; stroke: #0f2e50; fill: none; stroke-width: 2; }
+.card__sold-out-badge { position: absolute; bottom: 12px; left: 12px; z-index: 4; background: #0f2e50; color: #fff; font-family: var(--font-body-family); font-size: 1.1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.5rem 1.2rem; border-radius: 999px; pointer-events: none; }
+.card__atc-hover { position: absolute; bottom: 0; left: 0; right: 0; z-index: 2; opacity: 0; transition: opacity 0.25s ease; }
+.card-wrapper:hover .card__atc-hover { opacity: 1; }
+.card__atc-hover button { width: 100%; padding: 1rem; background: #A4161A; color: #fff; border: none; font-family: var(--font-body-family); font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.1em; cursor: pointer; transition: opacity 0.2s; }
+.card__atc-hover button:hover { opacity: 0.9; }
+@media (max-width: 749px) {
+  .card__atc-hover { display: none !important; }
+}
+.card-wrapper { position: relative; overflow: hidden; }
+.card__inner { background: #f8f5f2; }
+.card__content { text-align: center; padding: 1rem 1.5rem 1.5rem; }
+.card__heading { font-family: var(--font-body-family); font-size: 1.3rem; font-weight: 400; color: #0f2e50; margin: 0 0 0.5rem; }
+.card__heading a { color: inherit; }
+.card__media { background: transparent; overflow: hidden; }
+.card__media .media { aspect-ratio: 1 / 1; padding-bottom: 0; }
+.card__inner.ratio { --ratio-percent: 100% !important; }
+.card__media .media img { transition: transform 0.5s ease; }
+.card-wrapper:hover .card__media img { transform: scale(1.04); }
+.card__media .media > img { object-fit: contain; width: 100%; height: 100%; background: #ffffff; }
+.card--card .card__inner .card__content { display: none; }
+{%- endstyle -%}
+
 {%- if card_product and card_product != empty -%}
   {%- liquid
     assign ratio = 1
@@ -106,7 +134,39 @@
                   >
                 {%- endif -%}
               </div>
+              {%- if show_vendor and card_product.vendor != blank -%}
+                <span class="card__vendor-badge">{{ card_product.vendor }}</span>
+              {%- endif -%}
+              <span class="card__wishlist" title="Add to Wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+              {%- if card_product.available == false -%}
+                <span class="card__sold-out-badge">{{ 'products.product.sold_out' | t }}</span>
+              {%- endif -%}
             </div>
+          {%- else -%}
+            <div class="card__media" style="background:#f0ede8;display:flex;align-items:center;justify-content:center;">
+              <div class="media media--transparent" style="aspect-ratio:1/1;width:100%;display:flex;align-items:center;justify-content:center;">
+                <svg viewBox="0 0 200 200" style="width:60%;height:60%;opacity:0.25;" xmlns="http://www.w3.org/2000/svg">
+                  <text x="50%" y="45%" text-anchor="middle" dominant-baseline="central" fill="#0f2e50" font-family="Playfair Display,serif" font-size="22" font-weight="600" letter-spacing="2">PARIS CHIC</text>
+                  <text x="50%" y="62%" text-anchor="middle" dominant-baseline="central" fill="#0f2e50" font-family="Poppins,sans-serif" font-size="10" letter-spacing="4">COMING SOON</text>
+                </svg>
+              </div>
+            </div>
+          {%- endif -%}
+          {%- if card_product.selected_or_first_available_variant.available -%}
+          <div class="card__atc-hover">
+            <product-form>
+              {%- form 'product', card_product, id: 'atc-hover-form', class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                <input type="hidden" name="id" value="{{ card_product.selected_or_first_available_variant.id }}">
+                <button type="submit" name="add" class="quick-add__submit"{% if card_product.selected_or_first_available_variant.available == false %} disabled{% endif %}>
+                  {%- if card_product.selected_or_first_available_variant.available -%}
+                    {{ 'products.product.add_to_cart' | t | upcase }}
+                  {%- else -%}
+                    {{ 'products.product.sold_out' | t | upcase }}
+                  {%- endif -%}
+                </button>
+              {%- endform -%}
+            </product-form>
+          </div>
           {%- endif -%}
           <div class="card__content">
             <div class="card__information">
@@ -127,14 +187,7 @@
               </h3>
             </div>
             <div class="card__badge {{ settings.badge_position }}">
-              {%- if card_product.available == false -%}
-                <span
-                  id="NoMediaStandardBadge-{{ section_id }}-{{ card_product.id }}"
-                  class="badge badge--bottom-left color-{{ settings.sold_out_badge_color_scheme }}"
-                >
-                  {{- 'products.product.sold_out' | t -}}
-                </span>
-              {%- elsif card_product.compare_at_price > card_product.price and card_product.available -%}
+              {%- if card_product.compare_at_price > card_product.price and card_product.available -%}
                 <span
                   id="NoMediaStandardBadge-{{ section_id }}-{{ card_product.id }}"
                   class="badge badge--bottom-left color-{{ settings.sale_badge_color_scheme }}"
@@ -206,7 +259,14 @@
                 </p>
               {%- endif -%}
 
-              {% render 'price', product: card_product, price_class: '', show_compare_at_price: true %}
+              <div class="price price--centered">
+                {%- if card_product.compare_at_price > card_product.price -%}
+                  <span class="price-item price-item--sale">AED. {{ card_product.price | money_without_currency }}</span>
+                  <s class="price-item price-item--regular">AED. {{ card_product.compare_at_price | money_without_currency }}</s>
+                {%- else -%}
+                  <span class="price-item price-item--regular">AED. {{ card_product.price | money_without_currency }}</span>
+                {%- endif -%}
+              </div>
               {%- if card_product.quantity_price_breaks_configured? -%}
                 {% if card_product.variants_count == 1 and quick_add == 'bulk' %}
                   {% liquid
@@ -551,14 +611,7 @@
             {% endif %}
           {% endif %}
           <div class="card__badge {{ settings.badge_position }}">
-            {%- if card_product.available == false -%}
-              <span
-                id="Badge-{{ section_id }}-{{ card_product.id }}"
-                class="badge badge--bottom-left color-{{ settings.sold_out_badge_color_scheme }}"
-              >
-                {{- 'products.product.sold_out' | t -}}
-              </span>
-            {%- elsif card_product.compare_at_price > card_product.price and card_product.available -%}
+            {%- if card_product.compare_at_price > card_product.price and card_product.available -%}
               <span
                 id="Badge-{{ section_id }}-{{ card_product.id }}"
                 class="badge badge--bottom-left color-{{ settings.sale_badge_color_scheme }}"

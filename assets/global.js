@@ -435,7 +435,7 @@ class MenuDrawer extends HTMLElement {
       summary.addEventListener('click', this.onSummaryClick.bind(this))
     );
     this.querySelectorAll(
-      'button:not(.localization-selector):not(.country-selector__close-button):not(.country-filter__reset-button)'
+      'button:not(.localization-selector):not(.country-selector__close-button):not(.country-filter__reset-button):not(.menu-drawer__accordion-trigger)'
     ).forEach((button) => button.addEventListener('click', this.onCloseButtonClick.bind(this)));
   }
 
@@ -561,17 +561,28 @@ class HeaderDrawer extends MenuDrawer {
   }
 
   openMenuDrawer(summaryElement) {
+    console.log('[Drawer] openMenuDrawer called');
     this.header = this.header || document.querySelector('.section-header');
-    this.borderOffset =
-      this.borderOffset || this.closest('.header-wrapper').classList.contains('header-wrapper--border-bottom') ? 1 : 0;
-    document.documentElement.style.setProperty(
-      '--header-bottom-position',
-      `${parseInt(this.header.getBoundingClientRect().bottom - this.borderOffset)}px`
-    );
-    this.header.classList.add('menu-open');
+    console.log('[Drawer] this.header found:', !!this.header);
+    try {
+      this.borderOffset =
+        this.borderOffset || this.closest('.header-wrapper').classList.contains('header-wrapper--border-bottom') ? 1 : 0;
+    } catch(e) {
+      console.error('[Drawer] borderOffset error:', e.message);
+    }
+    if (this.header) {
+      document.documentElement.style.setProperty(
+        '--header-bottom-position',
+        `${parseInt(this.header.getBoundingClientRect().bottom - this.borderOffset)}px`
+      );
+      this.header.classList.add('menu-open');
+    }
 
     setTimeout(() => {
-      this.mainDetailsToggle.classList.add('menu-opening');
+      console.log('[Drawer] Adding menu-opening. details has open attr?', this.mainDetailsToggle?.hasAttribute('open'));
+      console.log('[Drawer] details element:', this.mainDetailsToggle);
+      this.mainDetailsToggle?.classList.add('menu-opening');
+      console.log('[Drawer] menu-opening added. Classes now:', this.mainDetailsToggle?.className);
     });
 
     summaryElement.setAttribute('aria-expanded', true);

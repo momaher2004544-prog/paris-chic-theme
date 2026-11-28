@@ -1,5 +1,5 @@
 <!doctype html>
-<html class="js" lang="{{ request.locale.iso_code }}">
+<html class="js" lang="{{ request.locale.iso_code }}" dir="{% if request.locale.iso_code contains 'ar' %}rtl{% else %}ltr{% endif %}">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -11,12 +11,13 @@
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
     {%- endif -%}
 
-    {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
-      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
-    {%- endunless -%}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+    {%- if request.locale.iso_code contains 'ar' -%}
+      <link rel="preload" as="font" href="{{ 'el-messiri-400.woff2' | asset_url }}" type="font/woff2" crossorigin>
+      <link rel="preload" as="font" href="{{ 'tajawal-400.woff2' | asset_url }}" type="font/woff2" crossorigin>
+    {%- else -%}
+      <link rel="preload" as="font" href="{{ 'playfair-display-400.woff2' | asset_url }}" type="font/woff2" crossorigin>
+      <link rel="preload" as="font" href="{{ 'poppins-400.woff2' | asset_url }}" type="font/woff2" crossorigin>
+    {%- endif -%}
 
     <title>
       {{ page_title }}
@@ -27,9 +28,56 @@
 
     {% if page_description %}
       <meta name="description" content="{{ page_description | escape }}">
+    {% else %}
+      <meta name="description" content="Paris Chic — premium Parisian-inspired eyewear in Dubai. Discover handcrafted sunglasses and optical frames with timeless elegance.">
     {% endif %}
 
     {% render 'meta-tags' %}
+
+    {%- if request.page_type != 'product' -%}
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": {{ 'general.breadcrumb.home' | t | json }},
+              "item": {{ request.origin | json }}
+            }
+            {%- if request.page_type == 'collection' and collection.handle != 'all' -%}
+              ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": {{ collection.title | json }},
+                "item": {{ request.origin | append: collection.url | json }}
+              }
+            {%- elsif request.page_type == 'article' -%}
+              ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": {{ blog.title | json }},
+                "item": {{ request.origin | append: blog.url | json }}
+              }
+              ,{
+                "@type": "ListItem",
+                "position": 3,
+                "name": {{ article.title | json }},
+                "item": {{ request.origin | append: article.url | json }}
+              }
+            {%- elsif request.page_type == 'page' -%}
+              ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": {{ page.title | json }},
+                "item": {{ request.origin | append: page.url | json }}
+              }
+            {%- endif -%}
+          ]
+        }
+      </script>
+    {%- endif -%}
 
     <script type="module">
       import * as StandardEvents from 'https://cdn.shopify.com/storefront/standard-events.js';
@@ -68,18 +116,70 @@
 
     {{ content_for_header }}
 
-    {%- liquid
-      assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'
-      assign body_font_italic = settings.type_body_font | font_modify: 'style', 'italic'
-      assign body_font_bold_italic = body_font_bold | font_modify: 'style', 'italic'
-    %}
-
     {% style %}
-      {{ settings.type_body_font | font_face: font_display: 'swap' }}
-      {{ body_font_bold | font_face: font_display: 'swap' }}
-      {{ body_font_italic | font_face: font_display: 'swap' }}
-      {{ body_font_bold_italic | font_face: font_display: 'swap' }}
-      {{ settings.type_header_font | font_face: font_display: 'swap' }}
+      @font-face {
+        font-family: 'Playfair Display';
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url({{ 'playfair-display-400.woff2' | asset_url }}) format('woff2');
+      }
+      @font-face {
+        font-family: 'Poppins';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url({{ 'poppins-400.woff2' | asset_url }}) format('woff2');
+      }
+      @font-face {
+        font-family: 'Poppins';
+        font-style: italic;
+        font-weight: 400;
+        font-display: swap;
+        src: url({{ 'poppins-400italic.woff2' | asset_url }}) format('woff2');
+      }
+      @font-face {
+        font-family: 'Poppins';
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url({{ 'poppins-500.woff2' | asset_url }}) format('woff2');
+      }
+      @font-face {
+        font-family: 'Poppins';
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url({{ 'poppins-600.woff2' | asset_url }}) format('woff2');
+      }
+      @font-face {
+        font-family: 'El Messiri';
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url({{ 'el-messiri-400.woff2' | asset_url }}) format('woff2');
+      }
+      @font-face {
+        font-family: 'Tajawal';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url({{ 'tajawal-400.woff2' | asset_url }}) format('woff2');
+      }
+      @font-face {
+        font-family: 'Tajawal';
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url({{ 'tajawal-500.woff2' | asset_url }}) format('woff2');
+      }
+      @font-face {
+        font-family: 'Tajawal';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url({{ 'tajawal-700.woff2' | asset_url }}) format('woff2');
+      }
 
       {% for scheme in settings.color_schemes -%}
         {% assign scheme_classes = scheme_classes | append: ', .color-' | append: scheme.id %}
@@ -127,18 +227,21 @@
       }
 
       :root {
-        --font-body-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
-        --font-body-style: {{ settings.type_body_font.style }};
-        --font-body-weight: {{ settings.type_body_font.weight }};
-        --font-body-weight-bold: {{ settings.type_body_font.weight | plus: 300 | at_most: 1000 }};
+        --font-body-family: 'Poppins', sans-serif;
+        --font-body-style: normal;
+        --font-body-weight: 400;
+        --font-body-weight-bold: 700;
 
-        --font-heading-family: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
-        --font-heading-style: {{ settings.type_header_font.style }};
-        --font-heading-weight: {{ settings.type_header_font.weight }};
+        --font-heading-family: 'Playfair Display', serif;
+        --font-heading-style: normal;
+        --font-heading-weight: 600;
 
-        --font-accent-family: 'Marcellus', serif;
+        --font-accent-family: 'Playfair Display', serif;
         --font-accent-style: normal;
         --font-accent-weight: 400;
+
+        --font-body-ar: 'Tajawal', sans-serif;
+        --font-heading-ar: 'El Messiri', serif;
 
         --font-body-scale: {{ settings.body_scale | divided_by: 100.0 }};
         --font-heading-scale: {{ settings.heading_scale | times: 1.0 | divided_by: settings.body_scale }};
@@ -253,6 +356,11 @@
         --variant-pills-shadow-blur-radius: {{ settings.variant_pills_shadow_blur }}px;
       }
 
+      html[dir="rtl"] {
+        --font-body-family: 'Tajawal', sans-serif;
+        --font-heading-family: 'El Messiri', serif;
+      }
+
       *,
       *::before,
       *::after {
@@ -278,6 +386,20 @@
         font-weight: var(--font-body-weight);
       }
 
+      html {
+        overflow-x: hidden;
+      }
+
+      body {
+        font-size: 1.5rem;
+        letter-spacing: 0;
+        line-height: var(--font-body-line-height);
+        font-family: var(--font-body-family);
+        font-style: var(--font-body-style);
+        font-weight: var(--font-body-weight);
+        overflow-x: hidden;
+      }
+
       @media screen and (min-width: 750px) {
         body {
           font-size: 1.6rem;
@@ -286,7 +408,7 @@
     {% endstyle %}
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
-    <link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">
+    {{ 'component-cart-items.css' | asset_url | stylesheet_tag }}
 
     {%- if settings.cart_type == 'drawer' -%}
       {{ 'component-cart-drawer.css' | asset_url | stylesheet_tag }}
@@ -296,16 +418,7 @@
       {{ 'component-discounts.css' | asset_url | stylesheet_tag }}
     {%- endif -%}
 
-    {%- unless settings.type_body_font.system? -%}
-      {% comment %}theme-check-disable AssetPreload{% endcomment %}
-      <link rel="preload" as="font" href="{{ settings.type_body_font | font_url }}" type="font/woff2" crossorigin>
-      {% comment %}theme-check-enable AssetPreload{% endcomment %}
-    {%- endunless -%}
-    {%- unless settings.type_header_font.system? -%}
-      {% comment %}theme-check-disable AssetPreload{% endcomment %}
-      <link rel="preload" as="font" href="{{ settings.type_header_font | font_url }}" type="font/woff2" crossorigin>
-      {% comment %}theme-check-enable AssetPreload{% endcomment %}
-    {%- endunless -%}
+
 
     {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
       {{ 'component-localization-form.css' | asset_url | stylesheet_tag: preload: true }}
@@ -321,6 +434,149 @@
       >
     {%- endif -%}
 
+    <style>
+      /* ===== Paris Chic — Header Overrides ===== */
+      .header-wrapper .header__heading-link .h2,
+      .header-wrapper .header__heading-link {
+        font-family: var(--font-accent-family);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-size: 2.4rem;
+        font-weight: 400;
+        text-decoration: none;
+      }
+      .header-wrapper .header__heading-link .h2::after {
+        content: '';
+        display: block;
+        width: 40px;
+        height: 1px;
+        background: #17C5B8;
+        margin: 4px auto 0;
+      }
+      .header-wrapper .header__inline-menu .list-menu__item {
+        font-family: var(--font-body-family);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        font-size: 1.3rem;
+        transition: color 0.2s ease;
+      }
+      .header-wrapper .header__inline-menu .list-menu__item:hover,
+      .header-wrapper .header__inline-menu .list-menu__item:focus {
+        color: #17C5B8;
+      }
+      .header-wrapper .header__icon svg,
+      .header-wrapper .header__icon .icon path {
+        transition: color 0.2s ease;
+      }
+      .header-wrapper .header__icon:hover {
+        color: #17C5B8;
+      }
+      .header-wrapper .header__icon:hover svg {
+        color: #17C5B8;
+      }
+      .header-wrapper .header__icon:hover .icon path {
+        fill: #17C5B8;
+      }
+      .header-wrapper .header__active-menu-item {
+        text-decoration: none;
+        position: relative;
+      }
+      .header-wrapper .header__active-menu-item::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #17C5B8;
+      }
+      header-drawer .menu-drawer__menu-item {
+        font-family: var(--font-accent-family);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .menu-drawer__close-button {
+        font-family: var(--font-body-family);
+      }
+
+      /* ===== Paris Chic — Product Card Overrides ===== */
+      .product-card-wrapper .card {
+        border: none;
+        border-radius: 0;
+        background: transparent;
+      }
+      .product-card-wrapper .card__inner {
+        border-radius: 0;
+        overflow: hidden;
+      }
+      .product-card-wrapper .card__inner .card__media {
+        border-radius: 0;
+      }
+      .product-card-wrapper .card__heading {
+        font-family: var(--font-accent-family);
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: 1.3rem;
+      }
+      .product-card-wrapper .card__heading a {
+        text-decoration: none;
+      }
+      .product-card-wrapper .card__heading a:hover {
+        color: #17C5B8;
+      }
+      .product-card-wrapper .card-information .price {
+        font-family: var(--font-body-family);
+        font-size: 1.4rem;
+      }
+      .product-card-wrapper .price .price-item--sale {
+        color: #a4161a;
+      }
+      .product-card-wrapper .card__inner:hover .media img {
+        transform: scale(1.05);
+        transition: transform 0.5s ease;
+      }
+
+      /* Product card — Quick Add button */
+      .product-card-wrapper .quick-add .quick-add__submit {
+        width: 100%;
+        background: #A4161A;
+        color: #fff;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        font-family: var(--font-body-family);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-size: 1.2rem;
+        padding: 1.2rem 2rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .product-card-wrapper .quick-add .quick-add__submit::before,
+      .product-card-wrapper .quick-add .quick-add__submit::after {
+        display: none;
+        content: none;
+      }
+      .product-card-wrapper .quick-add .quick-add__submit:hover {
+        background: #8B1216;
+        color: #fff;
+      }
+
+      /* ===== Global Paris Chic refinements ===== */
+      .button {
+        border-radius: 0;
+        font-family: var(--font-body-family);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+      .button--secondary {
+        border-radius: 0;
+      }
+      .gradient {
+        background-attachment: fixed;
+      }
+    </style>
     <script>
       if (Shopify.designMode) {
         document.documentElement.classList.add('shopify-design-mode');
@@ -336,6 +592,8 @@
     {%- if settings.cart_type == 'drawer' -%}
       {%- render 'cart-drawer' -%}
     {%- endif -%}
+
+    {%- render 'reserve-fitting-modal' -%}
 
     {% sections 'header-group' %}
 
@@ -408,5 +666,15 @@
     {%- if settings.cart_type == 'drawer' -%}
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
+    <script>
+      (function() {
+        var path = window.location.pathname;
+        var bare = path.replace(/^\/(ar-ae|en-ae)(\/|$)/, '/') || '/';
+        document.querySelectorAll('.header-lang-bar__link').forEach(function(a) {
+          var code = a.getAttribute('hreflang') === 'ar' ? 'ar-ae' : 'en-ae';
+          a.href = '/' + code + (bare === '/' ? '' : bare);
+        });
+      })();
+    </script>
   </body>
 </html>

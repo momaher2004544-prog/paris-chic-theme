@@ -1,0 +1,172 @@
+<style>
+  .trust-badges-section {
+    background: #0f2e50;
+    padding: 4rem 0;
+  }
+  .trust-badges-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  .trust-badge-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-width: 140px;
+    max-width: 180px;
+  }
+  .trust-badge-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 1rem;
+    fill: none;
+    stroke: #17C5B8;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .trust-badge-title {
+    font-family: var(--font-heading-family);
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0 0 0.5rem;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .trust-badge-text {
+    font-family: var(--font-body-family);
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+    line-height: 1.4;
+  }
+  .trust-badge-divider {
+    width: 1px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.2);
+  }
+  @media (max-width: 749px) {
+    .trust-badges-section {
+      padding: 3rem 0;
+    }
+    .trust-badges-container {
+      gap: 2rem;
+      flex-direction: column;
+    }
+    .trust-badge-divider {
+      display: none;
+    }
+    .trust-badge-item {
+      flex-direction: row;
+      text-align: left;
+      max-width: 100%;
+      width: 100%;
+    }
+    .trust-badge-icon {
+      margin-bottom: 0;
+      margin-right: 1.5rem;
+      flex-shrink: 0;
+    }
+    .trust-badge-title,
+    .trust-badge-text {
+      text-align: left;
+    }
+  }
+</style>
+
+<div class="trust-badges-section">
+  <div class="trust-badges-container">
+    {% for block in section.blocks %}
+      <div class="trust-badge-item" {{ block.shopify_attributes }}>
+        <svg class="trust-badge-icon" viewBox="0 0 24 24">
+          {% case block.settings.icon %}
+            {% when 'secure' %}
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <polyline points="9 12 11 14 15 10"/>
+            {% when 'shipping' %}
+              <rect x="1" y="3" width="15" height="13"/>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/>
+              <circle cx="18.5" cy="18.5" r="2.5"/>
+            {% when 'returns' %}
+              <polyline points="1 4 1 10 7 10"/>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+            {% when 'store' %}
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            {% when 'payments' %}
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+              <line x1="1" y1="10" x2="23" y2="10"/>
+          {% endcase %}
+        </svg>
+        <div>
+          <h3 class="trust-badge-title">{{ block.settings.title }}</h3>
+          <p class="trust-badge-text">{{ block.settings.text }}</p>
+        </div>
+      </div>
+      {% unless forloop.last %}
+        <div class="trust-badge-divider"></div>
+      {% endunless %}
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Paris Chic Trust Badges",
+  "limit": 1,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Trust Badge",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "secure", "label": "Secure Checkout" },
+            { "value": "shipping", "label": "Free Shipping" },
+            { "value": "returns", "label": "Easy Returns" },
+            { "value": "store", "label": "Store Location" },
+            { "value": "payments", "label": "Payment Methods" }
+          ],
+          "default": "secure"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Secure Checkout"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Description",
+          "default": "Your payment information is processed securely"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Paris Chic Trust Badges",
+      "blocks": [
+        { "type": "badge", "settings": { "icon": "secure", "title": "Secure Checkout", "text": "SSL encrypted payment processing" } },
+        { "type": "badge", "settings": { "icon": "shipping", "title": "Free Delivery", "text": "Free shipping on orders over 500 AED" } },
+        { "type": "badge", "settings": { "icon": "returns", "title": "14-Day Returns", "text": "Easy returns within 14 days" } },
+        { "type": "badge", "settings": { "icon": "store", "title": "Visit Us", "text": "Try on in-store in Dubai" } },
+        { "type": "badge", "settings": { "icon": "payments", "title": "Payment Options", "text": "Visa, Mastercard, Amex & more" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

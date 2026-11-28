@@ -15,6 +15,32 @@
   .drawer {
     visibility: hidden;
   }
+  .cart-drawer__shipping-card {
+    background: #f8f5f2;
+    border: 1px solid #17C5B8;
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .cart-drawer__shipping-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-body-family);
+    font-size: 1.1rem;
+    color: #0f2e50;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+  .cart-drawer__shipping-icon {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .cart-item__media { aspect-ratio: 1 / 1; overflow: hidden; }
+  .cart-item__image { object-fit: cover; width: 100%; height: 100%; }
 </style>
 
 <cart-drawer class="drawer{% if cart == empty %} is-empty{% endif %}">
@@ -62,7 +88,10 @@
         </div>
       {%- endif -%}
       <div class="drawer__header">
-        <h2 class="drawer__heading">{{ 'sections.cart.title' | t }}</h2>
+        <div>
+          <h2 class="drawer__heading">{{ 'sections.cart.title' | t }}</h2>
+          <span class="cart-drawer__item-count">{{ cart.item_count }} item{% if cart.item_count != 1 %}s{% endif %}</span>
+        </div>
         <button
           class="drawer__close"
           type="button"
@@ -91,33 +120,6 @@
             {%- if cart != empty -%}
               <div class="drawer__cart-items-wrapper">
                 <table class="cart-items" role="table">
-                  <thead role="rowgroup">
-                    <tr role="row">
-                      <th id="CartDrawer-ColumnProductImage" role="columnheader">
-                        <span class="visually-hidden">{{ 'sections.cart.headings.image' | t }}</span>
-                      </th>
-                      <th
-                        id="CartDrawer-ColumnProduct"
-                        class="caption-with-letter-spacing"
-                        scope="col"
-                        role="columnheader"
-                      >
-                        {{ 'sections.cart.headings.product' | t }}
-                      </th>
-                      <th
-                        id="CartDrawer-ColumnTotal"
-                        class="right caption-with-letter-spacing"
-                        scope="col"
-                        role="columnheader"
-                      >
-                        {{ 'sections.cart.headings.total' | t }}
-                      </th>
-                      <th id="CartDrawer-ColumnQuantity" role="columnheader">
-                        <span class="visually-hidden">{{ 'sections.cart.headings.quantity' | t }}</span>
-                      </th>
-                    </tr>
-                  </thead>
-
                   <tbody role="rowgroup">
                     {%- for item in cart.items -%}
                       <tr
@@ -153,7 +155,7 @@
                           {%- endif -%}
 
                           <div class="cart-item__title">
-                            <a href="{{ item.url }}" class="cart-item__name h4 break">
+                            <a href="{{ item.url }}" class="cart-item__name h4 break" data-product-id="{{ item.product.id }}">
                               {{- item.product.title | escape -}}
                             </a>
                             {%- assign cart_disclosure_modal_id = 'CartDisclosureModal-drawer-' | append: item.key | replace: ':', '-' -%}
@@ -487,6 +489,23 @@
           <div id="CartDrawer-CartErrors" role="alert"></div>
         </form>
       </cart-drawer-items>
+
+      {%- if cart != empty -%}
+      <div
+        id="cart-drawer-recommendations"
+        class="cart-drawer__recommendations"
+        data-base-url="{{ routes.product_recommendations_url }}"
+        data-product-id="{{ cart.items.first.product.id }}"
+      >
+        <h3 class="cart-drawer__recommendations-title">You May Also Like</h3>
+        <div class="cart-drawer__recommendations-wrapper">
+          <button class="cart-drawer__rec-arrow cart-drawer__rec-arrow--left cart-drawer__rec-arrow--hidden" aria-label="Previous">&lsaquo;</button>
+          <div class="cart-drawer__recommendations-scroll" id="cart-drawer-rec-scroll"></div>
+          <button class="cart-drawer__rec-arrow cart-drawer__rec-arrow--right" aria-label="Next">&rsaquo;</button>
+        </div>
+      </div>
+      {%- endif -%}
+
       <div class="drawer__footer">
         {%- if settings.show_cart_note -%}
           <details id="Details-CartDrawer">
@@ -526,51 +545,72 @@
             {%- endif -%}
           </div>
 
+          <div class="cart-drawer__subtotal">
+            <span class="cart-drawer__subtotal-label">Subtotal</span>
+            <span class="cart-drawer__subtotal-value">{{ cart.items_subtotal_price | money }}</span>
+          </div>
+
           <div class="totals" role="status">
             <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2>
             <p class="totals__total-value">{{ cart.total_price | money_with_currency }}</p>
           </div>
 
-          <small class="tax-note caption-large rte">
-            {%- if cart.duties_included and cart.taxes_included -%}
-              {%- if shop.shipping_policy.body == blank -%}
-                {{ 'sections.cart.duties_and_taxes_included_shipping_at_checkout_without_policy' | t }}
-              {%- else -%}
-                {{
-                  'sections.cart.duties_and_taxes_included_shipping_at_checkout_with_policy_html'
-                  | t: link: shop.shipping_policy.url
-                }}
-              {%- endif -%}
-            {%- elsif cart.duties_included == false and cart.taxes_included -%}
-              {%- if shop.shipping_policy.body == blank -%}
-                {{ 'sections.cart.taxes_included_shipping_at_checkout_without_policy' | t }}
-              {%- else -%}
-                {{
-                  'sections.cart.taxes_included_shipping_at_checkout_with_policy_html'
-                  | t: link: shop.shipping_policy.url
-                }}
-              {%- endif -%}
-            {%- elsif cart.duties_included and cart.taxes_included == false -%}
-              {%- if shop.shipping_policy.body == blank -%}
-                {{ 'sections.cart.duties_included_taxes_at_checkout_shipping_at_checkout_without_policy' | t }}
-              {%- else -%}
-                {{
-                  'sections.cart.duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html'
-                  | t: link: shop.shipping_policy.url
-                }}
-              {%- endif -%}
-            {%- elsif cart.duties_included == false and cart.taxes_included == false -%}
-              {%- if shop.shipping_policy.body == blank -%}
-                {{ 'sections.cart.taxes_at_checkout_shipping_at_checkout_without_policy' | t }}
-              {%- else -%}
-                {{
-                  'sections.cart.taxes_at_checkout_shipping_at_checkout_with_policy_html'
-                  | t: link: shop.shipping_policy.url
-                }}
-              {%- endif -%}
-            {%- endif -%}
-          </small>
         </div>
+
+        <div class="cart-drawer__shipping-card">
+          <div class="cart-drawer__shipping-item">
+            <span class="cart-drawer__shipping-icon">🚚</span>
+            <span>Free shipping on orders over AED 200</span>
+          </div>
+          <div class="cart-drawer__shipping-item">
+            <span class="cart-drawer__shipping-icon">📦</span>
+            <span>Delivery within 3–5 business days</span>
+          </div>
+          <div class="cart-drawer__shipping-item">
+            <span class="cart-drawer__shipping-icon">↩️</span>
+            <span>Easy 14-day returns</span>
+          </div>
+        </div>
+
+        <small class="tax-note caption-large rte">
+          {%- if cart.duties_included and cart.taxes_included -%}
+            {%- if shop.shipping_policy.body == blank -%}
+              {{ 'sections.cart.duties_and_taxes_included_shipping_at_checkout_without_policy' | t }}
+            {%- else -%}
+              {{
+                'sections.cart.duties_and_taxes_included_shipping_at_checkout_with_policy_html'
+                | t: link: shop.shipping_policy.url
+              }}
+            {%- endif -%}
+          {%- elsif cart.duties_included == false and cart.taxes_included -%}
+            {%- if shop.shipping_policy.body == blank -%}
+              {{ 'sections.cart.taxes_included_shipping_at_checkout_without_policy' | t }}
+            {%- else -%}
+              {{
+                'sections.cart.taxes_included_shipping_at_checkout_with_policy_html'
+                | t: link: shop.shipping_policy.url
+              }}
+            {%- endif -%}
+          {%- elsif cart.duties_included and cart.taxes_included == false -%}
+            {%- if shop.shipping_policy.body == blank -%}
+              {{ 'sections.cart.duties_included_taxes_at_checkout_shipping_at_checkout_without_policy' | t }}
+            {%- else -%}
+              {{
+                'sections.cart.duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html'
+                | t: link: shop.shipping_policy.url
+              }}
+            {%- endif -%}
+          {%- elsif cart.duties_included == false and cart.taxes_included == false -%}
+            {%- if shop.shipping_policy.body == blank -%}
+              {{ 'sections.cart.taxes_at_checkout_shipping_at_checkout_without_policy' | t }}
+            {%- else -%}
+              {{
+                'sections.cart.taxes_at_checkout_shipping_at_checkout_with_policy_html'
+                | t: link: shop.shipping_policy.url
+              }}
+            {%- endif -%}
+          {%- endif -%}
+        </small>
 
         <!-- CTAs -->
 
@@ -587,8 +627,142 @@
           >
             {{ 'sections.cart.checkout' | t }}
           </button>
+          <a href="{{ routes.cart_url }}" class="cart-drawer__view-cart">
+            View Cart
+          </a>
         </div>
       </div>
     </div>
   </div>
 </cart-drawer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const drawer = document.querySelector('cart-drawer');
+    if (!drawer) return;
+
+    const recommendationsEl = document.getElementById('cart-drawer-recommendations');
+    if (!recommendationsEl) return;
+
+    let loaded = false;
+    const scrollContainer = document.getElementById('cart-drawer-rec-scroll');
+    const leftArrow = recommendationsEl.querySelector('.cart-drawer__rec-arrow--left');
+    const rightArrow = recommendationsEl.querySelector('.cart-drawer__rec-arrow--right');
+
+    function updateArrows() {
+      if (!scrollContainer) return;
+      const atStart = scrollContainer.scrollLeft <= 5;
+      const atEnd = scrollContainer.scrollLeft >= scrollContainer.scrollWidth - scrollContainer.clientWidth - 5;
+      leftArrow.classList.toggle('cart-drawer__rec-arrow--hidden', atStart);
+      rightArrow.classList.toggle('cart-drawer__rec-arrow--hidden', atEnd);
+    }
+
+    if (scrollContainer) {
+      scrollContainer.addEventListener('scroll', updateArrows);
+    }
+
+    if (leftArrow && scrollContainer) {
+      leftArrow.addEventListener('click', function() {
+        scrollContainer.scrollBy({ left: -150, behavior: 'smooth' });
+      });
+    }
+
+    if (rightArrow && scrollContainer) {
+      rightArrow.addEventListener('click', function() {
+        scrollContainer.scrollBy({ left: 150, behavior: 'smooth' });
+      });
+    }
+
+    const observer = new MutationObserver(function() {
+      if (drawer.classList.contains('active') && !loaded) {
+        loadRecommendations();
+      }
+    });
+    observer.observe(drawer, { attributes: true, attributeFilter: ['class'] });
+
+    function loadRecommendations() {
+      const productId = recommendationsEl.dataset.productId;
+      if (!productId || productId === '') return;
+
+      const baseUrl = recommendationsEl.dataset.baseUrl || '/recommendations/products';
+      loaded = true;
+
+      fetch(baseUrl + '.json?product_id=' + productId + '&limit=4&intent=related')
+        .then(function(response) { return response.json(); })
+        .then(function(data) {
+          if (!data.products || data.products.length === 0) {
+            recommendationsEl.style.display = 'none';
+            return;
+          }
+
+          scrollContainer.innerHTML = '';
+          data.products.forEach(function(product) {
+            var card = document.createElement('div');
+            card.className = 'cart-drawer__rec-product';
+
+            var link = document.createElement('a');
+            link.href = '/products/' + product.handle;
+
+            var img = document.createElement('img');
+            var imgSrc = product.images && product.images.length > 0
+              ? (typeof product.images[0] === 'string' ? product.images[0] : product.images[0].src)
+              : (product.media && product.media.length > 0 ? product.media[0].src : '{{ "no-image.svg" | asset_url }}');
+            img.src = imgSrc;
+            img.alt = product.title;
+            img.loading = 'lazy';
+
+            link.appendChild(img);
+            card.appendChild(link);
+
+            var titleEl = document.createElement('p');
+            titleEl.className = 'cart-drawer__rec-product-title';
+            titleEl.textContent = product.title;
+            card.appendChild(titleEl);
+
+            var priceEl = document.createElement('p');
+            priceEl.className = 'cart-drawer__rec-product-price';
+            var price = product.variants && product.variants.length > 0
+              ? product.variants[0].price
+              : 0;
+            priceEl.textContent = 'AED ' + parseFloat(price).toFixed(2);
+            card.appendChild(priceEl);
+
+            var btn = document.createElement('button');
+            btn.className = 'cart-drawer__rec-add';
+            btn.setAttribute('data-product-id', product.id);
+            btn.setAttribute('data-variant-id', product.variants && product.variants[0] ? product.variants[0].id : '');
+            btn.textContent = 'Add';
+            card.appendChild(btn);
+
+            scrollContainer.appendChild(card);
+          });
+          updateArrows();
+
+          scrollContainer.querySelectorAll('.cart-drawer__rec-add').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+              var variantId = this.dataset.variantId;
+              if (!variantId) return;
+              var formData = { id: variantId, quantity: 1 };
+              fetch(window.Shopify.routes.root + 'cart/add.js', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
+              })
+              .then(function(r) { return r.json(); })
+              .then(function() {
+                document.querySelector('cart-drawer')?.renderContents(
+                  new Response(null, { status: 204 })
+                );
+              })
+              .catch(function(e) { console.error(e); });
+            });
+          });
+        })
+        .catch(function(e) {
+          console.error('Failed to load recommendations:', e);
+          recommendationsEl.style.display = 'none';
+        });
+    }
+
+  });
+</script>

@@ -131,23 +131,7 @@
     text-align: center;
     margin-top: 35px;
   }
-  .policy-cta a {
-    display: inline-block;
-    padding: 14px 40px;
-    background: #a4161a;
-    color: #fff;
-    font-family: var(--font-heading-family);
-    font-size: 16px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    text-decoration: none;
-    border-radius: 4px;
-    transition: background 0.3s;
-  }
-  .policy-cta a:hover {
-    background: #0a1128;
-  }
+
   @media (max-width: 768px) {
     .policy-page { padding: 40px 0 60px; }
     .policy-title { font-size: 28px; }
@@ -158,11 +142,11 @@
 
 <div class="policy-page">
   <div class="page-width">
-    <nav class="policy-breadcrumb">
-      <a href="{{ routes.root_url }}">Home</a>
-      <span>/</span>
-      <span>{{ page.title }}</span>
-    </nav>
+      <nav class="policy-breadcrumb">
+        <a href="{{ routes.root_url }}">{{ 'sections.policy_page.breadcrumb_home' | t }}</a>
+        <span>/</span>
+        <span>{{ page.title }}</span>
+      </nav>
 
     <h1 class="policy-title">{{ page.title }}</h1>
     <hr class="policy-divider">
@@ -172,37 +156,37 @@
     </div>
 
     <div class="policy-trust">
-      <h3>Why Shop With Paris Chic</h3>
+      <h3>{{ 'sections.policy_page.trust_title' | t }}</h3>
       <div class="policy-trust-grid">
         <div class="policy-trust-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="#17c3b2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
             <line x1="1" y1="10" x2="23" y2="10"/>
           </svg>
-          <h4>Secure Payments</h4>
-          <p>Encrypted checkout with SSL protection</p>
+          <h4>{{ 'sections.policy_page.trust_secure_title' | t }}</h4>
+          <p>{{ 'sections.policy_page.trust_secure_text' | t }}</p>
         </div>
         <div class="policy-trust-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="#17c3b2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="23 4 23 10 17 10"/>
             <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
           </svg>
-          <h4>Easy Returns</h4>
-          <p>30-day return policy, no questions asked</p>
+          <h4>{{ 'sections.policy_page.trust_returns_title' | t }}</h4>
+          <p>{{ 'sections.policy_page.trust_returns_text' | t }}</p>
         </div>
         <div class="policy-trust-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="#17c3b2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
             <circle cx="12" cy="10" r="3"/>
           </svg>
-          <h4>Fast Shipping</h4>
-          <p>Delivered to your doorstep across UAE</p>
+          <h4>{{ 'sections.policy_page.trust_shipping_title' | t }}</h4>
+          <p>{{ 'sections.policy_page.trust_shipping_text' | t }}</p>
         </div>
       </div>
     </div>
 
     <div class="policy-cta">
-      <a href="{{ routes.all_products_collection_url }}">Continue Shopping</a>
+      <a href="{{ routes.all_products_collection_url }}" class="pc-btn pc-btn--primary">{{ 'sections.policy_page.continue_shopping' | t }}</a>
     </div>
   </div>
 </div>

@@ -359,6 +359,15 @@ quick-add-modal .product-form__buttons {
   padding: 0.8rem;
   min-width: 100%;
   box-sizing: border-box;
+  white-space: nowrap;
+}
+
+@media screen and (max-width: 749px) {
+  .quick-add__submit {
+    padding: 0.5rem 0.6rem;
+    font-size: 1.2rem;
+    min-height: auto;
+  }
 }
 
 quick-add-modal .product-media-container.constrain-height {

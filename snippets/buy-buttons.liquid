@@ -148,4 +148,25 @@
 
     <script src="{{ 'pickup-availability.js' | asset_url }}" defer="defer"></script>
   {%- endif -%}
+
+  <div class="product-trust-signals">
+    <div class="trust-signal">
+      <span class="trust-signal__icon">
+        {{- 'icon-truck.svg' | inline_asset_content -}}
+      </span>
+      <span class="trust-signal__text">{{ 'products.product.trust.free_shipping' | t }}</span>
+    </div>
+    <div class="trust-signal">
+      <span class="trust-signal__icon">
+        {{- 'icon-return.svg' | inline_asset_content -}}
+      </span>
+      <span class="trust-signal__text">{{ 'products.product.trust.easy_returns' | t }}</span>
+    </div>
+    <div class="trust-signal">
+      <span class="trust-signal__icon">
+        {{- 'icon-lock.svg' | inline_asset_content -}}
+      </span>
+      <span class="trust-signal__text">{{ 'products.product.trust.secure_checkout' | t }}</span>
+    </div>
+  </div>
 </div>
