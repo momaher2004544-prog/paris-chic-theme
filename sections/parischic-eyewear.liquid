@@ -49,6 +49,23 @@
   }
   #sp-eyewear-{{ section.id }} .sp-ew__arrow:hover { background: #0A1128; color: #F8F5F2; }
   #sp-eyewear-{{ section.id }} .sp-ew__arrow svg { width: 18px; height: 18px; }
+  #sp-eyewear-{{ section.id }} .sp-ew__viewall {
+    font-family: var(--font-body-family);
+    font-size: 14px;
+    font-weight: 600;
+    color: #0A1128;
+    text-decoration: underline;
+    white-space: nowrap;
+  }
+  #sp-eyewear-{{ section.id }} .card__vendor-badge {
+    background: transparent;
+    color: #43485C;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0;
+  }
   #sp-eyewear-{{ section.id }} .sp-ew__tabs {
     display: flex;
     gap: 36px;
@@ -110,8 +127,13 @@
     scroll-snap-align: start;
     list-style: none;
   }
-  #sp-eyewear-{{ section.id }} .sp-ew__intro {
+  #sp-eyewear-{{ section.id }} .sp-ew__intro-item {
     flex: 0 0 282px;
+    max-width: 282px;
+    list-style: none;
+  }
+  #sp-eyewear-{{ section.id }} .sp-ew__intro {
+    width: 100%;
     min-height: 369px;
     background: #0A1128;
     color: #F8F5F2;
@@ -165,7 +187,7 @@
   @media (max-width: 749px) {
     #sp-eyewear-{{ section.id }} .sp-ew__arrows { display: none; }
     #sp-eyewear-{{ section.id }} .sp-ew__item,
-    #sp-eyewear-{{ section.id }} .sp-ew__intro { flex-basis: 78%; max-width: 78%; }
+    #sp-eyewear-{{ section.id }} .sp-ew__intro-item { flex-basis: 78%; max-width: 78%; }
     #sp-eyewear-{{ section.id }} .sp-ew__tabs { gap: 24px; overflow-x: auto; }
   }
 </style>
@@ -174,14 +196,7 @@
   <div class="sp-ew__inner">
     <div class="sp-ew__head">
       <h2 class="sp-ew__title">{{ section.settings.title | default: 'Eyewear' }}</h2>
-      <div class="sp-ew__arrows">
-        <button type="button" class="sp-ew__arrow" data-dir="-1" aria-label="{{ 'general.slider.previous_slide' | t }}">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
-        <button type="button" class="sp-ew__arrow" data-dir="1" aria-label="{{ 'general.slider.next_slide' | t }}">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-      </div>
+      <a class="sp-ew__viewall" href="{{ routes.all_products_collection_url }}">{{ section.settings.view_all_label | default: 'View all' }}</a>
     </div>
 
     <div class="sp-ew__tabs" role="tablist">
@@ -353,7 +368,8 @@
     { "type": "checkbox", "id": "show_intro_card", "label": "Show intro card", "default": true },
     { "type": "text", "id": "intro_title", "label": "Intro title", "default": "Find your frame" },
     { "type": "textarea", "id": "intro_text", "label": "Intro text", "default": "Discover independent designers from Paris and beyond." },
-    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 8, "step": 1, "default": 4 }
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 8, "step": 1, "default": 4 },
+    { "type": "text", "id": "view_all_label", "label": "View all label", "default": "View all" }
   ],
   "presets": [
     { "name": "Paris Chic Eyewear" }

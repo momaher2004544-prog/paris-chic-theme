@@ -1,0 +1,447 @@
+{% comment %}sp-pdp{% endcomment %}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign color_option = product.options_with_values[0]
+  assign size_option = product.options_with_values[1]
+  assign has_color = false
+  if color_option and color_option.name != 'Title' and color_option.values.first != 'Default Title'
+    assign has_color = true
+  endif
+  if size_option.name == 'Title'
+    assign size_option = nil
+  endif
+  assign first_image = current_variant.featured_image | default: product.featured_image
+  assign gallery_img = first_image | default: product.images.first
+-%}
+<style>
+  #sp-pdp-{{ section.id }}{background:#F8F5F2;color:#0A1128;font-family:var(--font-body-family)}
+  #sp-pdp-{{ section.id }} .sp-pdp__wrap{max-width:1440px;margin:0 auto;padding:24px clamp(16px,8.3vw,120px) 0}
+  #sp-pdp-{{ section.id }} .sp-pdp__crumb{font-size:12px;line-height:18px;color:#43485C;margin:0 0 48px}
+  #sp-pdp-{{ section.id }} .sp-pdp__crumb a{color:#43485C;text-decoration:none}
+  #sp-pdp-{{ section.id }} .sp-pdp__grid{display:grid;grid-template-columns:78px 588px 1fr;gap:24px;align-items:start}
+  #sp-pdp-{{ section.id }} .sp-pdp__thumbs{display:flex;flex-direction:column;gap:16px}
+  #sp-pdp-{{ section.id }} .sp-pdp__thumb{width:78px;height:78px;padding:0;border:1px solid #DDD8D0;background:#fff;cursor:pointer;overflow:hidden}
+  #sp-pdp-{{ section.id }} .sp-pdp__thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  #sp-pdp-{{ section.id }} .sp-pdp__thumb.is-active{border-color:#0A1128}
+  #sp-pdp-{{ section.id }} .sp-pdp__main{position:relative;background:#fff;border:1px solid #DDD8D0}
+  #sp-pdp-{{ section.id }} .sp-pdp__main img{width:100%;height:734px;object-fit:cover;display:block}
+  #sp-pdp-{{ section.id }} .sp-pdp__arrows{position:absolute;right:16px;bottom:16px;display:flex;gap:8px}
+  #sp-pdp-{{ section.id }} .sp-pdp__arrow{width:40px;height:40px;border-radius:50%;border:1px solid #0A1128;background:#F8F5F2;color:#0A1128;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+  #sp-pdp-{{ section.id }} .sp-pdp__arrow svg{width:16px;height:16px}
+  #sp-pdp-{{ section.id }} .sp-pdp__seeonme{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px dashed #DDD8D0;border-radius:20px;background:#fff;font-size:12px;color:#0A1128;cursor:default}
+  #sp-pdp-{{ section.id }} .sp-pdp__info{display:flex;flex-direction:column;gap:0;min-width:0}
+  #sp-pdp-{{ section.id }} .sp-pdp__brand{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;background:#EFEAE4;color:#0A1128;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+  #sp-pdp-{{ section.id }} .sp-pdp__title{font-family:var(--font-heading-family);font-size:36px;line-height:1.3;font-weight:600;margin:0 0 16px;color:#0A1128}
+  #sp-pdp-{{ section.id }} .sp-pdp__meta,#sp-pdp-{{ section.id }} .sp-pdp__material{font-size:14px;line-height:21px;color:#43485C;margin:0 0 8px}
+  #sp-pdp-{{ section.id }} .sp-pdp__material{color:#0A1128}
+  #sp-pdp-{{ section.id }} .sp-pdp__material a{color:#0A1128;text-decoration:underline}
+  #sp-pdp-{{ section.id }} .sp-pdp__hr{border:0;border-top:1px solid #DDD8D0;margin:16px 0}
+  #sp-pdp-{{ section.id }} .sp-pdp__price{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:600}
+  #sp-pdp-{{ section.id }} .sp-pdp__price s{color:#B5B8C4;font-weight:400}
+  #sp-pdp-{{ section.id }} .sp-pdp__price .sp-sale{color:#A4161A}
+  #sp-pdp-{{ section.id }} .sp-pdp__tag{background:#A4161A;color:#F8F5F2;font-size:12px;font-weight:600;padding:2px 8px;border-radius:2px}
+  #sp-pdp-{{ section.id }} .sp-pdp__promo{font-size:14px;line-height:21px;color:#43485C;margin:12px 0 0}
+  #sp-pdp-{{ section.id }} .sp-pdp__promo strong{color:#0A1128;font-weight:600}
+  #sp-pdp-{{ section.id }} .sp-pdp__colors{font-size:14px;line-height:21px;color:#0A1128;margin:0 0 12px}
+  #sp-pdp-{{ section.id }} .sp-pdp__swatches{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+  #sp-pdp-{{ section.id }} .sp-pdp__swatch{width:72px;height:72px;padding:0;border:1px solid #DDD8D0;border-radius:5px;overflow:hidden;background:#fff;cursor:pointer}
+  #sp-pdp-{{ section.id }} .sp-pdp__swatch img{width:100%;height:100%;object-fit:cover;display:block}
+  #sp-pdp-{{ section.id }} .sp-pdp__swatch.is-active{border-color:#0A1128;box-shadow:0 0 0 1px #0A1128 inset}
+  #sp-pdp-{{ section.id }} .sp-pdp__size{font-size:14px;line-height:21px;color:#0A1128;margin:0 0 8px}
+  #sp-pdp-{{ section.id }} .sp-pdp__sizeguide{display:inline-block;font-size:14px;font-weight:600;color:#0A1128;text-decoration:underline;margin-bottom:20px}
+  #sp-pdp-{{ section.id }} .sp-pdp__form{display:flex;gap:8px;align-items:stretch;margin-bottom:20px}
+  #sp-pdp-{{ section.id }} .sp-pdp__atc{flex:1;min-height:48px;background:#A4161A;color:#F8F5F2;border:1px solid #A4161A;border-radius:2px;font-size:14px;font-weight:600;letter-spacing:.0857em;text-transform:uppercase;cursor:pointer}
+  #sp-pdp-{{ section.id }} .sp-pdp__atc:disabled{opacity:.5;cursor:not-allowed}
+  #sp-pdp-{{ section.id }} .sp-pdp__wish{width:48px;height:48px;border:1px solid #0A1128;border-radius:2px;background:transparent;color:#0A1128;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+  #sp-pdp-{{ section.id }} .sp-pdp__wish svg{width:20px;height:20px}
+  #sp-pdp-{{ section.id }} .sp-pdp__trust{background:#F8F5F2;padding:16px;display:flex;flex-direction:column;gap:12px;border:1px solid #EFEAE4}
+  #sp-pdp-{{ section.id }} .sp-pdp__trustrow{display:flex;align-items:center;gap:8px;font-size:14px;line-height:21px;color:#0A1128}
+  #sp-pdp-{{ section.id }} .sp-pdp__trustrow svg{width:18px;height:18px;flex:0 0 auto}
+  #sp-pdp-{{ section.id }} .sp-pdp__help{display:flex;align-items:center;gap:8px;font-size:14px;color:#0A1128;margin-top:12px}
+  #sp-pdp-{{ section.id }} .sp-pdp__help a{font-weight:600;text-decoration:underline;color:#0A1128}
+  #sp-pdp-{{ section.id }} .sp-pdp__tabs{margin-top:48px;background:#F8F5F2}
+  #sp-pdp-{{ section.id }} .sp-pdp__tabstrip{background:#fff;border-bottom:1px solid #DDD8D0}
+  #sp-pdp-{{ section.id }} .sp-pdp__tabrow{max-width:1440px;margin:0 auto;padding:24px clamp(16px,8.3vw,120px) 0;display:flex;gap:48px;flex-wrap:wrap}
+  #sp-pdp-{{ section.id }} .sp-pdp__tab{background:none;border:0;border-bottom:2px solid transparent;padding:0 0 12px;font-size:18px;font-weight:600;color:#5C6175;cursor:pointer}
+  #sp-pdp-{{ section.id }} .sp-pdp__tab[aria-selected="true"]{color:#0A1128;border-bottom-color:#0A1128}
+  #sp-pdp-{{ section.id }} .sp-pdp__panel{display:none}
+  #sp-pdp-{{ section.id }} .sp-pdp__panel.is-active{display:block}
+  #sp-pdp-{{ section.id }} .sp-pdp__content{max-width:1440px;margin:0 auto;padding:64px clamp(16px,8.3vw,120px);display:flex;gap:24px;align-items:flex-start}
+  #sp-pdp-{{ section.id }} .sp-pdp__copy{flex:1;min-width:0}
+  #sp-pdp-{{ section.id }} .sp-pdp__copy h2{font-family:var(--font-heading-family);font-size:36px;line-height:1.3;font-weight:600;margin:0 0 16px;color:#0A1128}
+  #sp-pdp-{{ section.id }} .sp-pdp__copy p{font-size:16px;line-height:26px;color:#43485C;margin:0 0 16px}
+  #sp-pdp-{{ section.id }} .sp-pdp__copy h3{font-size:18px;line-height:1.5;font-weight:600;margin:0 0 8px;color:#0A1128}
+  #sp-pdp-{{ section.id }} .sp-pdp__block{display:flex;gap:12px;margin-top:24px}
+  #sp-pdp-{{ section.id }} .sp-pdp__block svg{width:24px;height:24px;flex:0 0 auto}
+  #sp-pdp-{{ section.id }} .sp-pdp__diagrams{display:flex;gap:24px;flex-wrap:wrap;margin-top:24px}
+  #sp-pdp-{{ section.id }} .sp-pdp__diagrams img{width:384px;max-width:100%;height:auto;display:block}
+  #sp-pdp-{{ section.id }} .sp-pdp__galleryimg{width:384px;max-width:100%}
+  #sp-pdp-{{ section.id }} .sp-pdp__galleryimg img{width:100%;height:auto;display:block;object-fit:contain}
+  #sp-pdp-{{ section.id }} .sp-pdp__specs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}
+  #sp-pdp-{{ section.id }} .sp-pdp__specrow{display:flex;align-items:center;padding:16px 0;border-bottom:1px solid #DDD8D0}
+  #sp-pdp-{{ section.id }} .sp-pdp__speclabel{flex:0 0 160px;max-width:160px;font-size:14px;line-height:21px;font-weight:600;color:#43485C}
+  #sp-pdp-{{ section.id }} .sp-pdp__specval{display:flex;align-items:center;gap:8px;font-size:14px;line-height:21px;color:#0A1128}
+  #sp-pdp-{{ section.id }} .sp-pdp__specval::before{content:"";width:5px;height:5px;border-radius:50%;background:#0A1128;flex:0 0 auto}
+  #sp-pdp-{{ section.id }} .sp-pdp__reviews{display:flex;flex-direction:column;gap:24px;width:100%}
+  #sp-pdp-{{ section.id }} .sp-pdp__revhead{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  #sp-pdp-{{ section.id }} .sp-pdp__revsum{display:flex;flex-direction:column;gap:16px;max-width:372px}
+  #sp-pdp-{{ section.id }} .sp-pdp__revlabel{font-size:12px;line-height:1.5;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:#0A1128}
+  #sp-pdp-{{ section.id }} .sp-pdp__revtitle{font-family:var(--font-heading-family);font-size:36px;line-height:1.3;font-weight:600;color:#0A1128;margin:0}
+  #sp-pdp-{{ section.id }} .sp-pdp__stars{display:flex;gap:4px}
+  #sp-pdp-{{ section.id }} .sp-pdp__stars svg{width:16px;height:16px;fill:currentColor;color:#0A1128}
+  #sp-pdp-{{ section.id }} .sp-pdp__revtext{font-size:14px;line-height:21px;color:#43485C;margin:0}
+  #sp-pdp-{{ section.id }} .sp-pdp__revwrite{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border:1px solid #0A1128;border-radius:2px;font-size:14px;font-weight:600;line-height:1;letter-spacing:.0857em;text-transform:uppercase;color:#0A1128;text-decoration:none}
+  #sp-pdp-{{ section.id }} .sp-pdp__revgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}
+  #sp-pdp-{{ section.id }} .sp-pdp__revcard{display:flex;flex-direction:column;gap:16px;padding:24px;background:#EFEAE4;min-height:194px}
+  #sp-pdp-{{ section.id }} .sp-pdp__revcard .sp-pdp__stars{gap:2px}
+  #sp-pdp-{{ section.id }} .sp-pdp__revcard .sp-pdp__stars svg{width:12px;height:12px}
+  #sp-pdp-{{ section.id }} .sp-pdp__revquote{font-size:14px;line-height:21px;color:#0A1128;margin:0}
+  #sp-pdp-{{ section.id }} .sp-pdp__revmeta{display:flex;flex-direction:column;gap:4px;margin-top:auto}
+  #sp-pdp-{{ section.id }} .sp-pdp__revname{font-size:12px;line-height:1.5;font-weight:600;color:#0A1128}
+  #sp-pdp-{{ section.id }} .sp-pdp__revsub{font-size:11px;line-height:1.5;color:#43485C}
+  #sp-pdp-{{ section.id }} .sp-pdp__dots{display:none}
+  #sp-pdp-{{ section.id }} .sp-pdp__dot{position:relative;width:24px;height:24px;padding:0;border:0;background:transparent;cursor:pointer}
+  #sp-pdp-{{ section.id }} .sp-pdp__dot::after{content:"";position:absolute;top:50%;left:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;border:1px solid #0A1128}
+  #sp-pdp-{{ section.id }} .sp-pdp__dot.is-active::after{background:#0A1128}
+  #sp-pdp-{{ section.id }} .sp-pdp__acc{display:none}
+  @media(max-width:1200px){
+    #sp-pdp-{{ section.id }} .sp-pdp__grid{grid-template-columns:78px 1fr 420px}
+  }
+  @media(max-width:989px){
+    #sp-pdp-{{ section.id }} .sp-pdp__specs{grid-template-columns:1fr}
+    #sp-pdp-{{ section.id }} .sp-pdp__grid{grid-template-columns:1fr;gap:24px}
+    #sp-pdp-{{ section.id }} .sp-pdp__thumbs{flex-direction:row;overflow-x:auto}
+    #sp-pdp-{{ section.id }} .sp-pdp__main img{height:auto;aspect-ratio:4/5}
+    #sp-pdp-{{ section.id }} .sp-pdp__content{flex-direction:column}
+    #sp-pdp-{{ section.id }} .sp-pdp__galleryimg{display:none}
+    #sp-pdp-{{ section.id }} .sp-pdp__tabrow{gap:24px;overflow-x:auto}
+    #sp-pdp-{{ section.id }} .sp-pdp__tab{font-size:16px;white-space:nowrap}
+    #sp-pdp-{{ section.id }} .sp-pdp__revgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:749px){
+    #sp-pdp-{{ section.id }} .sp-pdp__wrap{padding-top:16px}
+    #sp-pdp-{{ section.id }} .sp-pdp__crumb{margin-bottom:16px}
+    #sp-pdp-{{ section.id }} .sp-pdp__grid{gap:0}
+    #sp-pdp-{{ section.id }} .sp-pdp__thumbs{display:none}
+    #sp-pdp-{{ section.id }} .sp-pdp__main{border:0}
+    #sp-pdp-{{ section.id }} .sp-pdp__main img{height:390px;aspect-ratio:auto;object-fit:cover}
+    #sp-pdp-{{ section.id }} .sp-pdp__arrows,#sp-pdp-{{ section.id }} .sp-pdp__seeonme{display:none}
+    #sp-pdp-{{ section.id }} .sp-pdp__dots{display:flex;justify-content:center;align-items:center;gap:12px;padding:12px 0}
+    #sp-pdp-{{ section.id }} .sp-pdp__info{padding:8px 0 24px}
+    #sp-pdp-{{ section.id }} .sp-pdp__title{font-size:26px;line-height:1.3}
+    #sp-pdp-{{ section.id }} .sp-pdp__tabs{margin-top:0;padding:0 16px 24px}
+    #sp-pdp-{{ section.id }} .sp-pdp__tabstrip{display:none}
+    #sp-pdp-{{ section.id }} .sp-pdp__panel{display:block !important;border-bottom:1px solid #DDD8D0}
+    #sp-pdp-{{ section.id }} .sp-pdp__panel .sp-pdp__content{display:none;padding:0 0 16px}
+    #sp-pdp-{{ section.id }} .sp-pdp__panel.is-open .sp-pdp__content{display:flex}
+    #sp-pdp-{{ section.id }} .sp-pdp__acc{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:16px 0;background:none;border:0;font-size:16px;font-weight:600;color:#0A1128;cursor:pointer;text-align:left}
+    #sp-pdp-{{ section.id }} .sp-pdp__accicon{position:relative;width:24px;height:24px;flex:0 0 auto}
+    #sp-pdp-{{ section.id }} .sp-pdp__accicon::before,#sp-pdp-{{ section.id }} .sp-pdp__accicon::after{content:"";position:absolute;top:11px;left:5px;width:14px;height:1.5px;background:#0A1128}
+    #sp-pdp-{{ section.id }} .sp-pdp__accicon::after{transform:rotate(90deg);transition:transform .2s}
+    #sp-pdp-{{ section.id }} .sp-pdp__panel.is-open .sp-pdp__accicon::after{transform:rotate(0)}
+    #sp-pdp-{{ section.id }} .sp-pdp__copy h2{display:none}
+    #sp-pdp-{{ section.id }} .sp-pdp__specs{margin-top:8px}
+    #sp-pdp-{{ section.id }} .sp-pdp__specrow{flex-wrap:wrap}
+    #sp-pdp-{{ section.id }} .sp-pdp__speclabel{flex:0 0 140px;max-width:140px}
+    #sp-pdp-{{ section.id }} .sp-pdp__revhead{flex-direction:column;align-items:flex-start;gap:0}
+    #sp-pdp-{{ section.id }} .sp-pdp__revlabel,#sp-pdp-{{ section.id }} .sp-pdp__revtitle,#sp-pdp-{{ section.id }} .sp-pdp__revwrite,#sp-pdp-{{ section.id }} .sp-pdp__revgrid{display:none}
+    #sp-pdp-{{ section.id }} .sp-pdp__revsum{gap:8px;max-width:none}
+  }
+</style>
+
+<section id="sp-pdp-{{ section.id }}" class="sp-pdp">
+  <div class="sp-pdp__wrap">
+    <nav class="sp-pdp__crumb">
+      <a href="{{ routes.root_url }}">{{ 'sections.parischic_product.home' | t }}</a>
+      {%- if collection -%}
+        / <a href="{{ collection.url }}">{{ collection.title }}</a>
+      {%- endif -%}
+      / {{ product.title }}
+    </nav>
+
+    <div class="sp-pdp__grid">
+      <div class="sp-pdp__thumbs">
+        {%- for image in product.images limit: 6 -%}
+          <button type="button" class="sp-pdp__thumb{% if image == first_image %} is-active{% endif %}" data-src="{{ image | image_url: width: 1200 }}" data-full="{{ image | image_url: width: 1600 }}" aria-label="Image {{ forloop.index }}">
+            <img src="{{ image | image_url: width: 160 }}" alt="{{ image.alt | escape }}" width="78" height="78" loading="lazy">
+          </button>
+        {%- endfor -%}
+      </div>
+
+      <div class="sp-pdp__main">
+        {%- if first_image -%}
+          <img id="sp-main-{{ section.id }}" src="{{ first_image | image_url: width: 1400 }}" alt="{{ first_image.alt | escape }}" width="588" height="734">
+        {%- else -%}
+          {{ 'product-apparel-1' | placeholder_svg_tag: 'sp-pdp__placeholder' }}
+        {%- endif -%}
+        <span class="sp-pdp__seeonme">{{ 'sections.parischic_product.see_on_me' | t }}</span>
+        <div class="sp-pdp__arrows">
+          <button type="button" class="sp-pdp__arrow" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <button type="button" class="sp-pdp__arrow" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+      </div>
+      <div class="sp-pdp__dots">
+        {%- for image in product.images limit: 6 -%}
+          <button type="button" class="sp-pdp__dot{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.index0 }}" aria-label="Image {{ forloop.index }}"></button>
+        {%- endfor -%}
+      </div>
+
+      <div class="sp-pdp__info">
+        {%- if product.vendor != blank -%}<span class="sp-pdp__brand">{{ product.vendor }}</span>{%- endif -%}
+        <h1 class="sp-pdp__title">{{ product.title }}</h1>
+        {%- if product.type != blank -%}<p class="sp-pdp__meta">{{ product.type }}</p>{%- endif -%}
+        {%- assign material_tags = '' -%}
+        {%- for tag in product.tags -%}
+          {%- unless tag == product.type -%}
+            {%- if material_tags == '' -%}{%- assign material_tags = tag -%}{%- else -%}{%- assign material_tags = material_tags | append: ' · ' | append: tag -%}{%- endif -%}
+          {%- endunless -%}
+        {%- endfor -%}
+        {%- if material_tags != '' -%}<p class="sp-pdp__material">{{ material_tags }}</p>{%- endif -%}
+        <hr class="sp-pdp__hr">
+
+        <div class="sp-pdp__price" id="sp-price-{{ section.id }}">
+          {%- if current_variant.compare_at_price > current_variant.price -%}
+            <s>{{ current_variant.compare_at_price | money }}</s>
+            <span class="sp-sale">{{ current_variant.price | money }}</span>
+          {%- else -%}
+            <span>{{ current_variant.price | money }}</span>
+          {%- endif -%}
+        </div>
+        <p class="sp-pdp__promo">2nd frame 50% off – use promo <strong>code: 2nd50</strong></p>
+        <hr class="sp-pdp__hr">
+
+        {%- if has_color -%}
+          <p class="sp-pdp__colors">{{ color_option.values.size }} {{ 'sections.parischic_product.colors' | t }}: {{ color_option.values | join: ' / ' }}</p>
+          <div class="sp-pdp__swatches">
+            {%- for value in color_option.values -%}
+              {%- assign v = nil -%}
+              {%- for variant in product.variants -%}
+                {%- if variant.options[0] == value -%}{%- assign v = variant -%}{%- break -%}{%- endif -%}
+              {%- endfor -%}
+              <button type="button" class="sp-pdp__swatch{% if v.id == current_variant.id %} is-active{% endif %}" data-variant="{{ v.id }}" data-price="{{ v.price }}" data-compare="{{ v.compare_at_price }}" data-image="{% if v.featured_image %}{{ v.featured_image | image_url: width: 1400 }}{% endif %}" title="{{ value | escape }}">
+                {%- if v.featured_image -%}
+                  <img src="{{ v.featured_image | image_url: width: 144 }}" alt="{{ value | escape }}" width="72" height="72" loading="lazy">
+                {%- else -%}
+                  <span style="display:block;width:100%;height:100%;background:#EFEAE4"></span>
+                {%- endif -%}
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if size_option -%}
+          <p class="sp-pdp__size">{{ 'sections.parischic_product.size' | t }}: {{ size_option.values | join: ' / ' }}</p>
+        {%- endif -%}
+        <a class="sp-pdp__sizeguide" href="#sp-tab-{{ section.id }}-1" data-tab-target="1">{{ 'sections.parischic_product.size_guide' | t }}</a>
+
+        {%- assign form_id = 'sp-form-' | append: section.id -%}
+        {%- form 'product', product, id: form_id, class: 'sp-pdp__form' -%}
+          <input type="hidden" name="id" id="sp-variant-{{ section.id }}" value="{{ current_variant.id }}">
+          <button type="submit" class="sp-pdp__atc" {% unless current_variant.available %}disabled{% endunless %}>
+            {%- if current_variant.available -%}{{ 'sections.parischic_product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+          </button>
+        {%- endform -%}
+        <button type="button" class="sp-pdp__wish" aria-label="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg></button>
+
+        <div class="sp-pdp__trust">
+          <div class="sp-pdp__trustrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 3h13v13H1zM14 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="1.5"/><circle cx="17.5" cy="18.5" r="1.5"/></svg>{{ 'sections.parischic_product.trust_delivery' | t }}</div>
+          <div class="sp-pdp__trustrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18v10H3z"/><path d="M3 7l9 6 9-6"/></svg>{{ 'sections.parischic_product.trust_returns' | t }}</div>
+        </div>
+        <div class="sp-pdp__help">{{ 'sections.parischic_product.need_help' | t }} <a href="https://wa.me/971543101985">{{ 'sections.parischic_product.chat_whatsapp' | t }}</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sp-pdp__tabs">
+    <div class="sp-pdp__tabstrip">
+      <div class="sp-pdp__tabrow" role="tablist">
+        <button type="button" class="sp-pdp__tab" role="tab" aria-selected="true" id="sp-tab-{{ section.id }}-0" aria-controls="sp-panel-{{ section.id }}-0">{{ 'sections.parischic_product.tab_details' | t }}</button>
+        <button type="button" class="sp-pdp__tab" role="tab" aria-selected="false" id="sp-tab-{{ section.id }}-1" aria-controls="sp-panel-{{ section.id }}-1">{{ 'sections.parischic_product.tab_size' | t }}</button>
+        <button type="button" class="sp-pdp__tab" role="tab" aria-selected="false" id="sp-tab-{{ section.id }}-2" aria-controls="sp-panel-{{ section.id }}-2">{{ 'sections.parischic_product.tab_shipping' | t }}</button>
+        <button type="button" class="sp-pdp__tab" role="tab" aria-selected="false" id="sp-tab-{{ section.id }}-3" aria-controls="sp-panel-{{ section.id }}-3">{{ 'sections.parischic_product.tab_reviews' | t }}</button>
+      </div>
+    </div>
+
+    <div class="sp-pdp__panel is-active" id="sp-panel-{{ section.id }}-0" role="tabpanel">
+      <button type="button" class="sp-pdp__acc" aria-expanded="true"><span>{{ 'sections.parischic_product.tab_details' | t }}</span><span class="sp-pdp__accicon" aria-hidden="true"></span></button>
+      <div class="sp-pdp__content">
+        <div class="sp-pdp__copy">
+          <h2>{{ 'sections.parischic_product.tab_details' | t }}</h2>
+          {{ product.description }}
+          {%- assign spec_brand = product.vendor -%}
+          {%- assign spec_shape = product.metafields.specs.shape | default: product.metafields.custom.shape | default: product.metafields.details.shape | default: product.metafields.my_fields.shape -%}
+          {%- assign spec_model = current_variant.sku | default: product.metafields.specs.model | default: product.metafields.custom.model | default: product.metafields.details.model -%}
+          {%- assign spec_material = product.metafields.specs.frame_material | default: product.metafields.custom.frame_material | default: product.metafields.details.frame_material | default: product.metafields.my_fields.frame_material -%}
+          {%- assign spec_color_fallback = '' -%}
+          {%- for tag in product.tags -%}
+            {%- unless tag == product.type -%}
+              {%- assign spec_color_fallback = tag | split: '(' | first | strip -%}
+              {%- break -%}
+            {%- endunless -%}
+          {%- endfor -%}
+          {%- if has_color -%}{%- assign spec_color = current_variant.option1 -%}{%- else -%}{%- assign spec_color = product.metafields.specs.color_code | default: product.metafields.custom.color_code | default: product.metafields.details.color_code | default: spec_color_fallback -%}{%- endif -%}
+          {%- assign spec_lens = product.metafields.specs.lens_color | default: product.metafields.custom.lens_color | default: product.metafields.details.lens_color -%}
+          {%- assign spec_ean = current_variant.barcode | default: product.metafields.specs.ean | default: product.metafields.custom.ean | default: product.metafields.details.ean -%}
+          {%- assign spec_measure = product.metafields.specs.measurements | default: product.metafields.custom.measurements | default: product.metafields.details.measurements | default: product.metafields.my_fields.measurements -%}
+          <div class="sp-pdp__specs">
+            <div class="sp-pdp__speccol">
+              {%- if spec_brand != blank -%}<div class="sp-pdp__specrow"><span class="sp-pdp__speclabel">{{ 'sections.parischic_product.spec_brand' | t }}</span><span class="sp-pdp__specval">{{ spec_brand }}</span></div>{%- endif -%}
+              {%- if spec_model != blank -%}<div class="sp-pdp__specrow"><span class="sp-pdp__speclabel">{{ 'sections.parischic_product.spec_model' | t }}</span><span class="sp-pdp__specval">{{ spec_model }}</span></div>{%- endif -%}
+              {%- if spec_color != blank -%}<div class="sp-pdp__specrow"><span class="sp-pdp__speclabel">{{ 'sections.parischic_product.spec_color' | t }}</span><span class="sp-pdp__specval">{{ spec_color }}</span></div>{%- endif -%}
+              {%- if spec_ean != blank -%}<div class="sp-pdp__specrow"><span class="sp-pdp__speclabel">{{ 'sections.parischic_product.spec_ean' | t }}</span><span class="sp-pdp__specval">{{ spec_ean }}</span></div>{%- endif -%}
+            </div>
+            <div class="sp-pdp__speccol">
+              {%- if spec_shape != blank -%}<div class="sp-pdp__specrow"><span class="sp-pdp__speclabel">{{ 'sections.parischic_product.spec_shape' | t }}</span><span class="sp-pdp__specval">{{ spec_shape }}</span></div>{%- endif -%}
+              {%- if spec_material != blank -%}<div class="sp-pdp__specrow"><span class="sp-pdp__speclabel">{{ 'sections.parischic_product.spec_material' | t }}</span><span class="sp-pdp__specval">{{ spec_material }}</span></div>{%- endif -%}
+              {%- if spec_lens != blank -%}<div class="sp-pdp__specrow"><span class="sp-pdp__speclabel">{{ 'sections.parischic_product.spec_lens' | t }}</span><span class="sp-pdp__specval">{{ spec_lens }}</span></div>{%- endif -%}
+              {%- if spec_measure != blank -%}<div class="sp-pdp__specrow"><span class="sp-pdp__speclabel">{{ 'sections.parischic_product.spec_measure' | t }}</span><span class="sp-pdp__specval">{{ spec_measure }}</span></div>{%- endif -%}
+            </div>
+          </div>
+        </div>
+        <div class="sp-pdp__galleryimg">
+          {%- if gallery_img -%}
+            <img src="{{ gallery_img | image_url: width: 800 }}" alt="{{ gallery_img.alt | default: product.title | escape }}" width="384" height="auto" loading="lazy">
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    <div class="sp-pdp__panel" id="sp-panel-{{ section.id }}-1" role="tabpanel">
+      <button type="button" class="sp-pdp__acc" aria-expanded="false"><span>{{ 'sections.parischic_product.tab_size' | t }}</span><span class="sp-pdp__accicon" aria-hidden="true"></span></button>
+      <div class="sp-pdp__content">
+        <div class="sp-pdp__copy">
+          <h2>{{ 'sections.parischic_product.tab_size' | t }}</h2>
+          <p>{{ 'sections.parischic_product.size_guide_intro' | t }}</p>
+          <div class="sp-pdp__diagrams">
+            <img src="{{ 'sp-size-diagram-1.png' | asset_url }}" alt="" width="497" height="312" loading="lazy">
+            <img src="{{ 'sp-size-diagram-2.png' | asset_url }}" alt="" width="487" height="293" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sp-pdp__panel" id="sp-panel-{{ section.id }}-2" role="tabpanel">
+      <button type="button" class="sp-pdp__acc" aria-expanded="false"><span>{{ 'sections.parischic_product.tab_shipping' | t }}</span><span class="sp-pdp__accicon" aria-hidden="true"></span></button>
+      <div class="sp-pdp__content">
+        <div class="sp-pdp__copy">
+          <h2>{{ 'sections.parischic_product.shipping_title' | t }}</h2>
+          <p>{{ 'sections.parischic_product.shipping_intro' | t }}</p>
+          <div class="sp-pdp__block"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 3h13v13H1zM14 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="1.5"/><circle cx="17.5" cy="18.5" r="1.5"/></svg><div><h3>{{ 'sections.parischic_product.delivery_title' | t }}</h3><p>{{ 'sections.parischic_product.delivery_text' | t }}</p></div></div>
+          <div class="sp-pdp__block"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18v10H3z"/><path d="M3 7l9 6 9-6"/></svg><div><h3>{{ 'sections.parischic_product.returns_title' | t }}</h3><p>{{ 'sections.parischic_product.returns_text' | t }}</p></div></div>
+          <p><a href="{{ routes.root_url }}pages/refund-return-policy" style="font-size:14px;font-weight:600;text-decoration:underline;color:#0A1128">{{ 'sections.parischic_product.returns_link' | t }}</a></p>
+          <div class="sp-pdp__block"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg><div><h3>{{ 'sections.parischic_product.warranty_title' | t }}</h3><p>{{ 'sections.parischic_product.warranty_text' | t }}</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sp-pdp__panel" id="sp-panel-{{ section.id }}-3" role="tabpanel">
+      <button type="button" class="sp-pdp__acc" aria-expanded="false"><span>{{ 'sections.parischic_product.tab_reviews' | t }}</span><span class="sp-pdp__accicon" aria-hidden="true"></span></button>
+      <div class="sp-pdp__content">
+        <div class="sp-pdp__reviews">
+          <div class="sp-pdp__revhead">
+            <div class="sp-pdp__revsum">
+              <span class="sp-pdp__revlabel">{{ 'sections.parischic_product.reviews_label' | t }}</span>
+              <h3 class="sp-pdp__revtitle">{{ 'sections.parischic_product.reviews_title' | t }}</h3>
+              <div class="sp-pdp__stars" aria-hidden="true">
+                {%- for i in (1..5) -%}<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>{%- endfor -%}
+              </div>
+              <p class="sp-pdp__revtext">{{ 'sections.parischic_product.reviews_summary' | t }}</p>
+            </div>
+            <a class="sp-pdp__revwrite" href="{{ routes.root_url }}pages/contact">{{ 'sections.parischic_product.reviews_write' | t }}</a>
+          </div>
+          <div class="sp-pdp__revgrid">
+            {%- for n in (1..3) -%}
+              {%- assign q = 'sections.parischic_product.review_' | append: n | append: '_quote' -%}
+              {%- assign nm = 'sections.parischic_product.review_' | append: n | append: '_name' -%}
+              {%- assign mt = 'sections.parischic_product.review_' | append: n | append: '_meta' -%}
+              <article class="sp-pdp__revcard">
+                <div class="sp-pdp__stars" aria-hidden="true">
+                  {%- for i in (1..5) -%}<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>{%- endfor -%}
+                </div>
+                <p class="sp-pdp__revquote">{{ q | t }}</p>
+                <div class="sp-pdp__revmeta">
+                  <span class="sp-pdp__revname">{{ nm | t }}</span>
+                  <span class="sp-pdp__revsub">{{ mt | t }}</span>
+                </div>
+              </article>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var root=document.getElementById('sp-pdp-{{ section.id }}');
+  if(!root) return;
+  var main=root.querySelector('#sp-main-{{ section.id }}');
+  var thumbs=root.querySelectorAll('.sp-pdp__thumb');
+  var dots=root.querySelectorAll('.sp-pdp__dot');
+  var urls=[].map.call(thumbs,function(t){return t.getAttribute('data-src');});
+  var idx=0;
+  function show(i){ if(!main||!urls.length) return; idx=(i+urls.length)%urls.length; main.src=urls[idx]; thumbs.forEach(function(t,n){t.classList.toggle('is-active',n===idx);}); dots.forEach(function(d,n){d.classList.toggle('is-active',n===idx);}); }
+  thumbs.forEach(function(t,n){t.addEventListener('click',function(){show(n);});});
+  dots.forEach(function(d,n){d.addEventListener('click',function(){show(n);});});
+  root.querySelectorAll('.sp-pdp__arrow').forEach(function(b){b.addEventListener('click',function(){show(idx+parseInt(b.getAttribute('data-dir'),10));});});
+
+  var tabs=root.querySelectorAll('.sp-pdp__tab');
+  var panels=root.querySelectorAll('.sp-pdp__panel');
+  function activate(i){tabs.forEach(function(t,n){t.setAttribute('aria-selected',n===i?'true':'false');});panels.forEach(function(p,n){p.classList.toggle('is-active',n===i);});}
+  tabs.forEach(function(t,n){t.addEventListener('click',function(){activate(n);});});
+  root.querySelectorAll('[data-tab-target]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();activate(parseInt(a.getAttribute('data-tab-target'),10));root.querySelector('.sp-pdp__tabs').scrollIntoView({behavior:'smooth'});});});
+
+  if(window.matchMedia('(max-width:749px)').matches){
+    if(panels[0]) panels[0].classList.add('is-open');
+    root.querySelectorAll('.sp-pdp__acc').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var p=btn.closest('.sp-pdp__panel');
+        var isOpen=p.classList.contains('is-open');
+        panels.forEach(function(x){x.classList.remove('is-open');var b=x.querySelector('.sp-pdp__acc');if(b)b.setAttribute('aria-expanded','false');});
+        if(!isOpen){p.classList.add('is-open');btn.setAttribute('aria-expanded','true');}
+      });
+    });
+  }
+
+  var variantInput=root.querySelector('#sp-variant-{{ section.id }}');
+  var priceBox=root.querySelector('#sp-price-{{ section.id }}');
+  var atc=root.querySelector('.sp-pdp__atc');
+  function money(cents){return 'AED '+(cents/100).toFixed(2);}
+  root.querySelectorAll('.sp-pdp__swatch').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      root.querySelectorAll('.sp-pdp__swatch').forEach(function(b){b.classList.remove('is-active');});
+      btn.classList.add('is-active');
+      if(variantInput) variantInput.value=btn.getAttribute('data-variant');
+      var p=parseInt(btn.getAttribute('data-price'),10);
+      var c=parseInt(btn.getAttribute('data-compare'),10);
+      if(priceBox){priceBox.innerHTML=(c&&c>p)?'<s>'+money(c)+'</s><span class="sp-sale">'+money(p)+'</span>':'<span>'+money(p)+'</span>';}
+      var img=btn.getAttribute('data-image');
+      if(img&&main) main.src=img;
+    });
+  });
+
+  if(urls.length>1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var gallery=root.querySelector('.sp-pdp__grid');
+    var loopTimer=null;
+    function stopLoop(){ if(loopTimer){clearInterval(loopTimer); loopTimer=null;} }
+    function startLoop(){ stopLoop(); loopTimer=setInterval(function(){ if(!document.hidden) show(idx+1); }, 3500); }
+    if(gallery){
+      gallery.addEventListener('mouseenter',stopLoop);
+      gallery.addEventListener('mouseleave',startLoop);
+    }
+    document.addEventListener('visibilitychange',function(){ document.hidden?stopLoop():startLoop(); });
+    startLoop();
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Paris Chic Product",
+  "tag": "section",
+  "class": "section-parischic-product",
+  "settings": [],
+  "presets": [{"name": "Paris Chic Product"}]
+}
+{% endschema %}

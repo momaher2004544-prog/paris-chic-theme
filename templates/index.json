@@ -32,9 +32,151 @@
         "headline_size_mobile": 32,
         "text_size": 14
       }
+    },
+    "parischic-eyewear": {
+      "type": "parischic-eyewear",
+      "settings": {
+        "title": "Eyewear",
+        "tab_optical_label": "Optical Frames",
+        "tab_sunglasses_label": "Sunglasses",
+        "chip_men_label": "Men",
+        "chip_women_label": "Women",
+        "chip_kids_label": "Kids",
+        "show_intro_card": true,
+        "intro_title": "Frames for every day",
+        "intro_text": "Pick your frame",
+        "products_to_show": 4,
+        "tab_optical_collection": "optical-frames",
+        "tab_sunglasses_collection": "sunglasses"
+      }
+    },
+    "parischic-designers": {
+      "type": "parischic-designers",
+      "settings": {
+        "title": "Discover Our Designers",
+        "all_label": "All designers"
+      },
+      "blocks": {
+        "designer1": {
+          "type": "designer",
+          "settings": {
+            "name": "Anne et Valentin",
+            "link": "/collections/ann-valentin",
+            "image_asset": "sp-designer-anne.jpg"
+          }
+        },
+        "designer2": {
+          "type": "designer",
+          "settings": {
+            "name": "Bali Eyewear",
+            "link": "/collections/bali",
+            "image_asset": "sp-designer-bali.jpg"
+          }
+        },
+        "designer3": {
+          "type": "designer",
+          "settings": {
+            "name": "izipizi",
+            "link": "/collections/izipizi",
+            "image_asset": "sp-designer-izipizi.jpg"
+          }
+        },
+        "designer4": {
+          "type": "designer",
+          "settings": {
+            "name": "Le Petit Lunetier",
+            "link": "/collections/lepetit-lunetier",
+            "image_asset": "sp-designer-lpl.webp"
+          }
+        },
+        "designer5": {
+          "type": "designer",
+          "settings": {
+            "name": "Lesca",
+            "link": "/collections/lesca",
+            "image_asset": "sp-designer-lesca.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "designer1",
+        "designer2",
+        "designer3",
+        "designer4",
+        "designer5"
+      ]
+    },
+    "parischic-new-arrivals": {
+      "type": "parischic-new-arrivals",
+      "settings": {
+        "title": "New arrivals",
+        "products_to_show": 8,
+        "view_all_label": "View all new arrivals",
+        "collection": "new-arrivals"
+      }
+    },
+    "parischic-confidence": {
+      "type": "parischic-confidence",
+      "settings": {}
+    },
+    "parischic-why-us": {
+      "type": "parischic-why-us",
+      "settings": {
+        "title": "Why Paris Chic"
+      },
+      "blocks": {
+        "point1": {
+          "type": "point",
+          "settings": {
+            "title": "Independent Designers",
+            "text": "Discover independent eyewear designers from Paris and other fashion and design capitals.",
+            "image_asset": "sp-designer-anne.jpg"
+          }
+        },
+        "point2": {
+          "type": "point",
+          "settings": {
+            "title": "Distinctive Frames",
+            "text": "Find eyewear beyond the usual mainstream names, with designs that express different perspectives and personal styles.",
+            "image_asset": "sp-designer-lesca.jpg"
+          }
+        },
+        "point3": {
+          "type": "point",
+          "settings": {
+            "title": "Stories Behind the Designs",
+            "text": "Get to know the designers, ideas, and creative vision behind each frame.",
+            "image_asset": "sp-designer-lpl.webp"
+          }
+        },
+        "point4": {
+          "type": "point",
+          "settings": {
+            "title": "Personal Guidance",
+            "text": "Get helpful support to explore our selection and choose a frame that suits your style.",
+            "image_asset": "sp-why.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "point1",
+        "point2",
+        "point3",
+        "point4"
+      ]
+    },
+    "parischic-chic-club": {
+      "type": "parischic-chic-club",
+      "settings": {}
     }
   },
   "order": [
-    "parischic-hero"
+    "parischic-hero",
+    "parischic-eyewear",
+    "parischic-designers",
+    "parischic-new-arrivals",
+    "parischic-confidence",
+    "parischic-why-us",
+    "parischic-chic-club"
   ]
 }

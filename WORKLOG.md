@@ -1,0 +1,74 @@
+# WORKLOG — Paris Chic VER.2 rebuild
+
+## 2026-11-28
+
+### Done
+- Figma access fixed (`.env` + `.gitignore`), file key `qgDXKs0H0JQ0lMBx0rIs7x`.
+- `docs/figma-ver2-spec.md` created from VER.2 (tokens, per-section text/colours/fonts/spacing, node IDs).
+- Announcement bar: "Free delivery across the UAE", cream bg, navy text, chevrons.
+- Header: navy `#0A1128`, nav `#FAF5F2` 14/500, search field `#DDD8D0` radius 32, EN pill, UAE country, icons.
+- Hero: correct image `sp-hero.jpg`, H1 `#06112C` Playfair 48/1.2 (max 483), subtext 14, "Shop Sunglasses" (rouge) + "Discover Optical Frames" (outline), navy exclusive badge with lens image.
+- Locale keys `sections.parischic_home.announcement` + `search_placeholder` (EN/AR).
+
+### Incident / fix
+- `templates/index.json` was temporarily reduced to hero-only, removing 7 homepage sections. Restored all 8 sections; only the hero block/settings changed.
+
+### Continued — VER.2 homepage sections wired
+- `templates/index.json` now runs: hero → eyewear → designers → new arrivals → confidence → why-us → chic club.
+- Added all `sections.parischic_home.*` locale keys (EN/AR) for shop_now, chip_all, confidence, chic club.
+- Eyewear collections: `optical-frames` / `sunglasses`; New arrivals collection: `new-arrivals`.
+- Verified: all 7 section IDs render, 0 Liquid errors.
+- Footer rebuilt to VER.2: navy `#0A1128`, brand + WhatsApp + email, Top categories / Customer Care / About Paris Chic columns, social, "We accept" payments, Figma copyright.
+- Added `sections.parischic_footer.*` keys (EN/AR) for the new footer columns.
+- Verified: footer renders, 0 Liquid errors / missing translations.
+- Eyewear fixes: intro card now 282px (was collapsing → vertical text), header arrows replaced with "View all", turquoise vendor badge restyled to plain uppercase label.
+- Confirmed hero copy renders at 1440 and 2048 (if missing in browser, hard refresh).
+
+### Open
+- Header menu labels (Eyewear / Designers / New arrivals / Our Story) must be set in Shopify Admin → Navigation → `main-menu`; not editable from theme files.
+- `shopify theme check` timed out locally; run in a normal terminal.
+- Body font conflict: Figma uses Montserrat; `agent.md` said Poppins. Using Montserrat.
+
+### Continued — Product page (Figma `#645:1371`)
+- New `sections/parischic-product.liquid`: breadcrumb, thumb column (78px) + main image (588×734) + arrows, brand pill, title, type/meta, tag material line, price (sale strike), promo line, colour line + 72px swatches, size line + Size guide link, add-to-cart form + wishlist, trust box (`#F8F5F2`), WhatsApp help line.
+- Tabs section: Product details / Size guide / Shipping & returns / Reviews, 2px navy active underline, content 64/120, left copy 792 + right image 384.
+- Size-guide diagrams downloaded from Figma to `assets/sp-size-diagram-1.png` / `-2.png`.
+- `templates/product.json` rewired to `parischic-product` + related-products + disclosures.
+- Locale keys `sections.parischic_product.*` added EN/AR.
+- Fixed: `form` tag filter arg (`id` precomputed), nil `image_url` on swatches, "1 colors: Default Title" hidden, material tags exclude product type.
+- Dev server was stale and did not index the new section file (site 500). Pushed section + template to development theme `194271117611` and restarted `shopify theme dev` on port 9292.
+- VERIFIED: product page 200 EN + AR, 0 Liquid errors, tabs/brand/title/price/trust render.
+
+### Open (product)
+- Sample products are sold out, so ATC shows "Sold out" until stock is set in admin.
+- Variant swatch click updates price/image/hidden id but not availability label or URL.
+- Reviews tab is a placeholder (no reviews app).
+
+### Continued — Product details tab (Figma specs)
+- Added the specifications grid to the Product details tab: two 384px columns, 16px row padding, `#DDD8D0` dividers, 160px 14/600 `#43485C` labels, bulleted 14px values.
+- Rows: Brand, Model, Color code, EAN (left) / Shape, Frame material, Lens color, Measurements (right).
+- Data: Brand = vendor; Color code = selected colour or first non-type tag; Model = SKU; EAN = barcode; others from `product.metafields.specs.*` (falls back to `custom.*`, `details.*`, `my_fields.*`).
+- Removed the standalone `disclosures` section from `templates/product.json` — its warranty block duplicated the Shipping & returns tab and left a large empty band.
+- Added `sections.parischic_product.spec_*` labels EN/AR.
+- VERIFIED: product 200 EN + AR, 0 Liquid errors, specs grid renders, no duplicate warranty block.
+- BG fix: Figma has only the tab strip white (`#FFFFFF`); the panel content sits on `#F8F5F2`. Moved white/bottom border to a `.sp-pdp__tabstrip` wrapper and set `.sp-pdp__tabs` + panels to cream.
+- Detail-tab image now reuses the main gallery image (`first_image`) instead of `product.images[1]`.
+- Added `sections/parischic-related.liquid` ("You may also like"): H3 28/1.4, 4-col grid gap 24, Figma product card (282px beige media, wishlist heart, "Try it now" pill, quick-add "+", brand/name/price/colour dots). Uses a collection (default `all`), excludes the current product, limit 4. Wired into `templates/product.json` replacing the Sense `related-products`.
+- Card polish: `mix-blend-mode:multiply` on the product image so white-background shots blend into `#EFEAE4`; larger image padding; pill/quick-add moved inside the media wrapper so absolute positioning is correct.
+- Locale keys `related_title`, `try_it_now` EN/AR.
+
+### Continued — Mobile product page (Figma #596:2882)
+- Gallery: thumbs/arrows/"See it on me" hidden under 749px; full-width 390px image; 3-dot slider below (12px 0 padding), dots clickable and synced with the gallery JS.
+- Info: padding 8px 0 24px inside the 16px page gutter, title 26/1.3.
+- Tabs replaced by accordions under 749px: tab strip hidden, each panel gets a mobile-only header (16/600 `#0A1128`, 16px vertical padding, bottom 1px `#DDD8D0`, plus icon that becomes minus when open). Product details open by default; opening one closes the others. Duplicate in-panel H2 hidden on mobile.
+- Related "You May Also Like" under 749px: horizontal snap carousel, 62%-wide cards, gap 16, dots below synced to scroll position; section padding 24 0 32.
+- VERIFIED: product EN + AR 200, 0 Liquid errors, 4 accordion headers, 6 gallery dots, related dots container + JS present.
+- FILES: sections/parischic-product.liquid, sections/parischic-related.liquid, WORKLOG.md, agent.md
+
+### 2026-11-28 — Reviews section (Figma #596:2755)
+- DID: Replaced the empty "No reviews yet." reviews panel with the Figma reviews design: summary header ("Client feedback" label, 36px Playfair title "Perfect fitting", 16px navy stars, summary line) + outline "Write a review" button on the right; 3 review cards grid (gap 32×24, beige fill, 24px padding, min-height 194px; card: 12px stars + quote + name/meta). Mobile shows only the summary line + stars inside the closed-by-default accordion (grid/header hidden under 749px; two-col grid 750–989px).
+- FILES: sections/parischic-product.liquid, locales/en.default.json, locales/ar.json, WORKLOG.md, agent.md
+- VERIFIED: EN + AR 200, 0 Liquid errors; summary and grid render, placeholder "No reviews yet." gone.
+- NOTES: Review copy is the Figma sample content — the merchant should replace it with real reviews via theme editor or connect a reviews app; "Write a review" links to /pages/contact.
+
+

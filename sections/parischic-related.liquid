@@ -1,0 +1,153 @@
+<style>
+  #sp-rel-{{ section.id }}{background:#F8F5F2;padding:0 0 80px}
+  #sp-rel-{{ section.id }} .sp-rel__inner{max-width:1440px;margin:0 auto;padding:0 clamp(16px,8.3vw,120px)}
+  #sp-rel-{{ section.id }} .sp-rel__title{font-family:var(--font-heading-family);font-size:28px;line-height:1.4;font-weight:600;color:#0A1128;margin:0 0 16px}
+  #sp-rel-{{ section.id }} .sp-rel__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;padding:0;margin:0}
+  #sp-rel-{{ section.id }} .sp-rel__item{display:flex;flex-direction:column;gap:8px;min-width:0}
+  #sp-rel-{{ section.id }} .sp-rel__photo{position:relative;display:block;height:282px;background:#EFEAE4;border-radius:2px;overflow:hidden;text-decoration:none}
+  #sp-rel-{{ section.id }} .sp-rel__link{display:block;height:100%;text-decoration:none}
+  #sp-rel-{{ section.id }} .sp-rel__photo img{width:100%;height:100%;object-fit:contain;padding:28px 20px;display:block;box-sizing:border-box;mix-blend-mode:multiply}
+  #sp-rel-{{ section.id }} .sp-rel__wish{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12);display:inline-flex;align-items:center;justify-content:center;color:#111;cursor:pointer}
+  #sp-rel-{{ section.id }} .sp-rel__wish svg{width:15px;height:14px}
+  #sp-rel-{{ section.id }} .sp-rel__wish.is-active{color:#A4161A}
+  #sp-rel-{{ section.id }} .sp-rel__wish.is-active svg{fill:#A4161A}
+  #sp-rel-{{ section.id }} .sp-rel__seeon{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px dashed #DDD8D0;border-radius:20px;background:#fff;color:#0A1128;font-size:12px;line-height:1;font-weight:500;cursor:default}
+  #sp-rel-{{ section.id }} .sp-rel__seeon svg{width:16px;height:16px}
+  #sp-rel-{{ section.id }} .sp-rel__add{position:absolute;right:12px;bottom:12px;margin:0}
+  #sp-rel-{{ section.id }} .sp-rel__addbtn{width:36px;height:36px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12);display:inline-flex;align-items:center;justify-content:center;color:#0A1128;cursor:pointer}
+  #sp-rel-{{ section.id }} .sp-rel__addbtn svg{width:18px;height:18px}
+  #sp-rel-{{ section.id }} .sp-rel__addbtn:disabled{opacity:.5;cursor:not-allowed}
+  #sp-rel-{{ section.id }} .sp-rel__brand{font-size:12px;line-height:1.5;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:#43485C;margin-top:8px}
+  #sp-rel-{{ section.id }} .sp-rel__name{font-size:14px;line-height:21px;color:#0A1128;text-decoration:none}
+  #sp-rel-{{ section.id }} .sp-rel__price{font-size:14px;line-height:21px;font-weight:600;color:#0A1128}
+  #sp-rel-{{ section.id }} .sp-rel__colors{display:flex;align-items:center;gap:6px}
+  #sp-rel-{{ section.id }} .sp-rel__dot{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(10,17,40,.12)}
+  #sp-rel-{{ section.id }} .sp-rel__more{font-size:12px;line-height:18px;color:#43485C}
+  #sp-rel-{{ section.id }} .sp-rel__dots{display:none}
+  #sp-rel-{{ section.id }} .sp-rel__pdot{position:relative;width:24px;height:24px;padding:0;border:0;background:transparent;cursor:pointer}
+  #sp-rel-{{ section.id }} .sp-rel__pdot::after{content:"";position:absolute;top:50%;left:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;border:1px solid #0A1128}
+  #sp-rel-{{ section.id }} .sp-rel__pdot.is-active::after{background:#0A1128}
+  @media(max-width:989px){#sp-rel-{{ section.id }} .sp-rel__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:749px){
+    #sp-rel-{{ section.id }}{padding:24px 0 32px}
+    #sp-rel-{{ section.id }} .sp-rel__grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none}
+    #sp-rel-{{ section.id }} .sp-rel__grid::-webkit-scrollbar{display:none}
+    #sp-rel-{{ section.id }} .sp-rel__item{flex:0 0 62%;scroll-snap-align:start}
+    #sp-rel-{{ section.id }} .sp-rel__photo{height:240px}
+    #sp-rel-{{ section.id }} .sp-rel__dots{display:flex;justify-content:center;align-items:center;gap:8px;padding-top:16px}
+  }
+</style>
+
+{%- assign coll = section.settings.collection | default: collections.all -%}
+{%- assign limit = section.settings.products_to_show | default: 4 -%}
+<div id="sp-rel-{{ section.id }}" class="sp-rel">
+  <div class="sp-rel__inner">
+    <h2 class="sp-rel__title">{{ section.settings.title | default: 'sections.parischic_product.related_title' | t }}</h2>
+    <ul class="sp-rel__grid" role="list">
+      {%- assign shown = 0 -%}
+      {%- assign current_id = product.id -%}
+      {%- for product in coll.products -%}
+        {%- if product.id == current_id -%}{%- continue -%}{%- endif -%}
+        {%- assign shown = shown | plus: 1 -%}
+        <li class="sp-rel__item">
+          <div class="sp-rel__photo">
+            <a class="sp-rel__link" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+              {%- if product.featured_image -%}
+                <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="281" height="282" loading="lazy">
+              {%- endif -%}
+            </a>
+            <button type="button" class="sp-rel__wish" aria-label="Wishlist"><svg viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 3.6a5.5 5.5 0 00-7.8 0L12 4.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 20l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg></button>
+            <span class="sp-rel__seeon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>{{ 'sections.parischic_product.try_it_now' | t }}</span>
+            <form class="sp-rel__add" method="post" action="{{ routes.cart_add_url }}">
+              <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+              <button type="submit" class="sp-rel__addbtn" aria-label="Add to cart" {% unless product.available %}disabled{% endunless %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></button>
+            </form>
+          </div>
+          <span class="sp-rel__brand">{{ product.vendor }}</span>
+          <a class="sp-rel__name" href="{{ product.url }}">{{ product.title }}</a>
+          <span class="sp-rel__price">{{ product.price | money_without_trailing_zeros }}</span>
+          {%- assign color_opt = product.options_with_values[0] -%}
+          {%- if color_opt and color_opt.name != 'Title' -%}
+            <div class="sp-rel__colors">
+              {%- for value in color_opt.values limit: 3 -%}
+                {%- assign vv = value | downcase | strip -%}
+                {%- assign dot = '#DDD8D0' -%}
+                {%- if vv contains 'black' or vv contains 'noir' -%}{%- assign dot = '#111111' -%}
+                {%- elsif vv contains 'white' or vv contains 'blanc' or vv contains 'crystal' -%}{%- assign dot = '#F4F1EC' -%}
+                {%- elsif vv contains 'grey' or vv contains 'gray' or vv contains 'silver' -%}{%- assign dot = '#9A9A9A' -%}
+                {%- elsif vv contains 'pink' or vv contains 'rose' -%}{%- assign dot = '#E8B4B8' -%}
+                {%- elsif vv contains 'brown' or vv contains 'brun' or vv contains 'tortoise' or vv contains 'havana' -%}{%- assign dot = '#8B5A2B' -%}
+                {%- elsif vv contains 'cream' or vv contains 'creme' or vv contains 'beige' -%}{%- assign dot = '#EFEAE4' -%}
+                {%- elsif vv contains 'navy' -%}{%- assign dot = '#0A1128' -%}
+                {%- elsif vv contains 'blue' or vv contains 'bleu' -%}{%- assign dot = '#3B5BA5' -%}
+                {%- elsif vv contains 'green' or vv contains 'vert' -%}{%- assign dot = '#3E5C4B' -%}
+                {%- elsif vv contains 'red' or vv contains 'rouge' -%}{%- assign dot = '#A4161A' -%}
+                {%- elsif vv contains 'gold' or vv contains 'champagne' -%}{%- assign dot = '#C9A227' -%}
+                {%- elsif vv contains 'honey' or vv contains 'miel' -%}{%- assign dot = '#C98A3A' -%}
+                {%- endif -%}
+                <span class="sp-rel__dot" style="background:{{ dot }}" title="{{ value | escape }}"></span>
+              {%- endfor -%}
+              {%- if color_opt.values.size > 3 -%}<span class="sp-rel__more">+{{ color_opt.values.size | minus: 3 }}</span>{%- endif -%}
+            </div>
+          {%- endif -%}
+        </li>
+        {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+      {%- endfor -%}
+    </ul>
+    <div class="sp-rel__dots" aria-hidden="true"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var root=document.getElementById('sp-rel-{{ section.id }}');
+  if(!root) return;
+  root.querySelectorAll('.sp-rel__wish').forEach(function(b){
+    b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();b.classList.toggle('is-active');});
+  });
+  root.querySelectorAll('.sp-rel__add').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var btn=f.querySelector('.sp-rel__addbtn');
+      btn.disabled=true; var old=btn.innerHTML; btn.textContent='…';
+      fetch('{{ routes.cart_add_url }}.js',{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
+        .then(function(r){ if(!r.ok) throw new Error(); return r.json(); })
+        .then(function(){ btn.textContent='✓'; })
+        .catch(function(){ btn.innerHTML=old; btn.disabled=false; });
+    });
+  });
+  var grid=root.querySelector('.sp-rel__grid');
+  var dotsBox=root.querySelector('.sp-rel__dots');
+  var items=root.querySelectorAll('.sp-rel__item');
+  if(grid&&dotsBox&&items.length>1){
+    items.forEach(function(_,n){
+      var d=document.createElement('button');
+      d.type='button';
+      d.className='sp-rel__pdot'+(n===0?' is-active':'');
+      d.setAttribute('aria-label','Go to '+(n+1));
+      d.addEventListener('click',function(){grid.scrollTo({left:items[n].offsetLeft-grid.offsetLeft,behavior:'smooth'});});
+      dotsBox.appendChild(d);
+    });
+    var pds=dotsBox.querySelectorAll('.sp-rel__pdot');
+    grid.addEventListener('scroll',function(){
+      var max=grid.scrollWidth-grid.clientWidth;
+      var i=max>0?Math.round(grid.scrollLeft/max*(pds.length-1)):0;
+      pds.forEach(function(d,n){d.classList.toggle('is-active',n===i);});
+    },{passive:true});
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "You May Also Like",
+  "tag": "section",
+  "class": "section-parischic-related",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 4, "max": 8, "step": 1, "default": 4 }
+  ],
+  "presets": [{ "name": "Paris Chic You May Also Like" }]
+}
+{% endschema %}
