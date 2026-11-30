@@ -15,11 +15,21 @@
     padding: 0 clamp(16px, 8.3vw, 120px);
   }
   #sp-new-{{ section.id }} .sp-na__head {
+    display: block;
+  }
+  #sp-new-{{ section.id }} .sp-na__headline {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
     gap: 16px;
-    flex-wrap: wrap;
+  }
+  #sp-new-{{ section.id }} .sp-na__viewall {
+    font-family: var(--font-body-family);
+    font-size: 13px;
+    font-weight: 600;
+    color: #0A1128;
+    text-decoration: underline;
+    white-space: nowrap;
   }
   #sp-new-{{ section.id }} .sp-na__title {
     font-family: var(--font-heading-family);
@@ -93,36 +103,88 @@
     transition: background .2s, color .2s;
   }
   #sp-new-{{ section.id }} .sp-na__all:hover { background: #0A1128; color: #F8F5F2; }
+  #sp-new-{{ section.id }} .card__inner,
+  #sp-new-{{ section.id }} .card__media { background: #F1EDE8; }
+  #sp-new-{{ section.id }} .card__media .media > img { background: transparent; transform: scale(1.25); }
+  #sp-new-{{ section.id }} .card-wrapper:hover .card__media img { transform: scale(1.3); }
+  #sp-new-{{ section.id }} .card__heading { font-size: 1.2rem; font-weight: 400; text-transform: none; color: #0A1128; margin-bottom: 0.3rem; }
+  #sp-new-{{ section.id }} .card__sold-out-badge { background: #0A1128; }
+  #sp-new-{{ section.id }} .card__vendor-badge { max-width: calc(100% - 60px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   @media (max-width: 989px) {
     #sp-new-{{ section.id }} .sp-na__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  @media (max-width: 549px) {
-    #sp-new-{{ section.id }} .sp-na__grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
-    #sp-new-{{ section.id }} .sp-na__item { flex: 0 0 78%; scroll-snap-align: start; }
+  @media (max-width: 749px) {
+    #sp-new-{{ section.id }} .sp-na__inner { padding: 0 16px; margin-left: 0; }
+    #sp-new-{{ section.id }} .sp-na__title { font-size: 22px; }
+    #sp-new-{{ section.id }} .sp-na__viewall { font-size: 11px; }
+    #sp-new-{{ section.id }} .sp-na__chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 8px; margin-top: 12px; }
+    #sp-new-{{ section.id }} .sp-na__chips::-webkit-scrollbar { display: none; }
+    #sp-new-{{ section.id }} .sp-na__chip {
+      flex: 0 0 auto;
+      min-width: 82px;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.25;
+      padding: 8px 12px;
+      font-size: 11px;
+      white-space: normal;
+    }
+    #sp-new-{{ section.id }} .sp-na__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; padding-left: 0; width: 100%; box-sizing: border-box; }
+    #sp-new-{{ section.id }} .sp-na__item { min-width: 0; box-sizing: border-box; }
+    #sp-new-{{ section.id }} .card__inner,
+    #sp-new-{{ section.id }} .card__media,
+    #sp-new-{{ section.id }} .card__inner.ratio { background: #EFEBE6; }
+    #sp-new-{{ section.id }} .card__media .media > img { transform: scale(1.2); }
+    #sp-new-{{ section.id }} .card-wrapper:hover .card__media img { transform: scale(1.22); }
+    #sp-new-{{ section.id }} .card__wishlist { top: 8px; right: 8px; width: 28px; height: 28px; }
+    #sp-new-{{ section.id }} .card__try-now { left: 8px; bottom: 8px; padding: 6px 10px; font-size: 10px; }
+    #sp-new-{{ section.id }} .card__plus-btn { right: 8px; bottom: 8px; width: 28px; height: 28px; font-size: 16px; }
+    #sp-new-{{ section.id }} .card__sold-out-badge,
+    #sp-new-{{ section.id }} .card__badge,
+    #sp-new-{{ section.id }} .card__content .button,
+    #sp-new-{{ section.id }} .card__content form,
+    #sp-new-{{ section.id }} .card__content .quick-add__submit { display: none; }
+    #sp-new-{{ section.id }} .card__content { padding: 8px 2px 12px; min-width: 0; }
+    #sp-new-{{ section.id }} .card__information { display: flex; flex-direction: column; align-items: center; }
+    #sp-new-{{ section.id }} .card-information { order: 1; }
+    #sp-new-{{ section.id }} .card__heading { order: 2; font-size: 11px; line-height: 1.3; text-align: center; white-space: normal; overflow: visible; text-overflow: clip; margin: 2px 0 0; }
+    #sp-new-{{ section.id }} .card__information .price { order: 3; margin-top: 4px; font-size: 12px; }
+    #sp-new-{{ section.id }} .card__swatches { order: 4; justify-content: center; margin-top: 6px; }
+    #sp-new-{{ section.id }} .card-information .light { font-size: 9px; letter-spacing: .08em; text-align: center; }
   }
 </style>
 
-{%- assign coll = section.settings.collection -%}
+{%- assign brand_handles = 'lepetit-lunetier,ann-valentin,lesca,izipizi,bali' | split: ',' -%}
 <div id="sp-new-{{ section.id }}" class="sp-na">
   <div class="sp-na__inner">
     <div class="sp-na__head">
-      <h2 class="sp-na__title">{{ section.settings.title | default: 'New arrivals' }}</h2>
+      <div class="sp-na__headline">
+        <h2 class="sp-na__title">{{ section.settings.title | default: 'New arrivals' }}</h2>
+        <a class="sp-na__viewall" href="{{ section.settings.view_all_link | default: routes.all_products_collection_url }}">{{ section.settings.view_all_label | default: 'View all' }} &rarr;</a>
+      </div>
       <div class="sp-na__chips" role="group" aria-label="{{ section.settings.title | default: 'New arrivals' }}">
-        <button type="button" class="sp-na__chip is-active" data-vendor="">{{ 'sections.parischic_home.chip_all' | t }}</button>
-        {%- assign vendors = coll.products | map: 'vendor' | uniq -%}
-        {%- for vendor in vendors limit: 6 -%}
-          {%- if vendor != blank -%}
-            <button type="button" class="sp-na__chip" data-vendor="{{ vendor | escape }}">{{ vendor }}</button>
+        <button type="button" class="sp-na__chip is-active" data-brand="">{{ 'sections.parischic_home.chip_all' | t }}</button>
+        {%- for handle in brand_handles -%}
+          {%- assign brand_coll = collections[handle] -%}
+          {%- if brand_coll and brand_coll.products.size > 0 -%}
+            <button type="button" class="sp-na__chip" data-brand="{{ handle }}">{{ brand_coll.title | escape }}</button>
           {%- endif -%}
         {%- endfor -%}
       </div>
     </div>
 
-    {%- if coll != blank and coll.products.size > 0 -%}
+    {%- if brand_handles.size > 0 -%}
       <ul class="sp-na__grid" role="list" data-filtered="true">
         {%- assign lazy = false -%}
-        {%- for product in coll.products limit: section.settings.products_to_show -%}
-          <li class="sp-na__item" data-vendor="{{ product.vendor | escape }}">
+        {%- for handle in brand_handles -%}
+          {%- assign brand_coll = collections[handle] -%}
+          {%- if brand_coll -%}
+            {%- for product in brand_coll.products limit: section.settings.products_to_show -%}
+          {%- assign product_brands = '' -%}
+          {%- for c in product.collections -%}
+            {%- assign product_brands = product_brands | append: c.handle | append: ',' -%}
+          {%- endfor -%}
+          <li class="sp-na__item" data-brands="{{ product_brands }}">
             {% render 'card-product',
               card_product: product,
               media_aspect_ratio: 'portrait',
@@ -135,7 +197,9 @@
               product_view_context: 'collection'
             %}
           </li>
-          {%- assign lazy = true -%}
+            {%- assign lazy = true -%}
+            {%- endfor -%}
+          {%- endif -%}
         {%- endfor -%}
       </ul>
     {%- else -%}
@@ -162,15 +226,24 @@
   if (!root) return;
   var chips = root.querySelectorAll('.sp-na__chip');
   var items = root.querySelectorAll('.sp-na__item');
+  var allLimit = 8;
+  function applyFilter(brand) {
+    items.forEach(function (item, i) {
+      if (brand === '') {
+        item.hidden = i >= allLimit;
+      } else {
+        item.hidden = (item.dataset.brands || '').indexOf(brand + ',') === -1;
+      }
+    });
+  }
   chips.forEach(function (chip) {
     chip.addEventListener('click', function () {
-      var vendor = chip.dataset.vendor;
+      var brand = chip.dataset.brand;
       chips.forEach(function (c) { c.classList.toggle('is-active', c === chip); });
-      items.forEach(function (item) {
-        item.hidden = vendor !== '' && item.dataset.vendor !== vendor;
-      });
+      applyFilter(brand);
     });
   });
+  applyFilter('');
 })();
 </script>
 

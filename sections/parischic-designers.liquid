@@ -83,11 +83,13 @@
     color: #F8F5F2;
   }
   #sp-designers-{{ section.id }} .sp-ds__link {
+    display: block;
     font-family: var(--font-body-family);
     font-size: 11px;
     font-weight: 600;
     text-decoration: underline;
     color: #F8F5F2;
+    white-space: nowrap;
   }
   #sp-designers-{{ section.id }} .sp-ds__arrows {
     display: flex;
@@ -112,7 +114,9 @@
   #sp-designers-{{ section.id }} .sp-ds__arrow svg { width: 18px; height: 18px; }
   @media (max-width: 749px) {
     #sp-designers-{{ section.id }} .sp-ds__arrows { display: none; }
+    #sp-designers-{{ section.id }} .sp-ds__inner { padding: 0 16px; margin-left: 0; }
     #sp-designers-{{ section.id }} .sp-ds__card { flex-basis: 62%; width: 62%; height: 340px; }
+    #sp-designers-{{ section.id }} .sp-ds__name { overflow-wrap: break-word; }
   }
 </style>
 

@@ -1,6 +1,6 @@
 <style>
   #sp-why-{{ section.id }} {
-    background: #EFEAE4;
+    background: #F8F5F2;
     padding: 48px 0 64px;
   }
   #sp-why-{{ section.id }} .sp-why__inner {
@@ -17,44 +17,113 @@
     line-height: 1.3;
   }
   #sp-why-{{ section.id }} .sp-why__cards {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 24px;
+    display: flex;
+    gap: 16px;
+    min-height: 460px;
   }
-  #sp-why-{{ section.id }} .sp-why__media {
+  #sp-why-{{ section.id }} .sp-why__panel {
     position: relative;
-    height: 160px;
-    border-radius: 4px;
+    flex: 0 0 72px;
+    border-radius: 2px;
     overflow: hidden;
-    background: #0A1128;
-    margin-bottom: 16px;
+    background: #EFEAE4;
+    cursor: pointer;
+    transition: flex 0.35s ease;
   }
-  #sp-why-{{ section.id }} .sp-why__media img {
-    width: 100%;
+  #sp-why-{{ section.id }} .sp-why__panel:focus:not(:focus-visible) { outline: none; }
+  #sp-why-{{ section.id }} .sp-why__panel:focus-visible { outline: 2px solid #0A1128; outline-offset: -2px; }
+  #sp-why-{{ section.id }} .sp-why__panel.is-pointer:focus,
+  #sp-why-{{ section.id }} .sp-why__panel.is-pointer:focus-visible { outline: none; }
+  #sp-why-{{ section.id }} .sp-why__panel.is-open {
+    flex: 1 1 auto;
+    background-image: var(--panel-img);
+    background-size: cover;
+    background-position: var(--panel-pos, center);
+  }
+  #sp-why-{{ section.id }} .sp-why__panel.is-open::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(248,245,242,0.94) 0%, rgba(248,245,242,0.5) 42%, rgba(248,245,242,0) 72%);
+    pointer-events: none;
+  }
+  #sp-why-{{ section.id }} .sp-why__panel-inner {
+    position: relative;
+    z-index: 1;
     height: 100%;
-    object-fit: cover;
-    display: block;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 12px 24px;
   }
-  #sp-why-{{ section.id }} .sp-why__card h3 {
+  #sp-why-{{ section.id }} .sp-why__panel.is-open .sp-why__panel-inner {
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 32px;
+  }
+  #sp-why-{{ section.id }} .sp-why__panel h3 {
     font-family: var(--font-heading-family);
     font-size: 20px;
     font-weight: 600;
-    color: #0A1128;
-    margin: 0 0 8px;
-    line-height: 1.25;
-  }
-  #sp-why-{{ section.id }} .sp-why__card p {
-    font-family: var(--font-body-family);
-    font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.3;
     color: #0A1128;
     margin: 0;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-align: center;
+    white-space: nowrap;
   }
+  #sp-why-{{ section.id }} .sp-why__panel.is-open h3 {
+    font-size: 28px;
+    line-height: 1.4;
+    writing-mode: horizontal-tb;
+    transform: none;
+    text-align: left;
+    white-space: normal;
+    margin-bottom: 8px;
+  }
+  #sp-why-{{ section.id }} .sp-why__panel p {
+    display: none;
+    font-family: var(--font-body-family);
+    font-size: 16px;
+    line-height: 26px;
+    color: #0A1128;
+    margin: 0;
+    max-width: 469px;
+  }
+  #sp-why-{{ section.id }} .sp-why__panel.is-open p { display: block; }
+  #sp-why-{{ section.id }} .sp-why__plus {
+    position: absolute;
+    top: 24px;
+    left: 26px;
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #0A1128;
+    font-family: var(--font-body-family);
+    font-size: 20px;
+    line-height: 1;
+    z-index: 2;
+  }
+  #sp-why-{{ section.id }} .sp-why__panel.is-open .sp-why__plus { display: none; }
   @media (max-width: 989px) {
-    #sp-why-{{ section.id }} .sp-why__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #sp-why-{{ section.id }} .sp-why__cards { flex-wrap: wrap; }
+    #sp-why-{{ section.id }} .sp-why__panel { flex: 0 0 calc(33.333% - 11px); min-height: 260px; }
+    #sp-why-{{ section.id }} .sp-why__panel.is-open { flex: 0 0 100%; order: -1; min-height: 400px; }
   }
   @media (max-width: 549px) {
-    #sp-why-{{ section.id }} .sp-why__cards { grid-template-columns: 1fr; }
+    #sp-why-{{ section.id }} .sp-why__cards { gap: 8px; }
+    #sp-why-{{ section.id }} .sp-why__panel { flex: 0 0 100%; min-height: 56px; border-top: 1px solid #DDD8D0; }
+    #sp-why-{{ section.id }} .sp-why__panel h3 { writing-mode: horizontal-tb; transform: none; white-space: normal; font-size: 20px; text-align: left; }
+    #sp-why-{{ section.id }} .sp-why__panel-inner { padding: 14px 0; align-items: flex-start; justify-content: flex-start; }
+    #sp-why-{{ section.id }} .sp-why__plus { top: 50%; left: auto; right: 16px; transform: translateY(-50%); }
+    #sp-why-{{ section.id }} .sp-why__panel.is-open { min-height: 300px; border-top: 0; background-position: right center; }
+    #sp-why-{{ section.id }} .sp-why__panel.is-open::before { background: linear-gradient(0deg, rgba(248,245,242,0.97) 0%, rgba(248,245,242,0.7) 45%, rgba(248,245,242,0) 80%); }
+    #sp-why-{{ section.id }} .sp-why__panel.is-open .sp-why__panel-inner { padding: 16px; justify-content: flex-end; }
+    #sp-why-{{ section.id }} .sp-why__panel.is-open p { font-size: 14px; line-height: 21px; color: #43485C; }
   }
 </style>
 
@@ -63,21 +132,54 @@
     <h2 class="sp-why__title">{{ section.settings.title | default: 'Why Paris Chic' }}</h2>
     <div class="sp-why__cards">
       {%- for block in section.blocks -%}
-        <div class="sp-why__card" {{ block.shopify_attributes }}>
-          <div class="sp-why__media">
-            {%- if block.settings.image != blank -%}
-              <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.title | escape }}" width="600" height="320" loading="lazy">
-            {%- elsif block.settings.image_asset != blank -%}
-              <img src="{{ block.settings.image_asset | asset_url }}" alt="{{ block.settings.title | escape }}" width="600" height="320" loading="lazy">
-            {%- endif -%}
+        {%- assign panel_image = 'why-us-panel-4e2fa7.png' | asset_url -%}
+        {%- if block.settings.image != blank -%}
+          {%- assign panel_image = block.settings.image | image_url: width: 1600 -%}
+        {%- elsif block.settings.image_asset != blank -%}
+          {%- assign panel_image = block.settings.image_asset | asset_url -%}
+        {%- endif -%}
+        <div
+          class="sp-why__panel{% if forloop.first %} is-open{% endif %}"
+          style="--panel-img: url({{ panel_image }}); --panel-pos: {{ block.settings.image_position | default: 'center' }};"
+          role="button"
+          tabindex="0"
+          aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+          data-panel="{{ forloop.index0 }}"
+          {{ block.shopify_attributes }}
+        >
+          <span class="sp-why__plus" aria-hidden="true">+</span>
+          <div class="sp-why__panel-inner">
+            <h3>{{ block.settings.title }}</h3>
+            <p>{{ block.settings.text }}</p>
           </div>
-          <h3>{{ block.settings.title }}</h3>
-          <p>{{ block.settings.text }}</p>
         </div>
       {%- endfor -%}
     </div>
   </div>
 </div>
+
+<script>
+(function () {
+  var root = document.getElementById('sp-why-{{ section.id }}');
+  if (!root) return;
+  var panels = Array.prototype.slice.call(root.querySelectorAll('.sp-why__panel'));
+  function open(panel) {
+    panels.forEach(function (p) {
+      var active = p === panel;
+      p.classList.toggle('is-open', active);
+      p.setAttribute('aria-expanded', active ? 'true' : 'false');
+    });
+  }
+  panels.forEach(function (panel) {
+    panel.addEventListener('pointerdown', function () { panel.classList.add('is-pointer'); });
+    panel.addEventListener('blur', function () { panel.classList.remove('is-pointer'); });
+    panel.addEventListener('click', function () { open(panel); });
+    panel.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(panel); }
+    });
+  });
+})();
+</script>
 
 {% schema %}
 {
@@ -95,7 +197,8 @@
         { "type": "text", "id": "title", "label": "Title", "default": "Independent Designers" },
         { "type": "textarea", "id": "text", "label": "Text", "default": "Discover independent eyewear designers from Paris and other fashion and design capitals." },
         { "type": "image_picker", "id": "image", "label": "Image" },
-        { "type": "text", "id": "image_asset", "label": "Or theme asset filename" }
+        { "type": "text", "id": "image_asset", "label": "Or theme asset filename" },
+        { "type": "text", "id": "image_position", "label": "Open image position", "default": "center", "info": "CSS background-position, e.g. center 15% for tall portraits" }
       ]
     }
   ],
@@ -103,7 +206,7 @@
     {
       "name": "Why Paris Chic",
       "blocks": [
-        { "type": "point", "settings": { "title": "Independent Designers", "text": "Discover independent eyewear designers from Paris and other fashion and design capitals.", "image_asset": "sp-designer-anne.jpg" } },
+        { "type": "point", "settings": { "title": "Independent Designers", "text": "Discover independent eyewear designers from Paris and other fashion and design capitals.", "image_asset": "why-us-panel-4e2fa7.png" } },
         { "type": "point", "settings": { "title": "Distinctive Frames", "text": "Find eyewear beyond the usual mainstream names, with designs that express different perspectives and personal styles.", "image_asset": "sp-designer-lesca.jpg" } },
         { "type": "point", "settings": { "title": "Stories Behind the Designs", "text": "Get to know the designers, ideas, and creative vision behind each frame.", "image_asset": "sp-designer-lpl.webp" } },
         { "type": "point", "settings": { "title": "Personal Guidance", "text": "Get helpful support to explore our selection and choose a frame that suits your style.", "image_asset": "sp-why.jpg" } }

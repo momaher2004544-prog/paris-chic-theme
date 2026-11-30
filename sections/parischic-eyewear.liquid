@@ -184,11 +184,60 @@
     transition: background .2s;
   }
   #sp-eyewear-{{ section.id }} .sp-ew__dot.is-active { background: #0A1128; }
+  #sp-eyewear-{{ section.id }} .card__inner,
+  #sp-eyewear-{{ section.id }} .card__media { background: #F1EDE8; }
+  #sp-eyewear-{{ section.id }} .card__media .media > img { background: transparent; transform: scale(1.25); }
+  #sp-eyewear-{{ section.id }} .card-wrapper:hover .card__media img { transform: scale(1.3); }
+  #sp-eyewear-{{ section.id }} .card__heading { font-size: 1.2rem; font-weight: 400; text-transform: none; color: #0A1128; margin-bottom: 0.3rem; }
+  #sp-eyewear-{{ section.id }} .card__sold-out-badge { background: #0A1128; }
+  #sp-eyewear-{{ section.id }} .card__vendor-badge { max-width: calc(100% - 60px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   @media (max-width: 749px) {
     #sp-eyewear-{{ section.id }} .sp-ew__arrows { display: none; }
+    #sp-eyewear-{{ section.id }},
+    #sp-eyewear-{{ section.id }} .sp-ew,
+    #sp-eyewear-{{ section.id }} .sp-ew__inner,
+    #sp-eyewear-{{ section.id }} .sp-ew__panel,
+    #sp-eyewear-{{ section.id }} .sp-ew__track {
+      margin-left: 0;
+      padding-left: 0;
+      transform: none;
+      left: auto;
+    }
+    #sp-eyewear-{{ section.id }} .sp-ew__inner { padding: 0 16px; }
+    #sp-eyewear-{{ section.id }} .sp-ew__track {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0;
+      padding: 0 0 8px;
+      scroll-padding: 0;
+      scroll-padding-left: 0;
+      overflow: visible;
+      overflow-x: visible;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    #sp-eyewear-{{ section.id }} .sp-ew__intro h3 { font-size: 16px; }
+    #sp-eyewear-{{ section.id }} .sp-ew__intro p { font-size: 14px; }
+    #sp-eyewear-{{ section.id }} .sp-ew__intro span { font-size: 12px; margin-top: 0; }
     #sp-eyewear-{{ section.id }} .sp-ew__item,
-    #sp-eyewear-{{ section.id }} .sp-ew__intro-item { flex-basis: 78%; max-width: 78%; }
+    #sp-eyewear-{{ section.id }} .sp-ew__intro-item { flex: none; width: 100%; max-width: none; min-width: 0; box-sizing: border-box; }
+    #sp-eyewear-{{ section.id }} .sp-ew__intro-item { grid-column: 1 / -1; }
+    #sp-eyewear-{{ section.id }} .sp-ew__intro { min-height: 184px; }
     #sp-eyewear-{{ section.id }} .sp-ew__tabs { gap: 24px; overflow-x: auto; }
+    #sp-eyewear-{{ section.id }} .card__media .media > img { transform: scale(1.05); }
+    #sp-eyewear-{{ section.id }} .card-wrapper:hover .card__media img { transform: scale(1.08); }
+    #sp-eyewear-{{ section.id }} .card__vendor-badge { font-size: 10px; letter-spacing: .05em; max-width: calc(100% - 44px); }
+    #sp-eyewear-{{ section.id }} .card__wishlist { top: 8px; right: 8px; width: 28px; height: 28px; }
+    #sp-eyewear-{{ section.id }} .card__try-now { left: 8px; bottom: 8px; padding: 6px 10px; font-size: 10px; }
+    #sp-eyewear-{{ section.id }} .card__plus-btn { right: 8px; bottom: 8px; width: 28px; height: 28px; font-size: 16px; }
+    #sp-eyewear-{{ section.id }} .card__sold-out-badge { display: none; }
+    #sp-eyewear-{{ section.id }} .card__heading { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #sp-eyewear-{{ section.id }} .card__content { padding: 8px 4px 12px; min-width: 0; }
+    #sp-eyewear-{{ section.id }} .card__content .button,
+    #sp-eyewear-{{ section.id }} .card__content .card__badge { width: 100%; box-sizing: border-box; }
+    #sp-eyewear-{{ section.id }} .card__heading,
+    #sp-eyewear-{{ section.id }} .card-information .light { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   }
 </style>
 
@@ -200,9 +249,6 @@
     </div>
 
     <div class="sp-ew__tabs" role="tablist">
-      {%- assign tabs = '' -%}
-      {%- assign tab_optical = section.settings.tab_optical_collection -%}
-      {%- assign tab_sun = section.settings.tab_sunglasses_collection -%}
       <button type="button" class="sp-ew__tab" role="tab" aria-selected="true" aria-controls="sp-panel-{{ section.id }}-0" id="sp-tab-{{ section.id }}-0">
         {{ section.settings.tab_optical_label | default: 'Optical Frames' }}
       </button>
@@ -281,6 +327,11 @@
   if (!root) return;
   var tabs = root.querySelectorAll('.sp-ew__tab');
   var panels = root.querySelectorAll('.sp-ew__panel');
+  var mobile = window.matchMedia('(max-width: 749px)');
+
+  if (mobile.matches) {
+    root.querySelectorAll('.sp-ew__track').forEach(function (t) { t.scrollLeft = 0; });
+  }
 
   function activate(index) {
     tabs.forEach(function (t, i) { t.setAttribute('aria-selected', i === index ? 'true' : 'false'); });
@@ -295,6 +346,7 @@
     var track = panel.querySelector('.sp-ew__track');
     var dotWrap = panel.querySelector('.sp-ew__dots');
     if (!track || !dotWrap) return;
+    if (mobile.matches) { dotWrap.innerHTML = ''; return; }
     var items = track.querySelectorAll('.sp-ew__item, .sp-ew__intro-item');
     if (items.length <= 1) { dotWrap.innerHTML = ''; return; }
     dotWrap.innerHTML = '';
@@ -325,7 +377,7 @@
   panels.forEach(function (panel, index) {
     var track = panel.querySelector('.sp-ew__track');
     var dotWrap = panel.querySelector('.sp-ew__dots');
-    if (track) {
+    if (track && !mobile.matches) {
       track.addEventListener('scroll', function () { if (dotWrap) updateDots(track, dotWrap); }, { passive: true });
     }
     buildDots(index);
@@ -333,6 +385,7 @@
 
   root.querySelectorAll('.sp-ew__arrow').forEach(function (btn) {
     btn.addEventListener('click', function () {
+      if (mobile.matches) return;
       var panel = root.querySelector('.sp-ew__panel:not([hidden])');
       var track = panel && panel.querySelector('.sp-ew__track');
       var item = track && track.querySelector('.sp-ew__item, .sp-ew__intro-item');
