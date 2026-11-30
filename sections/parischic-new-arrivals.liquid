@@ -41,8 +41,17 @@
   }
   #sp-new-{{ section.id }} .sp-na__chips {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  #sp-new-{{ section.id }} .sp-na__chips::-webkit-scrollbar { display: none; }
+  #sp-new-{{ section.id }} .sp-na__chip {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
   }
   #sp-new-{{ section.id }} .sp-na__chip {
     display: inline-flex;

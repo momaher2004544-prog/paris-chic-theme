@@ -46,7 +46,12 @@
     #sp-conf-{{ section.id }} .sp-cf__item { flex: 1 1 40%; }
   }
   @media (max-width: 549px) {
-    #sp-conf-{{ section.id }} .sp-cf__item { flex: 1 1 100%; }
+    #sp-conf-{{ section.id }} .sp-cf__inner { padding: 0 16px; gap: 16px 12px; }
+    #sp-conf-{{ section.id }} .sp-cf__item { flex: 1 1 calc(50% - 6px); min-width: 0; gap: 8px; }
+    #sp-conf-{{ section.id }} .sp-cf__icon { flex-basis: 16px; width: 16px; height: 16px; }
+    #sp-conf-{{ section.id }} .sp-cf__icon svg { width: 16px; height: 16px; }
+    #sp-conf-{{ section.id }} .sp-cf__title { font-size: 11px; }
+    #sp-conf-{{ section.id }} .sp-cf__desc { font-size: 10px; }
   }
 </style>
 
