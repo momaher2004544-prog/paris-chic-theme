@@ -248,7 +248,13 @@
   <div class="sp-ew__inner">
     <div class="sp-ew__head">
       <h2 class="sp-ew__title">{{ section.settings.title | default: 'Eyewear' }}</h2>
-      <a class="sp-ew__viewall" href="{{ routes.all_products_collection_url }}">{{ section.settings.view_all_label | default: 'View all' }}</a>
+      <a
+        class="sp-ew__viewall"
+        data-viewall
+        data-optical-url="{{ section.settings.tab_optical_collection.url | append: '?view=optical' | default: routes.all_products_collection_url }}"
+        data-sunglasses-url="{{ section.settings.tab_sunglasses_collection.url | default: routes.all_products_collection_url }}"
+        href="{{ section.settings.tab_optical_collection.url | append: '?view=optical' | default: routes.all_products_collection_url }}"
+      >{{ section.settings.view_all_label | default: 'View all' }}</a>
     </div>
 
     <div class="sp-ew__tabs" role="tablist">
@@ -341,9 +347,16 @@
     root.querySelectorAll('.sp-ew__track').forEach(function (t) { t.scrollLeft = 0; });
   }
 
+  var viewAll = root.querySelector('[data-viewall]');
+
   function activate(index) {
     tabs.forEach(function (t, i) { t.setAttribute('aria-selected', i === index ? 'true' : 'false'); });
     panels.forEach(function (p, i) { p.hidden = i !== index; });
+    if (viewAll) {
+      viewAll.href = index === 0
+        ? viewAll.dataset.opticalUrl
+        : viewAll.dataset.sunglassesUrl;
+    }
     buildDots(index);
   }
   tabs.forEach(function (t, i) { t.addEventListener('click', function () { activate(i); }); });
