@@ -244,6 +244,9 @@
   }
 </style>
 
+{%- assign optical_collection = collections[section.settings.tab_optical_collection] -%}
+{%- assign sunglasses_collection = collections[section.settings.tab_sunglasses_collection] -%}
+
 <div id="sp-eyewear-{{ section.id }}" class="sp-ew">
   <div class="sp-ew__inner">
     <div class="sp-ew__head">
@@ -251,9 +254,9 @@
       <a
         class="sp-ew__viewall"
         data-viewall
-        data-optical-url="{{ section.settings.tab_optical_collection.url | append: '?view=optical' | default: routes.all_products_collection_url }}"
-        data-sunglasses-url="{{ section.settings.tab_sunglasses_collection.url | default: routes.all_products_collection_url }}"
-        href="{{ section.settings.tab_optical_collection.url | append: '?view=optical' | default: routes.all_products_collection_url }}"
+        data-optical-url="{{ optical_collection.url | append: '?view=optical' | default: routes.all_products_collection_url }}"
+        data-sunglasses-url="{{ sunglasses_collection.url | default: routes.all_products_collection_url }}"
+        href="{{ optical_collection.url | append: '?view=optical' | default: routes.all_products_collection_url }}"
       >{{ section.settings.view_all_label | default: 'View all' }}</a>
     </div>
 
@@ -281,9 +284,9 @@
     {%- for i in (0..1) -%}
       {%- assign panel_index = i -%}
       {%- if panel_index == 0 -%}
-        {%- assign coll = section.settings.tab_optical_collection -%}
+        {%- assign coll = optical_collection -%}
       {%- else -%}
-        {%- assign coll = section.settings.tab_sunglasses_collection -%}
+        {%- assign coll = sunglasses_collection -%}
       {%- endif -%}
       <div class="sp-ew__panel" id="sp-panel-{{ section.id }}-{{ panel_index }}" role="tabpanel" aria-labelledby="sp-tab-{{ section.id }}-{{ panel_index }}" {% unless panel_index == 0 %}hidden{% endunless %} data-panel="{{ panel_index }}">
         <ul class="sp-ew__track" role="list">
