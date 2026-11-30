@@ -42,17 +42,23 @@
 @media (max-width: 749px) {
   .card__atc-hover { display: none !important; }
 }
-.card-wrapper { position: relative; overflow: hidden; }
+.card-wrapper { position: relative; overflow: hidden; min-width: 0; }
+.card { min-width: 0; }
 .card__inner { background: #f8f5f2; }
-.card__content { text-align: center; padding: 1rem 1.5rem 1.5rem; }
-.card__heading { font-family: var(--font-body-family); font-size: 1.3rem; font-weight: 400; color: #0f2e50; margin: 0 0 0.5rem; }
-.card__heading a { color: inherit; }
-.card__media { background: transparent; overflow: hidden; }
-.card__media .media { aspect-ratio: 1 / 1; padding-bottom: 0; }
+.card__content { text-align: center; padding: 1rem 1.5rem 1.5rem; box-sizing: border-box; min-width: 0; width: 100%; }
+.card__information { min-width: 0; box-sizing: border-box; }
+.card__heading { font-family: var(--font-body-family); font-size: 1.3rem; font-weight: 400; color: #0f2e50; margin: 0 0 0.5rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card__heading a { color: inherit; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-information .light { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.quick-add { min-width: 0; }
+.quick-add__submit { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+.card__media { background: transparent; overflow: hidden; position: relative; margin: 0; width: 100%; height: 100%; }
+.card__inner.ratio .card__media { position: absolute; inset: 0; height: auto; }
+.card__media .media { aspect-ratio: 1 / 1; padding-bottom: 0; width: 100%; height: 100%; }
 .card__inner.ratio { --ratio-percent: 100% !important; }
 .card__media .media img { transition: transform 0.5s ease; }
 .card-wrapper:hover .card__media img { transform: scale(1.04); }
-.card__media .media > img { object-fit: contain; width: 100%; height: 100%; background: #ffffff; }
+.card__media .media > img { object-fit: contain; width: 100%; height: 100%; background: transparent; mix-blend-mode: multiply; }
 .card--card .card__inner .card__content { display: none; }
 .card__try-now { position: absolute; left: 12px; bottom: 12px; z-index: 4; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: #fff; color: #0A1128; font-family: var(--font-body-family); font-size: 11px; font-weight: 600; text-decoration: none; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
 .card__plus-btn { position: absolute; right: 12px; bottom: 12px; z-index: 4; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.12); display: inline-flex; align-items: center; justify-content: center; color: #0A1128; text-decoration: none; font-size: 20px; line-height: 1; }
