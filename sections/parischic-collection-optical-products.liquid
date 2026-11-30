@@ -159,7 +159,19 @@
     list-style: none;
   }
   .pc-col-grid .card__media { background: #EFEAE4; border-radius: 2px; }
-  .pc-col-grid .card__heading { font-size: 1.4rem; font-weight: 400; }
+  .pc-col-grid .card__heading {
+    font-size: 1.4rem;
+    font-weight: 400;
+    text-transform: none !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+  }
+  .pc-col-grid .card__heading a {
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+  }
   .pc-col-grid .card-information__text { font-size: 1.4rem; }
   .pc-col-grid .price { font-size: 1.4rem; font-weight: 600; }
   .pc-col-loadmore {
@@ -208,7 +220,12 @@
 
     <div class="pc-col-products">
       <div class="pc-col-toolbar">
-        <span class="pc-col-toolbar__count">{{ collection.products_count }} frames</span>
+        <span
+          class="pc-col-toolbar__count"
+          id="ProductCountDesktop"
+          data-product-count="{{ collection.products_count }}"
+          data-total-count="{{ collection.all_products_count }}"
+        >{{ collection.products_count }} frames</span>
         {%- assign active_count = 0 -%}
         {%- for filter in collection.filters -%}
           {%- for value in filter.active_values -%}
@@ -242,7 +259,9 @@
 
       {%- assign available_products = collection.products | where: 'available' -%}
       {%- assign unavailable_products = collection.products | where: 'available', false -%}
-      <ul class="pc-col-grid" role="list">
+      <div id="ProductGridContainer">
+        <div class="collection">
+        <ul class="pc-col-grid" id="product-grid" data-id="{{ section.id }}" role="list">
         {%- for product in available_products -%}
           <li>
             {% render 'card-product',
@@ -271,7 +290,9 @@
             %}
           </li>
         {%- endfor -%}
-      </ul>
+        </ul>
+        </div>
+      </div>
 
       <div class="pc-col-loadmore">
         <span class="pc-col-loadmore__count">Showing {{ collection.products.size }} of {{ collection.products_count }}</span>
