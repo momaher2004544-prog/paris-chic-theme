@@ -291,7 +291,10 @@
           {%- endif -%}
           {%- if coll != blank and coll.products.size > 0 -%}
             {%- assign lazy = true -%}
-            {%- for product in coll.products limit: section.settings.products_to_show -%}
+            {%- assign fetch_limit = section.settings.products_to_show | times: 3 -%}
+            {%- assign shown = 0 -%}
+            {%- for product in coll.products limit: fetch_limit -%}
+              {%- if product.available == false -%}{%- continue -%}{%- endif -%}
               <li class="sp-ew__item">
                 {% render 'card-product',
                   card_product: product,
@@ -306,6 +309,8 @@
                 %}
               </li>
               {%- assign lazy = true -%}
+              {%- assign shown = shown | plus: 1 -%}
+              {%- if shown >= section.settings.products_to_show -%}{%- break -%}{%- endif -%}
             {%- endfor -%}
           {%- else -%}
             {%- for i in (1..section.settings.products_to_show) -%}

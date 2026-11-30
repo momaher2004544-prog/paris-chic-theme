@@ -155,6 +155,18 @@
 </style>
 
 {%- assign brand_handles = 'lepetit-lunetier,ann-valentin,lesca,izipizi,bali' | split: ',' -%}
+{%- assign available_brands = '' -%}
+{%- for handle in brand_handles -%}
+  {%- assign brand_coll = collections[handle] -%}
+  {%- if brand_coll -%}
+    {%- for product in brand_coll.products -%}
+      {%- if product.available -%}
+        {%- assign available_brands = available_brands | append: handle | append: ',' -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endfor -%}
 <div id="sp-new-{{ section.id }}" class="sp-na">
   <div class="sp-na__inner">
     <div class="sp-na__head">
@@ -165,10 +177,11 @@
       <div class="sp-na__chips" role="group" aria-label="{{ section.settings.title | default: 'New arrivals' }}">
         <button type="button" class="sp-na__chip is-active" data-brand="">{{ 'sections.parischic_home.chip_all' | t }}</button>
         {%- for handle in brand_handles -%}
-          {%- assign brand_coll = collections[handle] -%}
-          {%- if brand_coll and brand_coll.products.size > 0 -%}
-            <button type="button" class="sp-na__chip" data-brand="{{ handle }}">{{ brand_coll.title | escape }}</button>
-          {%- endif -%}
+        {%- assign brand_coll = collections[handle] -%}
+        {%- assign chip_key = handle | append: ',' -%}
+        {%- if brand_coll and available_brands contains chip_key -%}
+          <button type="button" class="sp-na__chip" data-brand="{{ handle }}">{{ brand_coll.title | escape }}</button>
+        {%- endif -%}
         {%- endfor -%}
       </div>
     </div>
@@ -179,7 +192,10 @@
         {%- for handle in brand_handles -%}
           {%- assign brand_coll = collections[handle] -%}
           {%- if brand_coll -%}
-            {%- for product in brand_coll.products limit: section.settings.products_to_show -%}
+            {%- assign fetch_limit = section.settings.products_to_show | times: 3 -%}
+            {%- assign shown = 0 -%}
+            {%- for product in brand_coll.products limit: fetch_limit -%}
+          {%- if product.available == false -%}{%- continue -%}{%- endif -%}
           {%- assign product_brands = '' -%}
           {%- for c in product.collections -%}
             {%- assign product_brands = product_brands | append: c.handle | append: ',' -%}
@@ -198,6 +214,8 @@
             %}
           </li>
             {%- assign lazy = true -%}
+            {%- assign shown = shown | plus: 1 -%}
+            {%- if shown >= section.settings.products_to_show -%}{%- break -%}{%- endif -%}
             {%- endfor -%}
           {%- endif -%}
         {%- endfor -%}
