@@ -7,9 +7,14 @@
         "intro": "Independent frames for everyday.",
         "designers": 5
       }
+    },
+    "pc-collection-products": {
+      "type": "parischic-collection-optical-products",
+      "settings": {}
     }
   },
   "order": [
-    "pc-collection-head"
+    "pc-collection-head",
+    "pc-collection-products"
   ]
 }

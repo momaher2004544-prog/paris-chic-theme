@@ -1,0 +1,294 @@
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'component-facets.css' | asset_url | stylesheet_tag }}
+{{ 'component-show-more.css' | asset_url | stylesheet_tag }}
+{{ 'component-swatch-input.css' | asset_url | stylesheet_tag }}
+{{ 'component-swatch.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  .pc-col-body {
+    background: #F8F5F2;
+    color: #0A1128;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 0 120px 64px;
+    font-family: var(--font-body-family);
+  }
+  .pc-col-sidebar {
+    flex: 0 0 282px;
+    width: 282px;
+  }
+  .pc-col-sidebar .facets-container {
+    display: block;
+    padding: 0;
+  }
+  .pc-col-sidebar .facets,
+  .pc-col-sidebar .facets__form-vertical {
+    display: block;
+    margin: 0;
+  }
+  .pc-col-sidebar .facets__heading--vertical,
+  .pc-col-sidebar .active-facets,
+  .pc-col-sidebar .facets__and-helptext,
+  .pc-col-sidebar .button-show-more { display: none !important; }
+  .pc-col-sidebar .facets__disclosure-vertical {
+    border-bottom: 1px solid #DDD8D0;
+    margin: 0;
+  }
+  .pc-col-sidebar .facets__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+    padding: 16px 0;
+    font-family: var(--font-body-family);
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 2.1rem;
+    color: #0A1128;
+    list-style: none;
+    cursor: pointer;
+  }
+  .pc-col-sidebar .facets__summary::-webkit-details-marker { display: none; }
+  .pc-col-sidebar .facets__summary .icon-caret { width: 1.6rem; height: 1.6rem; }
+  .pc-col-sidebar .facets__display-vertical { padding: 0 0 16px; }
+  .pc-col-sidebar .facets__list--vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+  }
+  .pc-col-sidebar .facet-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.4rem;
+    line-height: 2.1rem;
+    color: #0A1128;
+  }
+  .pc-col-sidebar .facet-checkbox input[type='checkbox'],
+  .pc-col-sidebar .facet-checkbox .svg-wrapper { width: 16px; height: 16px; }
+  .pc-col-sidebar .facet-checkbox .svg-wrapper { border: 1px solid #0A1128; border-radius: 2px; }
+  .pc-col-sidebar .facet-checkbox input:checked + .svg-wrapper { background: #A4161A; border-color: #A4161A; }
+  .pc-col-sidebar .facet-checkbox__text-label { font-size: 1.4rem; color: #0A1128; }
+  .pc-col-sidebar .facet-checkbox__text { font-size: 1.2rem; color: #43485C; }
+  .pc-col-sidebar .facets__header-vertical { padding: 0 0 16px; font-size: 1.4rem; color: #43485C; }
+  .pc-col-sidebar price-range.facets__price {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .pc-col-sidebar price-range.facets__price:before {
+    content: '';
+    display: block;
+    height: 16px;
+    margin-top: 4px;
+    background:
+      radial-gradient(circle at 2px 8px, #fff 0 6px, #A4161A 6px 8px, transparent 8px),
+      radial-gradient(circle at calc(100% - 2px) 8px, #fff 0 6px, #A4161A 6px 8px, transparent 8px),
+      linear-gradient(to right, #A4161A, #A4161A) center/calc(100% - 4px) 2px no-repeat;
+  }
+  .pc-col-sidebar price-range.facets__price .field { display: flex; }
+  .pc-col-sidebar price-range.facets__price .field__input {
+    width: 100%;
+    height: 40px;
+    padding: 12px 8px 0;
+    border: 1px solid #DDD8D0;
+    border-radius: 2px;
+    background: transparent;
+    font-size: 1.4rem;
+  }
+  .pc-col-sidebar price-range.facets__price .field__label { font-size: 1.2rem; color: #43485C; }
+  .pc-col-sidebar .swatch-input__input { border-radius: 50%; }
+
+  .pc-col-products { flex: 1 1 auto; min-width: 0; }
+  .pc-col-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .pc-col-toolbar__count { font-size: 1.4rem; font-weight: 600; line-height: 2.1rem; margin-right: 8px; }
+  .pc-col-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px 8px 16px;
+    border: 1px solid #0A1128;
+    border-radius: 999px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1;
+    color: #0A1128;
+    text-decoration: none;
+  }
+  .pc-col-chip svg { width: 14px; height: 14px; }
+  .pc-col-toolbar__clear { font-size: 1.4rem; font-weight: 600; text-decoration: underline; color: #0A1128; }
+  .pc-col-toolbar__spacer { flex: 1 1 auto; }
+  .pc-col-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid #0A1128;
+    border-radius: 999px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1;
+    background: transparent;
+  }
+  .pc-col-sort select {
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: #0A1128;
+    outline: none;
+    cursor: pointer;
+  }
+  .pc-col-sort svg { width: 16px; height: 16px; }
+
+  .pc-col-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pc-col-grid .card__media { background: #EFEAE4; border-radius: 2px; }
+  .pc-col-grid .card__heading { font-size: 1.4rem; font-weight: 400; }
+  .pc-col-grid .card-information__text { font-size: 1.4rem; }
+  .pc-col-grid .price { font-size: 1.4rem; font-weight: 600; }
+  .pc-col-loadmore {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding-top: 32px;
+  }
+  .pc-col-loadmore__count { font-size: 1.2rem; line-height: 1.8rem; color: #43485C; }
+  .pc-col-loadmore__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 176px;
+    height: 40px;
+    border-radius: 2px;
+    background: #A4161A;
+    color: #F8F5F2;
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.0857em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  @media screen and (max-width: 989px) {
+    .pc-col-body { padding: 0 16px 48px; gap: 16px; display: block; }
+    .pc-col-sidebar { display: none; }
+    .pc-col-toolbar { margin-bottom: 16px; flex-wrap: wrap; }
+    .pc-col-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  }
+{%- endstyle -%}
+
+{%- paginate collection.products by 12 -%}
+  <div class="pc-col-body">
+    <aside class="pc-col-sidebar" aria-label="Filters">
+      {%- render 'facets',
+        results: collection,
+        enable_filtering: true,
+        enable_sorting: false,
+        filter_type: 'vertical',
+        paginate: paginate
+      -%}
+    </aside>
+
+    <div class="pc-col-products">
+      <div class="pc-col-toolbar">
+        <span class="pc-col-toolbar__count">{{ collection.products_count }} frames</span>
+        {%- assign active_count = 0 -%}
+        {%- for filter in collection.filters -%}
+          {%- for value in filter.active_values -%}
+            {%- assign active_count = active_count | plus: 1 -%}
+            <facet-remove>
+              <a href="{{ value.url_to_remove }}" class="pc-col-chip">
+                {{ value.label | escape }}
+                <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </a>
+            </facet-remove>
+          {%- endfor -%}
+        {%- endfor -%}
+        {%- if active_count > 0 -%}
+          <a class="pc-col-toolbar__clear" href="{{ collection.url }}">Clear all</a>
+        {%- endif -%}
+        <span class="pc-col-toolbar__spacer"></span>
+        <facet-filters-form>
+          <form id="PcSortForm" class="pc-col-sort">
+            {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+            <select name="sort_by" aria-label="Sort by" onchange="this.form.submit()">
+              {%- for option in collection.sort_options -%}
+                <option value="{{ option.value | escape }}" {% if option.value == sort_by %}selected{% endif %}>
+                  Sort: {{ option.name | escape }}
+                </option>
+              {%- endfor -%}
+            </select>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6L8 10l4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </form>
+        </facet-filters-form>
+      </div>
+
+      {%- assign available_products = collection.products | where: 'available' -%}
+      {%- assign unavailable_products = collection.products | where: 'available', false -%}
+      <ul class="pc-col-grid" role="list">
+        {%- for product in available_products -%}
+          <li>
+            {% render 'card-product',
+              card_product: product,
+              media_aspect_ratio: 'portrait',
+              image_shape: 'default',
+              show_secondary_image: false,
+              show_vendor: true,
+              show_rating: false,
+              lazy_load: true,
+              section_id: section.id
+            %}
+          </li>
+        {%- endfor -%}
+        {%- for product in unavailable_products -%}
+          <li>
+            {% render 'card-product',
+              card_product: product,
+              media_aspect_ratio: 'portrait',
+              image_shape: 'default',
+              show_secondary_image: false,
+              show_vendor: true,
+              show_rating: false,
+              lazy_load: true,
+              section_id: section.id
+            %}
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      <div class="pc-col-loadmore">
+        <span class="pc-col-loadmore__count">Showing {{ collection.products.size }} of {{ collection.products_count }}</span>
+        {%- if paginate.next -%}
+          <a class="pc-col-loadmore__button" href="{{ paginate.next.url }}">Load more</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "PC Optical products",
+  "tag": "section",
+  "class": "section",
+  "settings": [],
+  "presets": [{ "name": "PC Optical products" }]
+}
+{% endschema %}
