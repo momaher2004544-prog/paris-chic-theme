@@ -3,6 +3,17 @@ collection-component {
   display: block;
 }
 
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
 :root {
   /* ── Paris Chic Brand Tokens ── */
   --pc-navy: #0A1128;
