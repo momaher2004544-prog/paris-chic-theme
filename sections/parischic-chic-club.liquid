@@ -77,6 +77,15 @@
     #sp-chic-{{ section.id }} .sp-chic__form { width: 100%; flex-wrap: wrap; }
     #sp-chic-{{ section.id }} .sp-chic__input { flex: 1 1 240px; width: auto; min-width: 0; }
   }
+  @media (max-width: 749px) {
+    #sp-chic-{{ section.id }} { padding: 24px 0; }
+    #sp-chic-{{ section.id }} .sp-chic__inner { padding: 0 16px; gap: 16px; }
+    #sp-chic-{{ section.id }} .sp-chic__title { font-size: 20px; }
+    #sp-chic-{{ section.id }} .sp-chic__body { font-size: 12px; line-height: 1.5; }
+    #sp-chic-{{ section.id }} .sp-chic__form { flex-direction: column; align-items: stretch; gap: 8px; }
+    #sp-chic-{{ section.id }} .sp-chic__input { width: 100%; flex: 0 0 auto; height: 38px; padding: 0 12px; font-size: 12px; }
+    #sp-chic-{{ section.id }} .sp-chic__submit { width: 100%; height: 40px; font-size: 12px; }
+  }
 </style>
 
 <div id="sp-chic-{{ section.id }}" class="sp-chic">
