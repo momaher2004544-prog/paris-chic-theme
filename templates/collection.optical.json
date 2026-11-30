@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "pc-collection-head": {
+      "type": "parischic-collection-optical-head",
+      "settings": {
+        "heading": "Optical frames",
+        "intro": "Independent frames for everyday.",
+        "designers": 5
+      }
+    }
+  },
+  "order": [
+    "pc-collection-head"
+  ]
+}

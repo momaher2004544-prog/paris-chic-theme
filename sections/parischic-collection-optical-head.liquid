@@ -1,0 +1,108 @@
+{%- style -%}
+  .pc-collection-head {
+    background: #F8F5F2;
+    color: #0A1128;
+  }
+  .pc-collection-head__breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 120px;
+    height: 40px;
+    box-sizing: border-box;
+    font-family: var(--font-body-family);
+    font-size: 1.4rem;
+    line-height: 2.1rem;
+    font-weight: 400;
+  }
+  .pc-collection-head__breadcrumb a {
+    color: #0A1128;
+    text-decoration: none;
+  }
+  .pc-collection-head__breadcrumb span {
+    color: #43485C;
+  }
+  .pc-collection-head__title {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 120px 32px;
+  }
+  .pc-collection-head__title h1 {
+    margin: 0;
+    font-family: var(--font-heading-family);
+    font-size: 4.8rem;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  .pc-collection-head__intro {
+    margin: 0;
+    font-family: var(--font-body-family);
+    font-size: 1.6rem;
+    line-height: 2.6rem;
+    font-weight: 400;
+  }
+  @media screen and (max-width: 749px) {
+    .pc-collection-head__breadcrumb {
+      padding: 12px 16px 0;
+      height: auto;
+      gap: 8px;
+      font-size: 1.2rem;
+      line-height: 1.8rem;
+    }
+    .pc-collection-head__title {
+      gap: 12px;
+      padding: 12px 16px 24px;
+    }
+    .pc-collection-head__title h1 {
+      font-size: 3.2rem;
+    }
+    .pc-collection-head__intro {
+      font-size: 1.4rem;
+      line-height: 2.1rem;
+    }
+  }
+{%- endstyle -%}
+
+<div class="pc-collection-head">
+  <nav class="pc-collection-head__breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ collection.title | escape }}</span>
+  </nav>
+  <div class="pc-collection-head__title">
+    <h1>{{ section.settings.heading | escape }}</h1>
+    <p class="pc-collection-head__intro">
+      {{ section.settings.intro | escape }} {{ collection.products_count }} frames from {{ section.settings.designers }} designers.
+    </p>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "PC Optical head",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Optical frames"
+    },
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "Intro text",
+      "default": "Independent frames for everyday."
+    },
+    {
+      "type": "number",
+      "id": "designers",
+      "label": "Designer count",
+      "default": 5
+    }
+  ],
+  "presets": [{ "name": "PC Optical head" }]
+}
+{% endschema %}
