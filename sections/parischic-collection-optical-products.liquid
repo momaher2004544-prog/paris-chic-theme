@@ -158,11 +158,28 @@
     padding: 0;
     list-style: none;
   }
-  .pc-col-grid .card__media { background: #EFEAE4; border-radius: 2px; }
+  .pc-col-grid .card__media { background: #EFEAE4 !important; border-radius: 2px; }
+  .pc-col-grid .card__sold-out-badge,
+  .pc-col-grid .card__badge { display: none !important; }
+  .pc-col-grid .card__try-now {
+    padding: 6px 12px;
+    border: 1px dashed #DDD8D0;
+    border-radius: 20px;
+    background: #fff;
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+  .pc-col-grid .card__plus-btn { width: 36px; height: 36px; }
+  .pc-col-grid .card__content { padding: 12px 4px 16px; }
+  .pc-col-grid .card-information { display: flex; flex-direction: column; gap: 8px; }
   .pc-col-grid .card__heading {
-    font-size: 1.4rem;
-    font-weight: 400;
+    font-family: var(--font-body-family) !important;
+    font-size: 1.4rem !important;
+    font-weight: 400 !important;
+    line-height: 2.1rem !important;
+    color: #0A1128 !important;
     text-transform: none !important;
+    margin: 0 !important;
     overflow: visible !important;
     text-overflow: clip !important;
     white-space: normal !important;
@@ -172,8 +189,26 @@
     text-overflow: clip !important;
     white-space: normal !important;
   }
-  .pc-col-grid .card-information__text { font-size: 1.4rem; }
-  .pc-col-grid .price { font-size: 1.4rem; font-weight: 600; }
+  .pc-col-grid .caption-with-letter-spacing.light {
+    font-family: var(--font-body-family) !important;
+    font-size: 1.2rem !important;
+    font-weight: 500 !important;
+    line-height: 1.8rem !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    color: #43485C !important;
+  }
+  .pc-col-grid .price,
+  .pc-col-grid .price-item {
+    font-family: var(--font-body-family) !important;
+    font-size: 1.4rem !important;
+    font-weight: 600 !important;
+    line-height: 2.1rem !important;
+    color: #0A1128 !important;
+  }
+  .pc-col-grid .card__swatch { width: 14px; height: 14px; }
+  .pc-col-grid .card__swatch-more { font-size: 1.4rem; color: #43485C; }
+  .pc-col-grid .card__media .media { aspect-ratio: 1 / 1 !important; }
   .pc-col-loadmore {
     display: flex;
     flex-direction: column;
@@ -266,7 +301,7 @@
           <li>
             {% render 'card-product',
               card_product: product,
-              media_aspect_ratio: 'portrait',
+              media_aspect_ratio: 'square',
               image_shape: 'default',
               show_secondary_image: false,
               show_vendor: true,
@@ -280,7 +315,7 @@
           <li>
             {% render 'card-product',
               card_product: product,
-              media_aspect_ratio: 'portrait',
+              media_aspect_ratio: 'square',
               image_shape: 'default',
               show_secondary_image: false,
               show_vendor: true,
