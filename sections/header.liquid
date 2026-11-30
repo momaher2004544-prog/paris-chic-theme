@@ -356,7 +356,7 @@
     }
   }
   @media screen and (max-width: 749px) {
-    .header { position: relative; min-height: 56px; padding-top: 0; padding-bottom: 0; }
+    .header { position: relative; min-height: 44px; padding: 0 18px; }
     .header__heading {
       position: absolute;
       left: 50%;
@@ -365,29 +365,43 @@
       margin: 0;
       z-index: 1;
     }
-    .header__heading-logo-wrapper { width: 120px; height: 48px; overflow: hidden; display: flex; align-items: flex-start; }
-    .header__heading-logo-wrapper img { width: 120px; max-width: none; height: auto; max-height: none; clip-path: inset(0 0 14% 0); }
+    .header__heading-logo-wrapper { width: 124px; height: 50px; overflow: hidden; display: flex; align-items: flex-start; }
+    .header__heading-logo-wrapper img { width: 124px; max-width: none; height: auto; max-height: none; clip-path: inset(0 0 14% 0); }
+    .header__icon--menu .icon-hamburger { width: 20px; height: 12px; }
     .header-lang-bar,
     .desktop-localization-wrapper,
     .header__icons > .header__search,
     .header__icon--account { display: none !important; }
     .pc-header-search {
+      position: absolute;
+      left: 56px;
+      top: 50%;
+      transform: translateY(-50%);
       display: flex;
-      flex: 0 0 auto;
-      width: 24px;
-      max-width: 24px;
-      height: 24px;
+      width: 22px;
+      max-width: 22px;
+      height: 22px;
       padding: 0;
-      margin: 0 16px 0 12px;
+      margin: 0;
       border: 0;
       background: none;
     }
     .pc-header-search input { display: none; }
-    .header__icons { gap: 16px; flex: 0 0 auto; margin-left: auto; }
+    .header__icons { gap: 18px; flex: 0 0 auto; margin-left: auto; }
     .header__icon--wishlist { display: inline-flex; }
     .header__icon--cart .svg-wrapper,
-    .header__icon--cart .icon { width: 24px; height: 24px; }
-    .header__icon .svg-wrapper { width: 24px; height: 24px; }
+    .header__icon--cart .icon { width: 26px; height: 26px; }
+    .header__icon .svg-wrapper { width: 26px; height: 26px; }
+    .header__icon .cart-count-bubble {
+      width: 18px;
+      height: 18px;
+      font-size: 11px;
+      top: -6px;
+      right: -7px;
+      background: #C1272D;
+      color: #fff;
+      border-radius: 50%;
+    }
   }
 {%- endstyle -%}
 
@@ -491,7 +505,7 @@
         <input type="hidden" name="options[prefix]" value="last">
       </form>
       <div class="header-lang-bar" data-header-lang-bar>
-        <a href="/" class="header-lang-bar__link{% unless request.locale.iso_code contains 'ar' %} is-active{% endunless %}" hreflang="en" lang="en">EN</a>
+        <a href="{{ routes.root_url }}" class="header-lang-bar__link{% unless request.locale.iso_code contains 'ar' %} is-active{% endunless %}" hreflang="en" lang="en">EN</a>
         <span class="header-lang-bar__sep" aria-hidden="true">|</span>
         <a href="/ar-ae" class="header-lang-bar__link{% if request.locale.iso_code contains 'ar' %} is-active{% endif %}" hreflang="ar" lang="ar">العربية</a>
         <svg class="header-lang-bar__flag" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="4" fill="#00732f"/><rect y="4" width="18" height="4" fill="#fff"/><rect y="8" width="18" height="4" fill="#000"/><rect width="5" height="12" fill="#ff0000"/></svg>
