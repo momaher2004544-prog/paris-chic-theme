@@ -181,7 +181,7 @@
     }
     #sp-hero-{{ section.id }} .sp-content {
       align-items: flex-end;
-      padding: 28px 20px 88px;
+      padding: 28px 20px 24px;
     }
     #sp-hero-{{ section.id }} .sp-headline {
       font-size: {{ section.settings.headline_size_mobile }}px;
@@ -190,23 +190,17 @@
       font-size: {{ section.settings.text_size | times: 0.9 }}px;
     }
     #sp-hero-{{ section.id }} .sp-badge {
-      right: 16px;
-      bottom: 16px;
-      left: 16px;
-      width: fit-content;
+      position: relative;
+      right: auto;
+      bottom: auto;
+      left: auto;
+      width: auto;
+      margin: 16px 16px 24px;
+      box-shadow: none;
     }
   }
 </style>
 
-{%- for block in section.blocks limit:1 -%}
-  {%- if block.settings.image != blank -%}
-    <link rel="preload" as="image" href="{{ block.settings.image | image_url: width: 1200, format: 'webp' }}" imagesrcset="{{ block.settings.image | image_url: width: 400, format: 'webp' }} 400w, {{ block.settings.image | image_url: width: 800, format: 'webp' }} 800w, {{ block.settings.image | image_url: width: 1200, format: 'webp' }} 1200w, {{ block.settings.image | image_url: width: 2000, format: 'webp' }} 2000w" fetchpriority="high">
-  {%- elsif block.settings.bg_image_url != blank -%}
-    <link rel="preload" as="image" href="{{ block.settings.bg_image_url }}&width=1200&format=webp" imagesrcset="{{ block.settings.bg_image_url }}&width=400&format=webp 400w, {{ block.settings.bg_image_url }}&width=800&format=webp 800w, {{ block.settings.bg_image_url }}&width=1200&format=webp 1200w, {{ block.settings.bg_image_url }}&width=2000&format=webp 2000w" fetchpriority="high">
-  {%- elsif block.settings.bg_asset != blank -%}
-    <link rel="preload" as="image" href="{{ block.settings.bg_asset | asset_url }}" fetchpriority="high">
-  {%- endif -%}
-{%- endfor -%}
 {%- for block in section.blocks limit:1 -%}
 <div id="sp-hero-{{ section.id }}" class="sp-hero-slideshow">
   <div class="sp-slides-wrapper">
@@ -240,18 +234,18 @@
         </div>
       </div>
     </div>
-    <a class="sp-badge" href="{{ block.settings.badge_link | default: routes.all_products_collection_url }}">
-      <span class="sp-badge__icon" aria-hidden="true">
-        {%- if block.settings.badge_asset != blank -%}
-          <img src="{{ block.settings.badge_asset | asset_url }}" alt="" width="87" height="87" loading="lazy">
-        {%- endif -%}
-      </span>
-      <span>
-        <strong>{{ block.settings.badge_title }}</strong>
-        <em>{{ block.settings.badge_text }}</em>
-      </span>
-    </a>
   </div>
+  <a class="sp-badge" href="{{ block.settings.badge_link | default: routes.all_products_collection_url }}">
+    <span class="sp-badge__icon" aria-hidden="true">
+      {%- if block.settings.badge_asset != blank -%}
+        <img src="{{ block.settings.badge_asset | asset_url }}" alt="" width="87" height="87" loading="lazy">
+      {%- endif -%}
+    </span>
+    <span>
+      <strong>{{ block.settings.badge_title }}</strong>
+      <em>{{ block.settings.badge_text }}</em>
+    </span>
+  </a>
 </div>
 {%- endfor -%}
 
