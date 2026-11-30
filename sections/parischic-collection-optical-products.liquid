@@ -233,11 +233,52 @@
     text-decoration: none;
   }
 
+  .pc-col-mobile-bar { display: none; }
   @media screen and (max-width: 989px) {
     .pc-col-body { padding: 0 16px 48px; gap: 16px; display: block; }
-    .pc-col-sidebar { display: none; }
+    .pc-col-sidebar .facets { display: none !important; }
     .pc-col-toolbar { margin-bottom: 16px; flex-wrap: wrap; }
     .pc-col-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  }
+  @media screen and (max-width: 749px) {
+    .pc-col-sidebar { position: static; width: auto; flex: none; }
+    .pc-col-mobile-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 8px 16px;
+      background: #F8F5F2;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    .pc-col-mobile-bar__filter,
+    .pc-col-mobile-bar__sort {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid #0A1128;
+      border-radius: 2px;
+      background: transparent;
+      color: #0A1128;
+      font-family: var(--font-body-family);
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 0.0857em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .pc-col-mobile-bar__sort { position: relative; }
+    .pc-col-mobile-bar__sort select {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .pc-col-toolbar { display: none; }
+    .pc-col-sidebar .mobile-facets__open-wrapper { display: none !important; }
   }
 {%- endstyle -%}
 
@@ -254,6 +295,26 @@
     </aside>
 
     <div class="pc-col-products">
+      {%- assign active_count = 0 -%}
+      {%- for filter in collection.filters -%}
+        {%- for value in filter.active_values -%}
+          {%- assign active_count = active_count | plus: 1 -%}
+        {%- endfor -%}
+      {%- endfor -%}
+      {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+      <div class="pc-col-mobile-bar">
+        <button type="button" class="pc-col-mobile-bar__filter" data-pc-open-filters>
+          Filter{%- if active_count > 0 -%} ({{ active_count }}){%- endif -%}
+        </button>
+        <form class="pc-col-mobile-bar__sort" method="get">
+          Sort
+          <select name="sort_by" aria-label="Sort by" onchange="this.form.submit()">
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value | escape }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name | escape }}</option>
+            {%- endfor -%}
+          </select>
+        </form>
+      </div>
       <div class="pc-col-toolbar">
         <span
           class="pc-col-toolbar__count"
@@ -261,10 +322,8 @@
           data-product-count="{{ collection.products_count }}"
           data-total-count="{{ collection.all_products_count }}"
         >{{ collection.products_count }} frames</span>
-        {%- assign active_count = 0 -%}
         {%- for filter in collection.filters -%}
           {%- for value in filter.active_values -%}
-            {%- assign active_count = active_count | plus: 1 -%}
             <facet-remove>
               <a href="{{ value.url_to_remove }}" class="pc-col-chip">
                 {{ value.label | escape }}
@@ -279,7 +338,6 @@
         <span class="pc-col-toolbar__spacer"></span>
         <facet-filters-form>
           <form id="PcSortForm" class="pc-col-sort">
-            {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
             <select name="sort_by" aria-label="Sort by" onchange="this.form.submit()">
               {%- for option in collection.sort_options -%}
                 <option value="{{ option.value | escape }}" {% if option.value == sort_by %}selected{% endif %}>
@@ -338,6 +396,15 @@
     </div>
   </div>
 {%- endpaginate -%}
+
+<script>
+  document.addEventListener('click', function (event) {
+    var trigger = event.target.closest('[data-pc-open-filters]');
+    if (!trigger) return;
+    var summary = document.querySelector('.pc-col-sidebar .mobile-facets__open-wrapper');
+    if (summary) summary.click();
+  });
+</script>
 
 {% schema %}
 {
