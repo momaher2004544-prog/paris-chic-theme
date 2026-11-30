@@ -227,6 +227,11 @@
     user-select: none;
   }
   .header-lang-pill { display: contents; }
+  .header-country {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
   .header-country__chevron,
   .header__icon--wishlist { display: none; }
   .header-lang-bar__flag {
@@ -247,10 +252,11 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      flex: 0 0 221px;
-      width: 221px;
-      max-width: 221px;
-      margin-right: auto;
+      flex: 0 0 265px;
+      width: 265px;
+      max-width: 265px;
+      margin-left: auto;
+      margin-right: 0;
       background: transparent;
       border: 1px solid #DDD8D0;
       border-radius: 32px;
@@ -319,9 +325,9 @@
     }
     .header-country__chevron {
       display: block;
-      width: 10px;
-      height: 6px;
-      margin-left: 2px;
+      width: 14px;
+      height: 14px;
+      margin-left: 0;
     }
     .header__icon--wishlist { display: inline-flex; }
     .header__icons { gap: 18px; }
@@ -330,8 +336,11 @@
     }
     .header.page-width {
       max-width: 1440px;
-      padding-left: clamp(40px, 8.33vw, 120px);
-      padding-right: clamp(40px, 8.33vw, 120px);
+      padding-left: 40px;
+      padding-right: 40px;
+    }
+    .header.header--middle-left .header__inline-menu {
+      margin-left: 37px;
     }
   }
   @media screen and (max-width: 989px) {
@@ -505,10 +514,15 @@
         <input type="hidden" name="options[prefix]" value="last">
       </form>
       <div class="header-lang-bar" data-header-lang-bar>
-        <a href="{{ routes.root_url }}" class="header-lang-bar__link{% unless request.locale.iso_code contains 'ar' %} is-active{% endunless %}" hreflang="en" lang="en">EN</a>
-        <span class="header-lang-bar__sep" aria-hidden="true">|</span>
-        <a href="/ar-ae" class="header-lang-bar__link{% if request.locale.iso_code contains 'ar' %} is-active{% endif %}" hreflang="ar" lang="ar">العربية</a>
-        <svg class="header-lang-bar__flag" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="4" fill="#00732f"/><rect y="4" width="18" height="4" fill="#fff"/><rect y="8" width="18" height="4" fill="#000"/><rect width="5" height="12" fill="#ff0000"/></svg>
+        <span class="header-lang-pill">
+          <a href="{{ routes.root_url }}" class="header-lang-bar__link{% unless request.locale.iso_code contains 'ar' %} is-active{% endunless %}" hreflang="en" lang="en">EN</a>
+          <span class="header-lang-bar__sep" aria-hidden="true">|</span>
+          <a href="/ar-ae" class="header-lang-bar__link{% if request.locale.iso_code contains 'ar' %} is-active{% endif %}" hreflang="ar" lang="ar">العربية</a>
+        </span>
+        <span class="header-country">
+          <svg class="header-lang-bar__flag" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="4" fill="#00732f"/><rect y="4" width="18" height="4" fill="#fff"/><rect y="8" width="18" height="4" fill="#000"/><rect width="5" height="12" fill="#ff0000"/></svg>
+          <svg class="header-country__chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 5.5L7 9l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
       </div>
       <div class="desktop-localization-wrapper">
         {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
