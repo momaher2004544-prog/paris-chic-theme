@@ -169,25 +169,45 @@
     left: clamp(16px, 3.7vw, 53px);
   }
   @media (max-width: 749px) {
+    #sp-hero-{{ section.id }} { background: #F8F5F2; }
     #sp-hero-{{ section.id }} .sp-slides-wrapper {
-      height: {{ section.settings.slide_height_mobile }}px;
-      min-height: 520px;
+      height: auto;
+      min-height: 0;
     }
     #sp-hero-{{ section.id }} .sp-media {
-      object-position: 70% 20%;
+      position: relative;
+      inset: auto;
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1.15;
+      object-fit: cover;
+      object-position: center 30%;
     }
     #sp-hero-{{ section.id }} .sp-overlay {
-      background: linear-gradient(180deg, rgba(255,252,247,0.2) 0%, rgba(255,252,247,0.88) 58%, rgba(255,252,247,0.96) 100%);
+      display: none;
     }
     #sp-hero-{{ section.id }} .sp-content {
-      align-items: flex-end;
-      padding: 28px 20px 24px;
+      position: static;
+      display: block;
+      height: auto;
+      padding: 20px 16px 8px;
+    }
+    #sp-hero-{{ section.id }} .sp-content-inner {
+      max-width: none;
     }
     #sp-hero-{{ section.id }} .sp-headline {
       font-size: {{ section.settings.headline_size_mobile }}px;
+      margin-bottom: 10px;
     }
     #sp-hero-{{ section.id }} .sp-subtext {
-      font-size: {{ section.settings.text_size | times: 0.9 }}px;
+      font-size: {{ section.settings.text_size | times: 0.8 }}px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    #sp-hero-{{ section.id }} .sp-buttons {
+      flex-direction: column;
+      gap: 10px;
     }
     #sp-hero-{{ section.id }} .sp-badge {
       position: relative;
