@@ -322,6 +322,17 @@
       "chic_placeholder": "Email address",
       "chic_success": "Thanks for joining!"
     },
+    "designer": {
+      "breadcrumb_label": "Breadcrumb",
+      "home": "Home",
+      "read_more": "Read more",
+      "founded": "Founded",
+      "from": "From",
+      "known_for": "Known for",
+      "frames": "frames",
+      "sort": "Sort",
+      "sort_featured": "Featured"
+    },
     "trust_badges": {
       "secure_checkout": "Secure Checkout",
       "secure_checkout_text": "SSL encrypted payment processing",

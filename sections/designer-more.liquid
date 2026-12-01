@@ -1,0 +1,107 @@
+{%- style -%}
+  .dz-more {
+    --dz-navy: #0A1128;
+    --dz-cream: #F8F5F2;
+    --dz-sand: #EFEAE4;
+    background: var(--dz-cream);
+    color: var(--dz-navy);
+    padding-block: 0 64px;
+  }
+  .dz-more__inner { max-width: 1440px; margin-inline: auto; padding-inline: 120px; }
+  .dz-more__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-block-end: 24px; }
+  .dz-more__title {
+    margin: 0; font-family: var(--font-heading-family); font-size: 2.8rem;
+    line-height: 1.4; font-weight: 600; color: var(--dz-navy);
+  }
+  .dz-more__all {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-body-family); font-size: 1.4rem; font-weight: 600; line-height: 1em;
+    text-decoration: underline; text-underline-offset: 3px; color: var(--dz-navy);
+    white-space: nowrap;
+  }
+  .dz-more__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .dz-more__card { display: block; text-decoration: none; color: inherit; }
+  .dz-more__media { aspect-ratio: 330/320; border-radius: 2px; overflow: hidden; background: var(--dz-sand); }
+  .dz-more__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+  .dz-more__card:hover .dz-more__media img { transform: scale(1.04); }
+  .dz-more__name {
+    margin: 8px 0 0; font-family: var(--font-body-family); font-size: 1.8rem;
+    line-height: 1.5em; font-weight: 600; color: var(--dz-navy);
+  }
+  [dir="rtl"] .dz-more__all svg { transform: scaleX(-1); }
+  @media screen and (max-width: 1024px) {
+    .dz-more__inner { padding-inline: 24px; }
+    .dz-more { padding-block: 0 40px; }
+    .dz-more__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .dz-more__name { font-size: 1.6rem; }
+  }
+{%- endstyle -%}
+
+<section class="dz-more">
+  <div class="dz-more__inner">
+    <div class="dz-more__head">
+      <h2 class="dz-more__title">{{ section.settings.heading | default: 'More designers' }}</h2>
+      {% if section.settings.all_link != blank %}
+        <a class="dz-more__all" href="{{ section.settings.all_link }}">{{ section.settings.all_link_label | default: 'All designers' }} <span aria-hidden="true">→</span></a>
+      {% endif %}
+    </div>
+    <div class="dz-more__grid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          if block.settings.image != blank
+            assign card_w = block.settings.image.width
+            assign card_h = block.settings.image.height
+            assign card_src = block.settings.image | image_url: width: 900
+          elsif block.settings.image_asset != blank
+            assign card_w = 1124
+            assign card_h = 900
+            assign card_src = block.settings.image_asset | asset_url
+          else
+            continue
+          endif
+        -%}
+        <a class="dz-more__card" href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>
+          <div class="dz-more__media"><img src="{{ card_src }}" alt="{{ block.settings.name | escape }}" width="{{ card_w }}" height="{{ card_h }}" loading="lazy"></div>
+          <p class="dz-more__name">{{ block.settings.name }}</p>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "More designers",
+  "tag": "section",
+  "class": "dz-more-section",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "More designers" },
+    { "type": "text", "id": "all_link_label", "label": "All link label", "default": "All designers" },
+    { "type": "url", "id": "all_link", "label": "All link URL" }
+  ],
+  "blocks": [
+    {
+      "type": "designer",
+      "name": "Designer",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_asset", "label": "Theme asset filename (fallback)", "info": "e.g. figma-designer-bali.png" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "More designers",
+      "blocks": [
+        { "type": "designer", "settings": { "name": "Bali Eyewear", "image_asset": "figma-designer-bali.png", "link": "/collections/bali" } },
+        { "type": "designer", "settings": { "name": "izipizi", "image_asset": "figma-designer-izipizi-381087.png", "link": "/collections/izipizi" } },
+        { "type": "designer", "settings": { "name": "Le Petit Lunetier", "image_asset": "figma-designer-le-petit-lunetier.png", "link": "/collections/le-petit-lunetier" } },
+        { "type": "designer", "settings": { "name": "Lesca", "image_asset": "figma-designer-lesca.png", "link": "/collections/lesca" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

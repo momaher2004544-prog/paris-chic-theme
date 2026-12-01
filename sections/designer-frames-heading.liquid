@@ -1,0 +1,164 @@
+{%- liquid
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+  assign sort_label = ''
+  for option in collection.sort_options
+    if option.value == sort_by
+      assign sort_label = option.name
+    endif
+  endfor
+  if sort_label == blank
+    assign sort_label = 'sections.designer.sort_featured' | t
+  endif
+-%}
+
+{%- style -%}
+  .dz-frames-heading {
+    --dz-navy: #0A1128;
+    --dz-cream: #F8F5F2;
+    --dz-rouge: #A4161A;
+    --dz-sand: #EFEAE4;
+    --dz-muted: #43485C;
+    --dz-line: #DDD8D0;
+    background: var(--dz-cream);
+    padding-block: 48px 0;
+  }
+  .dz-frames-heading__inner { max-width: 1440px; margin-inline: auto; padding-inline: 120px; }
+  .dz-frames-heading__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .dz-frames-heading__title {
+    margin: 0; font-family: var(--font-body-family); font-size: 3.6rem;
+    line-height: 4.4rem; font-weight: 500; color: var(--dz-navy);
+  }
+  .dz-frames-heading__sort { position: relative; }
+  .dz-frames-heading__sort > summary {
+    list-style: none; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 16px; border: 1px solid var(--dz-navy); border-radius: 999px;
+    font-family: var(--font-body-family); font-size: 1.2rem; font-weight: 500; line-height: 1em;
+    color: var(--dz-navy); white-space: nowrap;
+  }
+  .dz-frames-heading__sort > summary::-webkit-details-marker { display: none; }
+  .dz-frames-heading__sort > summary svg { width: 1.4rem; height: 1.4rem; transition: transform .2s ease; }
+  .dz-frames-heading__sort[open] > summary svg { transform: rotate(180deg); }
+  .dz-frames-heading__menu {
+    position: absolute; inset-inline-end: 0; z-index: 20;
+    top: calc(100% + 8px); min-width: 240px; padding: 8px;
+    border: 1px solid var(--dz-line); border-radius: 16px;
+    background: #FFFFFF; box-shadow: 0 8px 24px rgba(0,0,0,.12);
+  }
+  .dz-frames-heading__option {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 12px 16px; border-radius: 8px;
+    font-family: var(--font-body-family); font-size: 1.4rem; line-height: 1.5;
+    color: var(--dz-navy); text-decoration: none;
+  }
+  .dz-frames-heading__option:hover { background: var(--dz-cream); }
+  .dz-frames-heading__option--active { background: var(--dz-sand); font-weight: 600; }
+  .dz-frames-heading__option svg { width: 1.6rem; height: 1.6rem; }
+
+  .dz-frames-heading-section ~ .section .gradient { padding-block: 0 !important; }
+  .dz-frames-heading-section ~ .section .facets-wrapper { padding: 0; margin: 0; max-width: none; }
+  .dz-frames-heading-section ~ .section .facets-container { padding: 0; margin-block-start: 24px; }
+  .dz-frames-heading-section ~ .section .facets__form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
+  .dz-frames-heading-section ~ .section .facets__disclosure { border: 1px solid var(--dz-navy); border-radius: 999px; margin: 0; }
+  .dz-frames-heading-section ~ .section .facets__summary {
+    padding: 8px 16px; margin: 0; list-style: none; cursor: pointer;
+    font-family: var(--font-body-family); font-size: 1.2rem; font-weight: 500; line-height: 1em;
+    color: var(--dz-navy);
+  }
+  .dz-frames-heading-section ~ .section .facets__summary::-webkit-details-marker { display: none; }
+  .dz-frames-heading-section ~ .section .facets__summary .icon-caret { width: 1.4rem; height: 1.4rem; }
+  .dz-frames-heading-section ~ .section .facets__display {
+    margin-block-start: 8px; padding: 16px;
+    border: 1px solid var(--dz-line); border-radius: 12px;
+    background: #FFFFFF; box-shadow: 0 8px 24px rgba(0,0,0,.12);
+  }
+  .dz-frames-heading-section ~ .section .facets__list { gap: 12px; }
+  .dz-frames-heading-section ~ .section .facet-checkbox { font-size: 1.4rem; color: var(--dz-navy); }
+  .dz-frames-heading-section ~ .section .facet-checkbox input:checked + .svg-wrapper > .icon-checkmark { color: #FFFFFF; }
+  .dz-frames-heading-section ~ .section .facet-checkbox input:checked ~ .svg-wrapper .icon-checkmark { color: #FFFFFF; }
+  .dz-frames-heading-section ~ .section .facet-checkbox input:checked + svg { background: var(--dz-rouge); border-color: var(--dz-rouge); }
+  .dz-frames-heading-section ~ .section .active-facets,
+  .dz-frames-heading-section ~ .section .facet-filters,
+  .dz-frames-heading-section ~ .section .product-count { display: none !important; }
+  .dz-frames-heading-section ~ .section .product-grid-container { margin-block-start: 24px; }
+  .dz-frames-heading-section ~ .section .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 24px !important;
+    margin: 0; padding: 0; list-style: none;
+  }
+  .dz-frames-heading-section ~ .section .grid__item { min-width: 0; }
+  .dz-frames-heading-section ~ .section .card__media { background: var(--dz-sand) !important; border-radius: 2px; }
+  .dz-frames-heading-section ~ .section .card__media .media { aspect-ratio: 1/1 !important; }
+  .dz-frames-heading-section ~ .section .card__badge { display: none !important; }
+  .dz-frames-heading-section ~ .section .card__try-now { border: 1px dashed var(--dz-line); border-radius: 20px; font-size: 1.2rem; }
+  .dz-frames-heading-section ~ .section .card__plus-btn { width: 36px; height: 36px; }
+  .dz-frames-heading-section ~ .section .card__content { padding: 12px 4px 16px; }
+  .dz-frames-heading-section ~ .section .card__heading {
+    font-family: var(--font-body-family) !important; font-size: 1.4rem !important;
+    font-weight: 400 !important; line-height: 2.1rem !important;
+    color: var(--dz-navy) !important; text-transform: none !important;
+    margin: 0 !important; white-space: normal !important; overflow: visible !important;
+  }
+  .dz-frames-heading-section ~ .section .card__heading a { white-space: normal !important; overflow: visible !important; }
+  .dz-frames-heading-section ~ .section .caption-with-letter-spacing.light {
+    font-family: var(--font-body-family) !important; font-size: 1.2rem !important;
+    font-weight: 500 !important; letter-spacing: .1em !important;
+    text-transform: uppercase !important; color: var(--dz-muted) !important;
+  }
+  .dz-frames-heading-section ~ .section .price,
+  .dz-frames-heading-section ~ .section .price-item {
+    font-family: var(--font-body-family) !important; font-size: 1.4rem !important;
+    font-weight: 600 !important; color: var(--dz-navy) !important;
+  }
+  .dz-frames-heading-section ~ .section .card__swatch { width: 1.4rem; height: 1.4rem; }
+  .dz-frames-heading-section ~ .section .card__swatch-more { font-size: 1.4rem; color: var(--dz-muted); }
+  .dz-frames-heading-section ~ .section .pagination { justify-content: center; margin-block-start: 32px; }
+  .dz-frames-heading-section ~ .section .pagination__item,
+  .dz-frames-heading-section ~ .section .pagination__item--current {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 169px; min-height: 40px; padding: 0 16px;
+    border-radius: 2px; background: var(--dz-rouge); color: var(--dz-cream);
+    font-family: var(--font-body-family); font-size: 1.4rem; font-weight: 600;
+    letter-spacing: .0857em; text-transform: uppercase; text-decoration: none;
+  }
+  .dz-frames-heading-section ~ .section .pagination__item--current { background: var(--dz-navy); }
+  @media screen and (max-width: 1024px) {
+    .dz-frames-heading { padding-block: 32px 0; }
+    .dz-frames-heading__inner { padding-inline: 24px; }
+    .dz-frames-heading__title { font-size: clamp(2.6rem, 5vw, 3.6rem); line-height: 1.3; }
+    .dz-frames-heading-section ~ .section .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+  }
+{%- endstyle -%}
+
+<section class="dz-frames-heading">
+  <div class="dz-frames-heading__inner">
+    <div class="dz-frames-heading__row">
+      <h2 class="dz-frames-heading__title">{{ collection.title }} {{ 'sections.designer.frames' | t }} ({{ collection.products_count }})</h2>
+      <details class="dz-frames-heading__sort">
+        <summary>
+          <span>{{ 'sections.designer.sort' | t }}: {{ sort_label }}</span>
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6L8 10l4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="dz-frames-heading__menu">
+          {%- for option in collection.sort_options -%}
+            <a class="dz-frames-heading__option{% if option.value == sort_by %} dz-frames-heading__option--active{% endif %}" href="{{ collection.url }}?sort_by={{ option.value | escape }}">
+              <span>{{ option.name | escape }}</span>
+              {%- if option.value == sort_by -%}
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              {%- endif -%}
+            </a>
+          {%- endfor -%}
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Designer frames heading",
+  "tag": "section",
+  "class": "dz-frames-heading-section",
+  "settings": [],
+  "presets": [{ "name": "Designer frames heading" }]
+}
+{% endschema %}

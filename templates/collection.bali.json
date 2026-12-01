@@ -1,0 +1,53 @@
+{
+  "sections": {
+    "hero": {
+      "type": "designer-hero",
+      "settings": {
+        "brand_name": "BALI Eyewear",
+        "city_country": "PARIS · FRANCE",
+        "image_asset": "figma-designer-bali.png",
+        "story": "<p>BALI Eyewear is an independent French brand born in Paris, inspired by the freedom of travel, vibrant colours and the feeling of discovering somewhere new. The name BALI reflects those lasting travel memories and the sense of openness that inspires the brand's creative vision.</p>",
+        "story_full": "<p>Designed in Paris, its collections bring together clean lines, contemporary shapes and a balance between simplicity and character. The brand also places importance on carefully selected materials, durability and a more considered approach to creating eyewear. The result is a design language that feels relaxed yet distinctive.</p>",
+        "quote_label": "Why we chose them",
+        "quote": "<p>We chose BALI Eyewear for its effortless balance of simplicity and individuality. We appreciate designs that feel modern and considered without trying too hard, and BALI captures that spirit beautifully. Its frames bring a subtle sense of adventure to everyday eyewear.</p>",
+        "founded": "—",
+        "from": "Paris, France",
+        "known_for": "Clean lines &amp; colour",
+        "cta_label": "Shop the frames",
+        "cta_link": "",
+        "show_breadcrumb": true,
+        "crumb_parent_label": "Designers",
+        "crumb_parent_link": "/collections"
+      }
+    },
+    "title": { "type": "designer-frames-heading", "settings": {} },
+    "main": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 24,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": true,
+        "enable_filtering": true,
+        "filter_type": "horizontal",
+        "enable_sorting": true
+      }
+    },
+    "more": {
+      "type": "designer-more",
+      "settings": { "heading": "More designers", "all_link_label": "All designers", "all_link": "/collections" },
+      "blocks": {
+        "anne": { "type": "designer", "settings": { "name": "Anne et Valentin", "image_asset": "figma-designer-anne-et-valentin.png", "link": "/collections/ann-valentin" } },
+        "izipizi": { "type": "designer", "settings": { "name": "izipizi", "image_asset": "figma-designer-izipizi-381087.png", "link": "/collections/izipizi" } },
+        "lepetit": { "type": "designer", "settings": { "name": "Le Petit Lunetier", "image_asset": "figma-designer-le-petit-lunetier.png", "link": "/collections/le-petit-lunetier" } },
+        "lesca": { "type": "designer", "settings": { "name": "Lesca", "image_asset": "figma-designer-lesca.png", "link": "/collections/lesca" } }
+      },
+      "block_order": ["anne", "izipizi", "lepetit", "lesca"]
+    }
+  },
+  "order": ["hero", "title", "main", "more"]
+}

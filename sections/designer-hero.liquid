@@ -1,0 +1,209 @@
+{%- liquid
+  assign brand = section.settings.brand_name | default: collection.title
+  assign cta = section.settings.cta_link | default: collection.url
+  if section.settings.image != blank
+    assign hero_w = section.settings.image.width
+    assign hero_h = section.settings.image.height
+    assign hero_src = section.settings.image | image_url: width: 1200
+  elsif section.settings.image_asset != blank
+    assign hero_w = 1124
+    assign hero_h = 900
+    assign hero_src = section.settings.image_asset | asset_url
+  elsif collection.image != blank
+    assign hero_w = collection.image.width
+    assign hero_h = collection.image.height
+    assign hero_src = collection.image | image_url: width: 1200
+  else
+    assign hero_w = 1124
+    assign hero_h = 900
+    assign hero_src = 'figma-designer-anne-et-valentin.png' | asset_url
+  endif
+-%}
+
+{%- style -%}
+  .dz-hero {
+    --dz-navy: #0A1128;
+    --dz-cream: #F8F5F2;
+    --dz-rouge: #A4161A;
+    --dz-sand: #EFEAE4;
+    --dz-muted: #43485C;
+    --dz-line: #DDD8D0;
+    background: var(--dz-cream);
+    color: var(--dz-navy);
+    padding: 0;
+  }
+  .dz-hero__inner { max-width: 1440px; margin-inline: auto; padding-inline: 120px; }
+  .dz-hero__crumb {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    padding-block: 16px; margin: 0;
+    font-family: var(--font-body-family); font-size: 1.4rem; line-height: 2.1rem;
+    color: var(--dz-navy);
+  }
+  .dz-hero__crumb a { color: var(--dz-navy); text-decoration: none; }
+  .dz-hero__crumb a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .dz-hero__crumb .sep { color: var(--dz-muted); opacity: .6; }
+  .dz-hero__crumb .current { color: var(--dz-navy); font-weight: 600; }
+  .dz-hero__grid {
+    display: grid; grid-template-columns: 588px minmax(0, 1fr); gap: 64px;
+    padding-block: 24px 48px; align-items: start;
+  }
+  .dz-hero__media {
+    position: relative; aspect-ratio: 1/1; height: 588px;
+    border-radius: 2px; overflow: hidden; background: var(--dz-sand);
+  }
+  .dz-hero__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .dz-hero__dots {
+    display: flex; justify-content: center; gap: 10px;
+    margin-block-start: 16px;
+    font-family: var(--font-body-family); font-size: 1.2rem; line-height: 1.8rem;
+    color: var(--dz-navy); letter-spacing: .25em;
+  }
+  .dz-hero__body { height: 588px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+  .dz-hero__eyebrow {
+    margin: 0 0 8px;
+    font-family: var(--font-body-family); font-size: 1.2rem; font-weight: 500;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--dz-muted);
+  }
+  .dz-hero__title {
+    margin: 0;
+    font-family: var(--font-heading-family); font-size: 4.8rem; line-height: 1.2;
+    font-weight: 700; color: var(--dz-navy);
+  }
+  .dz-hero__story { margin: 0; font-family: var(--font-body-family); font-size: 1.6rem; line-height: 2.6rem; color: var(--dz-muted); }
+  .dz-hero__story p { margin: 0 0 8px; }
+  .dz-hero__readmore { margin: 0; }
+  .dz-hero__readmore summary {
+    list-style: none; cursor: pointer; display: inline;
+    font-family: var(--font-body-family); font-size: 1.4rem; font-weight: 600;
+    text-decoration: underline; text-underline-offset: 3px; color: var(--dz-navy);
+  }
+  .dz-hero__readmore summary::-webkit-details-marker { display: none; }
+  .dz-hero__readmore .dz-hero__more { margin-block-start: 8px; font-size: 1.6rem; line-height: 2.6rem; color: var(--dz-muted); }
+  .dz-hero__quote {
+    background: var(--dz-sand); border-inline-start: 3px solid var(--dz-rouge);
+    border-radius: 2px; padding: 16px 24px;
+  }
+  .dz-hero__quote::before {
+    content: '“'; display: block; font-family: Georgia, serif; font-size: 4.8rem; line-height: .7;
+    color: var(--dz-rouge); margin-block-end: 6px;
+  }
+  .dz-hero__quote-label {
+    margin: 0 0 8px;
+    font-family: var(--font-body-family); font-size: 1.2rem; font-weight: 500;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--dz-muted);
+  }
+  .dz-hero__quote p {
+    margin: 0; font-family: var(--font-heading-family); font-size: 2rem;
+    line-height: 1.4; font-style: italic; color: var(--dz-navy);
+  }
+  .dz-hero__stats { display: flex; flex-wrap: wrap; gap: 40px; }
+  .dz-hero__stat-label {
+    margin: 0 0 4px;
+    font-family: var(--font-body-family); font-size: 1.2rem; line-height: 1.8rem;
+    color: var(--dz-muted);
+  }
+  .dz-hero__stat-value {
+    margin: 0; font-family: var(--font-body-family); font-size: 1.4rem;
+    line-height: 2.1rem; font-weight: 600; color: var(--dz-navy);
+  }
+  .dz-hero__cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding-inline: 24px;
+    background: var(--dz-rouge); color: var(--dz-cream); text-decoration: none;
+    border-radius: 2px;
+    font-family: var(--font-body-family); font-size: 1.4rem; font-weight: 600;
+    letter-spacing: .0857em; text-transform: uppercase;
+    transition: background .2s ease;
+  }
+  .dz-hero__cta:hover { background: #8A1216; }
+  .dz-hero__cta svg { width: 16px; height: 16px; flex: 0 0 auto; }
+  [dir="rtl"] .dz-hero__cta svg { transform: scaleX(-1); }
+  @media screen and (max-width: 1024px) {
+    .dz-hero__inner { padding-inline: 24px; }
+    .dz-hero__grid { grid-template-columns: 1fr; gap: 24px; padding-block: 16px 32px; }
+    .dz-hero__media { height: auto; }
+    .dz-hero__body { height: auto; gap: 20px; }
+    .dz-hero__title { font-size: clamp(3.4rem, 8vw, 4.8rem); }
+    .dz-hero__stats { gap: 24px; }
+  }
+{%- endstyle -%}
+
+<section class="dz-hero">
+  <div class="dz-hero__inner">
+    {%- if section.settings.show_breadcrumb -%}
+      <nav class="dz-hero__crumb" aria-label="{{ 'sections.designer.breadcrumb_label' | t }}">
+        <a href="{{ routes.root_url }}">{{ 'sections.designer.home' | t }}</a>
+        <span class="sep">/</span>
+        {% if section.settings.crumb_parent_label != blank %}<a href="{{ section.settings.crumb_parent_link | default: '#' }}">{{ section.settings.crumb_parent_label }}</a><span class="sep">/</span>{% endif %}
+        <span class="current">{{ brand }}</span>
+      </nav>
+    {%- endif -%}
+    <div class="dz-hero__grid">
+      <div>
+        <div class="dz-hero__media">
+          <img src="{{ hero_src }}" alt="{{ brand | escape }}" width="{{ hero_w }}" height="{{ hero_h }}" loading="eager" fetchpriority="high">
+        </div>
+        <div class="dz-hero__dots" aria-hidden="true">● &nbsp; ○ &nbsp; ○</div>
+      </div>
+      <div class="dz-hero__body">
+        <div>
+          {%- if section.settings.city_country != blank -%}<p class="dz-hero__eyebrow">{{ section.settings.city_country }}</p>{%- endif -%}
+          <h1 class="dz-hero__title">{{ brand }}</h1>
+        </div>
+        {%- if section.settings.story != blank -%}
+          <div class="dz-hero__story">{{ section.settings.story }}
+            {%- if section.settings.story_full != blank -%}
+              <details class="dz-hero__readmore"><summary>{{ 'sections.designer.read_more' | t }}</summary><div class="dz-hero__more">{{ section.settings.story_full }}</div></details>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+        {%- if section.settings.quote != blank -%}
+          <div class="dz-hero__quote">
+            <p class="dz-hero__quote-label">{{ section.settings.quote_label | default: 'Why we chose them' }}</p>
+            {{ section.settings.quote }}
+          </div>
+        {%- endif -%}
+        <div class="dz-hero__stats">
+          <div><p class="dz-hero__stat-label">{{ 'sections.designer.founded' | t }}</p><p class="dz-hero__stat-value">{{ section.settings.founded | default: '—' }}</p></div>
+          <div><p class="dz-hero__stat-label">{{ 'sections.designer.from' | t }}</p><p class="dz-hero__stat-value">{{ section.settings.from | default: '—' }}</p></div>
+          <div><p class="dz-hero__stat-label">{{ 'sections.designer.known_for' | t }}</p><p class="dz-hero__stat-value">{{ section.settings.known_for | default: '—' }}</p></div>
+        </div>
+        <a class="dz-hero__cta" href="{{ cta }}"><span>{{ section.settings.cta_label | default: 'Shop the frames' }}</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Designer hero",
+  "tag": "section",
+  "class": "dz-hero-section",
+  "settings": [
+    { "type": "header", "content": "Identity" },
+    { "type": "text", "id": "brand_name", "label": "Brand name (falls back to collection title)" },
+    { "type": "text", "id": "city_country", "label": "City · country", "default": "TOULOUSE · FRANCE" },
+    { "type": "header", "content": "Image" },
+    { "type": "image_picker", "id": "image", "label": "Hero image" },
+    { "type": "text", "id": "image_asset", "label": "Theme asset filename (fallback)", "info": "e.g. figma-designer-anne-et-valentin.png" },
+    { "type": "header", "content": "Story" },
+    { "type": "richtext", "id": "story", "label": "Intro story" },
+    { "type": "richtext", "id": "story_full", "label": "Full story (shown under Read more)" },
+    { "type": "header", "content": "Why we chose them" },
+    { "type": "text", "id": "quote_label", "label": "Quote label", "default": "Why we chose them" },
+    { "type": "richtext", "id": "quote", "label": "Quote" },
+    { "type": "header", "content": "Facts" },
+    { "type": "text", "id": "founded", "label": "Founded" },
+    { "type": "text", "id": "from", "label": "From" },
+    { "type": "text", "id": "known_for", "label": "Known for" },
+    { "type": "header", "content": "Call to action" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Shop the frames" },
+    { "type": "url", "id": "cta_link", "label": "Button link (falls back to this collection)" },
+    { "type": "header", "content": "Breadcrumb" },
+    { "type": "checkbox", "id": "show_breadcrumb", "label": "Show breadcrumb", "default": true },
+    { "type": "text", "id": "crumb_parent_label", "label": "Parent label", "default": "Designers" },
+    { "type": "url", "id": "crumb_parent_link", "label": "Parent link" }
+  ],
+  "presets": [{ "name": "Designer hero" }]
+}
+{% endschema %}

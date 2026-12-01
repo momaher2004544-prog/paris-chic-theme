@@ -605,6 +605,17 @@
       "chic_placeholder": "أدخل بريدك الإلكتروني",
       "chic_success": "شكرًا لانضمامك!"
     },
+    "designer": {
+      "breadcrumb_label": "مسار التنقل",
+      "home": "الرئيسية",
+      "read_more": "اقرأ المزيد",
+      "founded": "تأسست",
+      "from": "من",
+      "known_for": "معروفة بـ",
+      "frames": "إطار",
+      "sort": "ترتيب",
+      "sort_featured": "المميزة"
+    },
     "brands": {
       "title": "العلامات التجارية المتاحة لدينا",
       "button": "تسوق الآن"

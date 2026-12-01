@@ -1,0 +1,53 @@
+{
+  "sections": {
+    "hero": {
+      "type": "designer-hero",
+      "settings": {
+        "brand_name": "Lesca",
+        "city_country": "PARIS · FRANCE",
+        "image_asset": "figma-designer-lesca.png",
+        "story": "<p>Since 1964, Lesca Lunetier has drawn on the traditions of European eyewear craftsmanship, with a particular connection to France and Germany. Its story is rooted in the bold design movements of the 1950s and 1960s, when eyewear began to take on a more expressive role in fashion, architecture and everyday style.</p>",
+        "story_full": "<p>Known for sculptural acetate, generous proportions and distinctive shapes, Lesca works with skilled artisans in smaller workshops and factories rather than relying on mass-production methods. Today, the next generation continues this story, bringing historic designs into conversation with new ideas.</p>",
+        "quote_label": "Why we chose them",
+        "quote": "<p>We chose Lesca for its strong sense of identity and its appreciation for design that stands the test of time. We love the way Lesca brings together heritage, material and bold proportions to create eyewear with real presence.</p>",
+        "founded": "1964",
+        "from": "Paris, France",
+        "known_for": "Sculptural acetate",
+        "cta_label": "Shop the frames",
+        "cta_link": "",
+        "show_breadcrumb": true,
+        "crumb_parent_label": "Designers",
+        "crumb_parent_link": "/collections"
+      }
+    },
+    "title": { "type": "designer-frames-heading", "settings": {} },
+    "main": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 24,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": true,
+        "enable_filtering": true,
+        "filter_type": "horizontal",
+        "enable_sorting": true
+      }
+    },
+    "more": {
+      "type": "designer-more",
+      "settings": { "heading": "More designers", "all_link_label": "All designers", "all_link": "/collections" },
+      "blocks": {
+        "anne": { "type": "designer", "settings": { "name": "Anne et Valentin", "image_asset": "figma-designer-anne-et-valentin.png", "link": "/collections/ann-valentin" } },
+        "bali": { "type": "designer", "settings": { "name": "Bali Eyewear", "image_asset": "figma-designer-bali.png", "link": "/collections/bali" } },
+        "izipizi": { "type": "designer", "settings": { "name": "izipizi", "image_asset": "figma-designer-izipizi-381087.png", "link": "/collections/izipizi" } },
+        "lepetit": { "type": "designer", "settings": { "name": "Le Petit Lunetier", "image_asset": "figma-designer-le-petit-lunetier.png", "link": "/collections/le-petit-lunetier" } }
+      },
+      "block_order": ["anne", "bali", "izipizi", "lepetit"]
+    }
+  },
+  "order": ["hero", "title", "main", "more"]
+}
