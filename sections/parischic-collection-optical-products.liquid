@@ -167,6 +167,53 @@
     cursor: pointer;
   }
   .pc-col-sort svg { width: 16px; height: 16px; }
+  .pc-col-sort { position: relative; }
+  .pc-col-sort__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid #0A1128;
+    border-radius: 999px;
+    background: transparent;
+    color: #0A1128;
+    font-family: var(--font-body-family);
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .pc-col-sort__button svg { width: 16px; height: 16px; transition: transform 0.2s ease; }
+  .pc-col-sort[open] .pc-col-sort__button svg { transform: rotate(180deg); }
+  .pc-col-sort__menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 20;
+    min-width: 240px;
+    padding: 8px;
+    border: 1px solid #DDD8D0;
+    border-radius: 12px;
+    background: #FFFFFF;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+  .pc-col-sort__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: 8px;
+    color: #0A1128;
+    font-family: var(--font-body-family);
+    font-size: 1.4rem;
+    line-height: 1.5;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .pc-col-sort__option:hover { background: #F8F5F2; }
+  .pc-col-sort__option--active { background: #F8F5F2; font-weight: 600; }
+  .pc-col-sort__option svg { width: 16px; height: 16px; }
+  .pc-col-sort select { display: none; }
 
   .pc-col-grid {
     display: grid;
@@ -289,11 +336,14 @@
       cursor: pointer;
     }
     .pc-col-mobile-bar__sort { position: relative; }
-    .pc-col-mobile-bar__sort select {
+    .pc-col-mobile-bar__sort > summary { list-style: none; }
+    .pc-col-mobile-bar__sort > summary::-webkit-details-marker { display: none; }
+    .pc-col-mobile-bar__sort .pc-mobile-sort__menu {
       position: absolute;
-      inset: 0;
-      opacity: 0;
-      cursor: pointer;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      z-index: 30;
     }
     .pc-col-toolbar { display: none; }
     .pc-col-sidebar .mobile-facets__open-wrapper { display: none !important; }
@@ -367,19 +417,22 @@
           {%- assign active_count = active_count | plus: 1 -%}
         {%- endfor -%}
       {%- endfor -%}
-      {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
       <div class="pc-col-mobile-bar">
         <button type="button" class="pc-col-mobile-bar__filter" data-pc-open-filters>
           Filter{%- if active_count > 0 -%} ({{ active_count }}){%- endif -%}
         </button>
-        <form class="pc-col-mobile-bar__sort" method="get">
-          Sort
-          <select name="sort_by" aria-label="Sort by" onchange="this.form.submit()">
-            {%- for option in collection.sort_options -%}
-              <option value="{{ option.value | escape }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name | escape }}</option>
-            {%- endfor -%}
-          </select>
-        </form>
+        <details class="pc-col-mobile-bar__sort">
+          <summary>Sort</summary>
+          <div class="pc-col-sort__menu pc-mobile-sort__menu">
+            <a class="pc-col-sort__option pc-col-sort__option--active" href="{{ collection.url }}?sort_by={{ collection.default_sort_by | escape }}" data-sort="{{ collection.default_sort_by | escape }}">
+              <span>Featured</span>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="pc-col-sort__option" href="{{ collection.url }}?sort_by=price-ascending" data-sort="price-ascending"><span>Price: Low to High</span></a>
+            <a class="pc-col-sort__option" href="{{ collection.url }}?sort_by=price-descending" data-sort="price-descending"><span>Price: High to Low</span></a>
+            <a class="pc-col-sort__option" href="{{ collection.url }}?sort_by=created-descending" data-sort="created-descending"><span>Newest</span></a>
+          </div>
+        </details>
       </div>
       <div class="pc-col-toolbar">
         <span
@@ -402,18 +455,21 @@
           <a class="pc-col-toolbar__clear" href="{{ collection.url }}">Clear all</a>
         {%- endif -%}
         <span class="pc-col-toolbar__spacer"></span>
-        <facet-filters-form>
-          <form id="PcSortForm" class="pc-col-sort">
-            <select name="sort_by" aria-label="Sort by" onchange="this.form.submit()">
-              {%- for option in collection.sort_options -%}
-                <option value="{{ option.value | escape }}" {% if option.value == sort_by %}selected{% endif %}>
-                  Sort: {{ option.name | escape }}
-                </option>
-              {%- endfor -%}
-            </select>
+        <details class="pc-col-sort" id="PcSortForm">
+          <summary class="pc-col-sort__button">
+            <span class="pc-col-sort__label">Sort: Featured</span>
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6L8 10l4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </form>
-        </facet-filters-form>
+          </summary>
+          <div class="pc-col-sort__menu">
+            <a class="pc-col-sort__option pc-col-sort__option--active" href="{{ collection.url }}?sort_by={{ collection.default_sort_by | escape }}" data-sort="{{ collection.default_sort_by | escape }}">
+              <span>Featured</span>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="pc-col-sort__option" href="{{ collection.url }}?sort_by=price-ascending" data-sort="price-ascending"><span>Price: Low to High</span></a>
+            <a class="pc-col-sort__option" href="{{ collection.url }}?sort_by=price-descending" data-sort="price-descending"><span>Price: High to Low</span></a>
+            <a class="pc-col-sort__option" href="{{ collection.url }}?sort_by=created-descending" data-sort="created-descending"><span>Newest</span></a>
+          </div>
+        </details>
       </div>
 
       {%- assign available_products = collection.products | where: 'available' -%}
@@ -498,7 +554,31 @@
       });
       syncDesktopCount();
     }
+    function syncSort() {
+      var params = new URLSearchParams(window.location.search);
+      var value = params.get('sort_by') || '';
+      document.querySelectorAll('.pc-col-sort, .pc-col-mobile-bar__sort').forEach(function (sort) {
+        var options = [...sort.querySelectorAll('.pc-col-sort__option')];
+        if (!options.length) return;
+        var active = options.find(function (o) { return o.getAttribute('data-sort') === value; }) || options[0];
+        options.forEach(function (o) { o.classList.toggle('pc-col-sort__option--active', o === active); });
+        var label = sort.querySelector('.pc-col-sort__label');
+        if (label) {
+          var name = active ? active.querySelector('span').textContent : 'Featured';
+          label.textContent = name === 'Featured' ? 'Sort: Featured' : name;
+        }
+        options.forEach(function (o) {
+          o.addEventListener('click', function (e) {
+            var url = new URL(window.location.href);
+            url.searchParams.set('sort_by', o.getAttribute('data-sort'));
+            e.preventDefault();
+            window.location.href = url.toString();
+          });
+        });
+      });
+    }
     syncLabels();
+    syncSort();
     new MutationObserver(function () { syncLabels(); }).observe(document.body, {
       childList: true,
       subtree: true,
