@@ -49,7 +49,10 @@
   cart-drawer .cart-drawer__item-count{font-size:1.4rem;color:#111}
   cart-drawer .drawer__close{color:#111}
   cart-drawer .cart-drawer__message{background:#F5F5F5;padding:10px 12px;font-size:1.4rem;color:#333}
-  cart-drawer .cart-item{border-block-end:1px solid #DDD8D0!important;padding-block:16px}
+  cart-drawer .cart-item{display:flex!important;flex-wrap:wrap;gap:8px 16px;align-items:flex-start;border-block-end:1px solid #DDD8D0!important;padding-block:16px}
+  cart-drawer .cart-item__details{flex:1 1 calc(100% - 104px);width:auto;min-width:0}
+  cart-drawer .cart-item__totals{flex:0 0 auto;margin-inline-start:auto}
+  cart-drawer .cart-item__quantity{flex:1 1 100%;padding-block-start:8px}
   cart-drawer .drawer__footer{border-block-start:1px solid #DDD8D0!important}
   cart-drawer .quantity{border-color:#DDD8D0!important;border-radius:2px!important}
   cart-drawer .cart-item__media{width:88px;flex-basis:88px;height:88px;background:#EFEAE4;border-radius:2px}
@@ -66,7 +69,7 @@
   cart-drawer .cart-drawer__shipping-item{font-size:1.2rem;color:#43485C;text-transform:none;letter-spacing:0}
   cart-drawer .cart__checkout-button{width:100%;min-height:48px;background:#A4161A!important;color:#F8F5F2!important;border-radius:2px;font-size:1.4rem;font-weight:600;letter-spacing:.0857em;text-transform:uppercase}
   cart-drawer .cart-drawer__view-cart{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border:1px solid #0A1128;border-radius:2px;color:#0A1128;text-decoration:none;font-size:1.4rem;font-weight:600;letter-spacing:.0857em;text-transform:uppercase;margin-block-start:12px}
-  cart-drawer .cart-drawer__recommendations{border-top-color:#DDD8D0;margin-top:0}
+  cart-drawer .cart-drawer__recommendations{border-block-start:1px solid #DDD8D0!important;margin-block-start:0!important;padding-block:16px}
   cart-drawer .cart-drawer__recommendations-title{font-family:var(--font-heading-family);font-size:2rem;font-weight:600;color:#111}
   cart-drawer .cart-drawer__rec-arrow{border-color:#DDD8D0;color:#0A1128;background:#fff}
   cart-drawer .cart-drawer__rec-product{flex-basis:9.6rem}
@@ -770,7 +773,9 @@
             var price = product.variants && product.variants.length > 0
               ? product.variants[0].price
               : 0;
-            priceEl.textContent = 'AED ' + parseFloat(price).toFixed(2);
+            var priceNum = parseFloat(price);
+            if (priceNum > 1000) priceNum = priceNum / 100;
+            priceEl.textContent = 'AED ' + priceNum.toLocaleString('en-AE', {minimumFractionDigits: 2, maximumFractionDigits: 2});
             card.appendChild(priceEl);
 
             var btn = document.createElement('button');
