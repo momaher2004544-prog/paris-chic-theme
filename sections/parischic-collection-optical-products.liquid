@@ -586,6 +586,7 @@
     cursor: pointer;
   }
   .pc-mock-filters[hidden] { display: none !important; }
+  #product-grid > li[hidden] { display: none !important; }
   .pc-mock-filters__panel { background: #FBF7F2; }
   .pc-mock-filters__header { background: #FBF7F2; align-items: flex-start; }
   .pc-mock-filters__count { display: block; margin-top: 4px; font-size: 1.2rem; font-weight: 400; color: #43485C; }
@@ -695,12 +696,14 @@
           <ul class="pc-col-grid" id="product-grid" data-id="{{ section.id }}" role="list">
             {%- for product in available_products -%}
               <li>
-                {% render 'pc-collection-card', product: product %}
+                {%- capture card_attrs -%}data-vendor="{{ product.vendor | escape }}" data-price="{{ product.price }}"{%- endcapture -%}
+                {% render 'pc-collection-card', product: product, card_attributes: card_attrs %}
               </li>
             {%- endfor -%}
             {%- for product in unavailable_products -%}
               <li>
-                {% render 'pc-collection-card', product: product %}
+                {%- capture card_attrs -%}data-vendor="{{ product.vendor | escape }}" data-price="{{ product.price }}"{%- endcapture -%}
+                {% render 'pc-collection-card', product: product, card_attributes: card_attrs %}
               </li>
             {%- endfor -%}
           </ul>
@@ -831,9 +834,38 @@
       if (chip) chip.classList.toggle('pc-mock-filters__chip--active');
       if (event.target.closest('.pc-mock-filters__clear')) {
         panel.querySelectorAll('.pc-mock-filters__chip--active').forEach(function (el) { el.classList.remove('pc-mock-filters__chip--active'); });
+        panel.querySelectorAll('.pc-mock-filters__field input').forEach(function (input) { input.value = ''; });
       }
-      if (event.target.closest('.pc-mock-filters__apply')) panel.hidden = true;
+      if (event.target.closest('.pc-mock-filters__apply')) {
+        applyFilters();
+        panel.hidden = true;
+      }
     });
+
+    function applyFilters() {
+      var cards = Array.prototype.slice.call(document.querySelectorAll('#product-grid > li'));
+      var designers = Array.prototype.slice.call(panel.querySelectorAll('.pc-mock-filters__group'))
+        .filter(function (group) { return group.querySelector('summary').textContent.indexOf('Designer') !== -1; })
+        .reduce(function (acc, group) {
+          return acc.concat(Array.prototype.slice.call(group.querySelectorAll('.pc-mock-filters__chip--active'))
+            .map(function (chip) { return chip.textContent.trim().toLowerCase(); }));
+        }, []);
+      var min = Number(panel.querySelectorAll('.pc-mock-filters__field input')[0].value) * 100;
+      var max = Number(panel.querySelectorAll('.pc-mock-filters__field input')[1].value) * 100;
+      var shown = 0;
+      cards.forEach(function (li) {
+        var card = li.querySelector('.pc-card');
+        var vendor = (card && card.dataset.vendor ? card.dataset.vendor : '').toLowerCase();
+        var price = Number(card && card.dataset.price ? card.dataset.price : 0);
+        var vendorOk = !designers.length || designers.some(function (name) { return vendor.indexOf(name) !== -1 || name.indexOf(vendor) !== -1; });
+        var minOk = !min || price >= min;
+        var maxOk = !max || price <= max;
+        li.hidden = !(vendorOk && minOk && maxOk);
+        if (!li.hidden) shown++;
+      });
+      var apply = panel.querySelector('.pc-mock-filters__apply');
+      if (apply) apply.textContent = 'SHOW ' + shown + ' FRAMES';
+    }
   })();
 </script>
 
