@@ -193,3 +193,9 @@ Format:
 - DID: Downloaded the 5 row images straight from the Figma "Designers – Desktop – UI polish" frame (imageRefs, with the specified crops for izipizi + Le Petit Lunetier) and replaced the placeholder assetsNEW copies. Removed the unused designers-* assets.
 - FILES: sections/pc-designers-list.liquid, assets/figma-designers-{anne,bali,izipizi-761d21,lepetit-2e9f17,lesca}.png (new)
 - VERIFIED: /collections returns 200, 0 Liquid errors; all 5 Figma image URLs load with 200.
+
+### 2026-12-02 00:30 — Cart page (Figma 06)
+- DID: Built sections/pc-cart.liquid and wired templates/cart.json. Figma layout: My Cart + Clear all, item rows (photo/vendor/name/variant/price/qty/remove), sand Order summary (subtotal/delivery/total/promo/checkout/trust lines), You may also like 4-card grid, empty state. EN/AR keys added under sections.pc_cart.
+- FILES: sections/pc-cart.liquid (new), templates/cart.json, locales/en.default.json, locales/ar.json
+- VERIFIED: /cart and /ar/cart return 200, 0 Liquid errors; empty state renders. Attempted live add-to-cart to test item rows but store returned 422 for the test variant (catalog availability), so item row rendering not visually verified.
+- NOTES: Quantity auto-submits via vanilla JS; checkout points to /checkout; Clear all uses routes.cart_clear_url.

@@ -1,0 +1,130 @@
+{% comment %}Figma 06 · Cart page{% endcomment %}
+{%- liquid
+  assign related_collection = collections['new-arrivals'] | default: collections.all
+-%}
+<style>
+  .pc-cart{background:#FFFFFF;color:#0A1128;font-family:var(--font-body-family);min-height:60vh}
+  .pc-cart__wrap{max-width:1440px;margin-inline:auto;padding:0 clamp(16px,8.3vw,120px)}
+  .pc-cart__title-row{display:flex;align-items:center;justify-content:space-between;padding-block:24px 32px}
+  .pc-cart__title{margin:0;font-family:var(--font-heading-family);font-size:3.2rem;line-height:1.2;font-weight:700}
+  .pc-cart__clear{font-size:1.4rem;font-weight:600;color:#0A1128;text-decoration:underline;text-underline-offset:3px}
+  .pc-cart__layout{display:grid;grid-template-columns:744px minmax(0,400px);justify-content:space-between;gap:56px;align-items:start;padding-block:0 64px}
+  .pc-cart__item{display:flex;gap:16px;padding-block:16px;border-block-end:1px solid #DDD8D0}
+  .pc-cart__media{position:relative;flex:0 0 120px;width:120px;height:120px;background:#EFEAE4;border-radius:2px;overflow:hidden}
+  .pc-cart__media img{width:100%;height:100%;object-fit:cover;display:block}
+  .pc-cart__wish{position:absolute;inset-block-start:5px;inset-inline-start:9px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+  .pc-cart__info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px}
+  .pc-cart__vendor{font-size:1.2rem;line-height:1.8rem;color:#43485C;text-transform:uppercase;letter-spacing:.1em}
+  .pc-cart__name{margin:0;font-size:1.4rem;line-height:2.1rem;font-weight:600;color:#0A1128;text-decoration:none}
+  .pc-cart__variant{font-size:1.2rem;line-height:1.8rem;color:#43485C}
+  .pc-cart__price{font-size:1.4rem;line-height:2.1rem;font-weight:600}
+  .pc-cart__actions{display:flex;align-items:center;gap:16px;margin-block-start:4px}
+  .pc-cart__qty{width:64px;height:32px;padding:0 8px;border:1px solid #DDD8D0;border-radius:2px;background:#fff;font-family:inherit;font-size:1.4rem}
+  .pc-cart__remove{font-size:1.2rem;color:#43485C;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer}
+  .pc-cart__continue{display:inline-block;margin-block-start:24px;font-size:1.4rem;font-weight:600;color:#0A1128;text-decoration:underline;text-underline-offset:3px}
+  .pc-cart__summary{background:#EFEAE4;border-radius:8px;padding:24px 28px}
+  .pc-cart__summary h2{margin:0 0 24px;font-family:var(--font-heading-family);font-size:2.8rem;line-height:1.4;font-weight:600}
+  .pc-cart__row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-block-end:16px;font-size:1.6rem;line-height:2.6rem;color:#43485C}
+  .pc-cart__row strong{color:#0A1128;font-weight:600}
+  .pc-cart__total{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-block:24px;font-family:var(--font-heading-family);font-size:2.8rem;font-weight:600}
+  .pc-cart__promo{display:flex;gap:8px;margin-block-end:24px}
+  .pc-cart__promo input{flex:1 1 auto;height:42px;padding-inline:16px;border:1px solid #DDD8D0;border-radius:4px;background:#fff;font-family:inherit;font-size:1.6rem}
+  .pc-cart__promo button{padding-inline:16px;height:42px;border:1px solid #0A1128;border-radius:2px;background:transparent;font-family:inherit;font-size:1.4rem;font-weight:600;text-transform:uppercase;cursor:pointer}
+  .pc-cart__checkout{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;background:#A4161A;color:#F8F5F2;border-radius:2px;font-size:1.4rem;font-weight:600;letter-spacing:.0857em;text-transform:uppercase;text-decoration:none}
+  .pc-cart__meta{margin-block-start:24px;display:flex;flex-direction:column;gap:8px;font-size:1.2rem;line-height:1.8rem;color:#43485C}
+  .pc-cart__related{padding-block:0 80px}
+  .pc-cart__related h2{margin:0 0 24px;font-family:var(--font-heading-family);font-size:2.8rem;line-height:1.4;font-weight:600}
+  .pc-cart__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+  .pc-cart__empty{padding-block:80px;text-align:center}
+  .pc-cart__empty h2{margin:0 0 8px;font-family:var(--font-heading-family);font-size:2.8rem}
+  .pc-cart__empty p{margin:0 0 24px;color:#43485C}
+  .pc-cart__empty a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding-inline:24px;background:#A4161A;color:#F8F5F2;text-decoration:none;border-radius:2px;font-size:1.4rem;font-weight:600;text-transform:uppercase}
+  @media screen and (max-width:749px){
+    .pc-cart__layout{grid-template-columns:1fr;gap:32px}
+    .pc-cart__title{font-size:2.8rem}
+    .pc-cart__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .pc-cart__media{flex-basis:96px;width:96px;height:96px}
+  }
+</style>
+<div class="pc-cart">
+  <div class="pc-cart__wrap">
+    <div class="pc-cart__title-row">
+      <h1 class="pc-cart__title">{{ 'sections.pc_cart.title' | t }}</h1>
+      {%- if cart.item_count > 0 -%}<a class="pc-cart__clear" href="{{ routes.cart_clear_url }}">{{ 'sections.pc_cart.clear_all' | t }}</a>{%- endif -%}
+    </div>
+
+    {%- if cart.item_count == 0 -%}
+      <div class="pc-cart__empty">
+        <h2>{{ 'sections.pc_cart.empty_title' | t }}</h2>
+        <p>{{ 'sections.pc_cart.empty_text' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}">{{ 'sections.pc_cart.explore' | t }}</a>
+      </div>
+    {%- else -%}
+      <div class="pc-cart__layout">
+        <div class="pc-cart__items">
+          {%- for item in cart.items -%}
+            <div class="pc-cart__item">
+              <div class="pc-cart__media">
+                <a href="{{ item.url }}"><img src="{{ item.image | image_url: width: 240 }}" width="240" height="240" loading="lazy" alt="{{ item.image.alt | default: item.title | escape }}"></a>
+                <span class="pc-cart__wish" aria-hidden="true">♡</span>
+              </div>
+              <div class="pc-cart__info">
+                <span class="pc-cart__vendor">{{ item.vendor | escape }}</span>
+                <a class="pc-cart__name" href="{{ item.url }}">{{ item.title | escape }}</a>
+                <span class="pc-cart__variant">{{ item.variant.title | escape }}</span>
+                <span class="pc-cart__price">{{ item.final_line_price | money }}</span>
+                <div class="pc-cart__actions">
+                  <form action="{{ routes.cart_url }}" method="post">
+                    <input type="hidden" name="form_type" value="update">
+                    <input type="hidden" name="utf8" value="✓">
+                    <input class="pc-cart__qty" type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="{{ 'products.product.quantity.label' | t }}">
+                    <button type="submit" class="pc-cart__remove" hidden>{{ 'sections.pc_cart.update' | t }}</button>
+                  </form>
+                  <a class="pc-cart__remove" href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0">{{ 'sections.pc_cart.remove' | t }}</a>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+          <a class="pc-cart__continue" href="{{ routes.all_products_collection_url }}">← {{ 'sections.pc_cart.continue' | t }}</a>
+        </div>
+
+        <aside class="pc-cart__summary">
+          <h2>{{ 'sections.pc_cart.order_summary' | t }}</h2>
+          <div class="pc-cart__row"><span>{{ 'sections.pc_cart.subtotal' | t }}</span><strong>{{ cart.total_price | money }}</strong></div>
+          <div class="pc-cart__row"><span>{{ 'sections.pc_cart.delivery' | t }}</span><strong>{{ 'sections.pc_cart.free' | t }}</strong></div>
+          <div class="pc-cart__total"><span>{{ 'sections.pc_cart.total' | t }}</span><span>{{ cart.total_price | money }}</span></div>
+          <form class="pc-cart__promo" method="post" action="{{ routes.cart_url }}">
+            <input type="hidden" name="form_type" value="discount">
+            <input type="hidden" name="utf8" value="✓">
+            <input type="text" name="discount" placeholder="{{ 'sections.pc_cart.promo' | t }}" aria-label="{{ 'sections.pc_cart.promo' | t }}">
+            <button type="submit">{{ 'sections.pc_cart.apply' | t }}</button>
+          </form>
+          <a class="pc-cart__checkout" href="/checkout">{{ 'sections.pc_cart.checkout' | t }}</a>
+          <div class="pc-cart__meta">
+            <span>{{ 'sections.pc_cart.payments' | t }}</span>
+            <span>✓ {{ 'sections.pc_cart.trust_delivery' | t }}</span>
+            <span>✓ {{ 'sections.pc_cart.trust_returns' | t }}</span>
+            <span>✓ {{ 'sections.pc_cart.trust_help' | t }}</span>
+          </div>
+        </aside>
+      </div>
+
+      {%- if related_collection.products.size > 0 -%}
+        <div class="pc-cart__related">
+          <h2>{{ 'sections.pc_cart.related' | t }}</h2>
+          <div class="pc-cart__grid">
+            {%- for product in related_collection.products limit: 4 -%}
+              {% render 'pc-collection-card', product: product %}
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.pc-cart__qty').forEach(function(input){
+    input.addEventListener('change',function(){ input.form.requestSubmit(); });
+  });
+</script>
