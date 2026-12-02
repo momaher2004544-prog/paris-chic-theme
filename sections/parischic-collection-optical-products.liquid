@@ -827,13 +827,13 @@
         if (panel.parentNode !== document.body) document.body.appendChild(panel);
         panel.hidden = false;
         document.body.style.overflow = 'hidden';
-        document.body.classList.add('pc-filter-open');
+        document.querySelectorAll('header, main, footer').forEach(function (el) { el.style.visibility = 'hidden'; });
         return;
       }
       if (event.target.closest('[data-pc-close-filters]')) {
         panel.hidden = true;
         document.body.style.overflow = '';
-        document.body.classList.remove('pc-filter-open');
+        document.querySelectorAll('header, main, footer').forEach(function (el) { el.style.visibility = ''; });
         return;
       }
       var chip = event.target.closest('.pc-mock-filters__chip, .pc-mock-filters__shape');
@@ -846,7 +846,7 @@
         applyFilters();
         panel.hidden = true;
         document.body.style.overflow = '';
-        document.body.classList.remove('pc-filter-open');
+        document.querySelectorAll('header, main, footer').forEach(function (el) { el.style.visibility = ''; });
       }
     });
 
