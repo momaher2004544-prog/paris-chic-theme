@@ -158,3 +158,21 @@ Format:
 - VERIFIED: EN product page 200, 0 Liquid errors; loop script present in HTML.
 
 
+
+### 2026-12-01 22:30 — Phase 4 collection rebuild + localization
+- DID: Rebuilt default collection page to Figma Phase 4 (optical head + products): EN/AR locale keys for all visible strings, real Shopify facets drawer on mobile (fake filter drawer removed), dynamic sort options with "New Collection" = newest first, Figma product cards (beige media, Try it now pill, heart, quick-add) via new snippet . Designer section defaults localized too.
+- FILES: sections/parischic-collection-optical-head.liquid, sections/parischic-collection-optical-products.liquid, snippets/pc-collection-card.liquid (new), sections/designer-hero.liquid, sections/designer-more.liquid, locales/en.default.json, locales/ar.json, templates/collection.json
+- VERIFIED: Preview http://127.0.0.1:9293 — /collections/ann-valentin renders 0 Liquid errors, breadcrumb/title/subtitle/count/sort/cards render at 1440; screenshot saved. JSON locales valid.  shows only pre-existing errors (missing Dawn assets/schema keys), none in changed files.
+- NOTES: Brand designer templates (collection.ann-valentin.json etc.) exist but need template suffix assigned in Shopify Admin to render the designer hero; /collections/optical is 404 (collection handle absent). Store has only Availability/Price/Eyewear-frame-design filter tags, so Figma Designer/Shape/Colour chips cannot render without catalog tags. Theme check on whole theme times out locally; scoped check used.
+
+### 2026-12-01 22:45 — Designer page (Figma 04) wired to brand collection
+- DID: Added sections/pc-brand-page.liquid rendering the Figma designer page (hero image/story/quote/facts/Shop the frames, frames grid + sort/chips/load more, More designers cards) directly at /collections/ann-valentin without needing Admin template suffix. Collection sections guarded off for that handle. Locales extended with Shape/Colour/Price.
+- FILES: sections/pc-brand-page.liquid (new), templates/collection.json, sections/parischic-collection-optical-{head,products}.liquid, locales/en.default.json, locales/ar.json
+- VERIFIED: Preview /collections/ann-valentin returns 0 Liquid errors; hero copy, facts, frames, 4 designer cards and all localized labels present in HTML.
+- NOTES: Screen capture of this last pass returned a black frame (display asleep) — HTML verification used instead; user can check in Brave at http://127.0.0.1:9293/collections/ann-valentin.
+
+### 2026-12-01 23:00 — Designer page fixes
+- DID: Fixed hero layout (duplicate grid class collapsed the two hero columns), replaced fragile comma-split designer card data with explicit case mapping (correct alt text + asset URLs), verified all 5 images return 200.
+- FILES: sections/pc-brand-page.liquid, locales/en.default.json, locales/ar.json
+- VERIFIED: /collections/ann-valentin HTML has 0 Liquid errors; hero two-column layout, 1980/Toulouse facts, 4 designer cards with correct alt text and valid image URLs.
+- NOTES: Leftover harmless symlink in Brave app bundle could not be removed (permission denied); remove manually if desired.

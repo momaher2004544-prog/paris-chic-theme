@@ -64,19 +64,21 @@
   }
 {%- endstyle -%}
 
+{% unless collection.handle == 'ann-valentin' %}
 <div class="pc-collection-head">
-  <nav class="pc-collection-head__breadcrumb" aria-label="Breadcrumb">
-    <a href="{{ routes.root_url }}">Home</a>
+  <nav class="pc-collection-head__breadcrumb" aria-label="{{ 'sections.parischic_collection.breadcrumb' | t }}">
+    <a href="{{ routes.root_url }}">{{ 'sections.designer.home' | t }}</a>
     <span aria-hidden="true">/</span>
-    <span aria-current="page">{{ section.settings.heading | escape }}</span>
+    <span aria-current="page">{%- if section.settings.heading != blank -%}{{ section.settings.heading }}{%- else -%}{{ collection.title | escape }}{%- endif -%}</span>
   </nav>
   <div class="pc-collection-head__title">
-    <h1>{{ section.settings.heading | escape }}</h1>
+    <h1>{%- if section.settings.heading != blank -%}{{ section.settings.heading }}{%- else -%}{{ collection.title | escape }}{%- endif -%}</h1>
     <p class="pc-collection-head__intro">
-      {{ section.settings.intro | escape }} {{ collection.products_count }} frames from {{ section.settings.designers }} designers.
+      {{ section.settings.intro | escape }} {{ 'sections.parischic_collection.subtitle' | t: count: collection.products_count, designers: section.settings.designers }}
     </p>
   </div>
 </div>
+{% endunless %}
 
 {% schema %}
 {

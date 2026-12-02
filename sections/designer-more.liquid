@@ -40,9 +40,9 @@
 <section class="dz-more">
   <div class="dz-more__inner">
     <div class="dz-more__head">
-      <h2 class="dz-more__title">{{ section.settings.heading | default: 'More designers' }}</h2>
+      <h2 class="dz-more__title">{%- if section.settings.heading != blank -%}{{ section.settings.heading }}{%- else -%}{{ 'sections.designer.more_designers' | t }}{%- endif -%}</h2>
       {% if section.settings.all_link != blank %}
-        <a class="dz-more__all" href="{{ section.settings.all_link }}">{{ section.settings.all_link_label | default: 'All designers' }} <span aria-hidden="true">→</span></a>
+        <a class="dz-more__all" href="{{ section.settings.all_link }}">{%- if section.settings.all_link_label != blank -%}{{ section.settings.all_link_label }}{%- else -%}{{ 'sections.designer.all_designers' | t }}{%- endif -%} <span aria-hidden="true">→</span></a>
       {% endif %}
     </div>
     <div class="dz-more__grid">

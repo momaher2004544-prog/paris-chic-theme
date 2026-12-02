@@ -1,0 +1,137 @@
+{% comment %}Phase 4 designer page — rendered on brand collections without admin template suffix{% endcomment %}
+{%- if collection.handle == 'ann-valentin' -%}
+  {%- liquid
+    assign brand = 'Anne et Valentin'
+    assign hero_src = 'figma-designer-anne-et-valentin.png' | asset_url
+    assign sort_by = collection.sort_by | default: collection.default_sort_by
+  -%}
+  <style>
+    .pc-brand{background:#F8F5F2;color:#0A1128;font-family:var(--font-body-family)}
+    .pc-brand__wrap{max-width:1440px;margin-inline:auto;padding-inline:clamp(16px,8.3vw,120px)}
+    .pc-brand__crumb{display:flex;flex-wrap:wrap;gap:6px;padding-block:16px;margin:0;font-size:1.4rem;line-height:2.1rem;color:#0A1128}
+    .pc-brand__crumb a{color:#0A1128;text-decoration:none}
+    .pc-brand__crumb .sep{color:#43485C;opacity:.6}
+    .pc-brand__hero-grid{display:grid;grid-template-columns:588px minmax(0,1fr);gap:64px;padding-block:24px 48px;align-items:start}
+    .pc-brand__media{aspect-ratio:1/1;height:588px;border-radius:2px;overflow:hidden;background:#EFEAE4}
+    .pc-brand__media img{width:100%;height:100%;object-fit:cover;display:block}
+    .pc-brand__dots{display:flex;justify-content:center;gap:10px;margin-block-start:16px;font-size:1.2rem;letter-spacing:.25em}
+    .pc-brand__body{height:588px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+    .pc-brand__eyebrow{margin:0;font-size:1.2rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#43485C}
+    .pc-brand__title{margin:0;font-family:var(--font-heading-family);font-size:4.8rem;line-height:1.2;font-weight:700}
+    .pc-brand__story{margin:0;font-size:1.6rem;line-height:2.6rem;color:#43485C}
+    .pc-brand__story p{margin:0 0 8px}
+    .pc-brand__readmore summary{cursor:pointer;font-size:1.4rem;font-weight:600;text-decoration:underline;color:#0A1128}
+    .pc-brand__quote{background:#EFEAE4;border-inline-start:3px solid #A4161A;border-radius:2px;padding:16px 24px}
+    .pc-brand__quote::before{content:'“';display:block;font-family:Georgia,serif;font-size:4.8rem;line-height:.7;color:#A4161A}
+    .pc-brand__quote-label{margin:0 0 8px;font-size:1.2rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#43485C}
+    .pc-brand__quote p{margin:0;font-family:var(--font-heading-family);font-size:2rem;line-height:1.4;font-style:italic}
+    .pc-brand__facts{display:flex;flex-wrap:wrap;gap:40px}
+    .pc-brand__fact-label{margin:0 0 4px;font-size:1.2rem;line-height:1.8rem;color:#43485C}
+    .pc-brand__fact-value{margin:0;font-size:1.4rem;line-height:2.1rem;font-weight:600}
+    .pc-brand__cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding-inline:24px;background:#A4161A;color:#F8F5F2;text-decoration:none;border-radius:2px;font-size:1.4rem;font-weight:600;letter-spacing:.0857em;text-transform:uppercase}
+    .pc-brand__head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-block:48px 24px}
+    .pc-brand__head h2{margin:0;font-family:var(--font-heading-family);font-size:3.2rem;line-height:1.2}
+    .pc-brand__sort{padding:8px 16px;border:1px solid #0A1128;border-radius:999px;font-size:1.2rem;background:transparent}
+    .pc-brand__chips{display:flex;flex-wrap:wrap;gap:8px;margin-block-end:24px}
+    .pc-brand__chip{padding:8px 16px;border:1px solid #DDD8D0;border-radius:999px;font-size:1.2rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:#0A1128}
+    .pc-brand__products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+    .pc-brand__more{padding-block:64px}
+    .pc-brand__more-head{display:flex;align-items:center;justify-content:space-between;margin-block-end:24px}
+    .pc-brand__more-head h2{margin:0;font-family:var(--font-heading-family);font-size:3.2rem}
+    .pc-brand__more-head a{font-size:1.4rem;font-weight:600;color:#0A1128}
+    .pc-brand__more-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+    .pc-brand__more-card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+    .pc-brand__more-card p{margin:8px 0 0;font-size:1.4rem}
+    .pc-brand__load{display:flex;margin:48px auto 0;height:48px;padding-inline:24px;align-items:center;justify-content:center;background:#A4161A;color:#F8F5F2;border-radius:2px;font-size:1.4rem;font-weight:600;letter-spacing:.0857em;text-transform:uppercase;text-decoration:none}
+    @media screen and (max-width:749px){
+      .pc-brand__hero-grid{grid-template-columns:1fr;gap:24px}
+      .pc-brand__media{height:360px;aspect-ratio:auto}
+      .pc-brand__body{height:auto}
+      .pc-brand__title{font-size:3.2rem}
+      .pc-brand__products,.pc-brand__more-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    }
+  </style>
+  <section class="pc-brand">
+    <div class="pc-brand__wrap">
+      <nav class="pc-brand__crumb" aria-label="{{ 'sections.designer.breadcrumb_label' | t }}">
+        <a href="{{ routes.root_url }}">{{ 'sections.designer.home' | t }}</a><span class="sep">/</span>
+        <a href="{{ routes.all_products_collection_url }}">{{ 'sections.designer.all_designers' | t }}</a><span class="sep">/</span>
+        <span>{{ brand }}</span>
+      </nav>
+      <div class="pc-brand__hero-grid">
+        <div>
+          <div class="pc-brand__media"><img src="{{ hero_src }}" width="1124" height="900" loading="eager" fetchpriority="high" alt="{{ brand | escape }}"></div>
+          <div class="pc-brand__dots" aria-hidden="true">● &nbsp; ○ &nbsp; ○</div>
+        </div>
+        <div class="pc-brand__body">
+          <div>
+            <p class="pc-brand__eyebrow">TOULOUSE · FRANCE</p>
+            <h1 class="pc-brand__title">{{ brand }}</h1>
+          </div>
+          <div class="pc-brand__story">
+            <p>Born from the vision of two opticians in Toulouse, France, Anne &amp; Valentin began with a desire to create distinctive glasses for their friends. Their idea was simple: eyewear should express who you are, not disguise it.</p>
+            <details class="pc-brand__readmore"><summary>{{ 'sections.designer.read_more' | t }}</summary><div>That philosophy continues through collections shaped by expressive lines, thoughtful colour combinations and a strong sense of individuality.</div></details>
+          </div>
+          <div class="pc-brand__quote">
+            <p class="pc-brand__quote-label">{{ 'sections.designer.quote_label' | t }}</p>
+            <p>“Anne &amp; Valentin stood out to us for its confident use of shape and colour, and its belief that personal style should never feel like a uniform.”</p>
+          </div>
+          <div class="pc-brand__facts">
+            <div><p class="pc-brand__fact-label">{{ 'sections.designer.founded' | t }}</p><p class="pc-brand__fact-value">1980</p></div>
+            <div><p class="pc-brand__fact-label">{{ 'sections.designer.from' | t }}</p><p class="pc-brand__fact-value">Toulouse, France</p></div>
+            <div><p class="pc-brand__fact-label">{{ 'sections.designer.known_for' | t }}</p><p class="pc-brand__fact-value">Expressive shapes &amp; colour</p></div>
+          </div>
+          <a class="pc-brand__cta" href="{{ collection.url }}"><span>{{ 'sections.designer.shop_frames' | t }}</span><span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="pc-brand__head">
+        <h2>{{ brand }} {{ 'sections.designer.frames' | t }} ({{ collection.products_count }})</h2>
+        <select class="pc-brand__sort" name="sort_by" data-pc-brand-sort aria-label="{{ 'products.facets.sort_by_label' | t }}">
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value | escape }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name | escape }}</option>
+          {%- endfor -%}
+        </select>
+      </div>
+      <div class="pc-brand__chips">
+        <button type="button" class="pc-brand__chip">{{ 'sections.parischic_collection.shape' | t }}</button>
+        <button type="button" class="pc-brand__chip">{{ 'sections.parischic_collection.colour' | t }}</button>
+        <button type="button" class="pc-brand__chip">{{ 'sections.parischic_collection.price' | t }}</button>
+      </div>
+      <div class="pc-brand__products">
+        {%- for product in collection.products limit: 8 -%}
+          {% render 'pc-collection-card', product: product %}
+        {%- endfor -%}
+      </div>
+      {%- if collection.products_count > 8 -%}
+        <a class="pc-brand__load" href="{{ collection.url }}?page=2">{{ 'sections.parischic_collection.load_more' | t }}</a>
+      {%- endif -%}
+
+      <div class="pc-brand__more">
+        <div class="pc-brand__more-head">
+          <h2>{{ 'sections.designer.more_designers' | t }}</h2>
+          <a href="{{ routes.all_products_collection_url }}">{{ 'sections.designer.all_designers' | t }} →</a>
+        </div>
+        <div class="pc-brand__more-grid">
+          {%- assign cards = 'bali,izipizi,le-petit-lunetier,lesca' | split: ',' -%}
+          {%- for handle in cards -%}
+            {%- case handle -%}
+              {%- when 'bali' -%}{%- assign card_name = 'Bali Eyewear' -%}{%- assign card_asset = 'figma-designer-bali.png' -%}
+              {%- when 'izipizi' -%}{%- assign card_name = 'izipizi' -%}{%- assign card_asset = 'figma-designer-izipizi-381087.png' -%}
+              {%- when 'le-petit-lunetier' -%}{%- assign card_name = 'Le Petit Lunetier' -%}{%- assign card_asset = 'figma-designer-le-petit-lunetier.png' -%}
+              {%- when 'lesca' -%}{%- assign card_name = 'Lesca' -%}{%- assign card_asset = 'figma-designer-lesca.png' -%}
+            {%- endcase -%}
+            <a class="pc-brand__more-card" href="{{ routes.collections_url }}/{{ handle }}">
+              <img src="{{ card_asset | asset_url }}" width="1124" height="900" loading="lazy" alt="{{ card_name | escape }}">
+              <p>{{ card_name | escape }}</p>
+            </a>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    var s=document.querySelector('[data-pc-brand-sort]');
+    if(s)s.addEventListener('change',function(){var u=new URL(window.location.href);u.searchParams.set('sort_by',s.value);window.location.href=u.toString();});
+  </script>
+{%- endif -%}

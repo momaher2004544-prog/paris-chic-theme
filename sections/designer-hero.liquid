@@ -159,16 +159,16 @@
         {%- endif -%}
         {%- if section.settings.quote != blank -%}
           <div class="dz-hero__quote">
-            <p class="dz-hero__quote-label">{{ section.settings.quote_label | default: 'Why we chose them' }}</p>
+            <p class="dz-hero__quote-label">{%- if section.settings.quote_label != blank -%}{{ section.settings.quote_label }}{%- else -%}{{ 'sections.designer.quote_label' | t }}{%- endif -%}</p>
             {{ section.settings.quote }}
           </div>
         {%- endif -%}
         <div class="dz-hero__stats">
-          <div><p class="dz-hero__stat-label">{{ 'sections.designer.founded' | t }}</p><p class="dz-hero__stat-value">{{ section.settings.founded | default: '—' }}</p></div>
-          <div><p class="dz-hero__stat-label">{{ 'sections.designer.from' | t }}</p><p class="dz-hero__stat-value">{{ section.settings.from | default: '—' }}</p></div>
-          <div><p class="dz-hero__stat-label">{{ 'sections.designer.known_for' | t }}</p><p class="dz-hero__stat-value">{{ section.settings.known_for | default: '—' }}</p></div>
+          <div><p class="dz-hero__stat-label">{{ 'sections.designer.founded' | t }}</p><p class="dz-hero__stat-value">{%- if section.settings.founded != blank -%}{{ section.settings.founded }}{%- else -%}{{ 'sections.designer.empty_value' | t }}{%- endif -%}</p></div>
+          <div><p class="dz-hero__stat-label">{{ 'sections.designer.from' | t }}</p><p class="dz-hero__stat-value">{%- if section.settings.from != blank -%}{{ section.settings.from }}{%- else -%}{{ 'sections.designer.empty_value' | t }}{%- endif -%}</p></div>
+          <div><p class="dz-hero__stat-label">{{ 'sections.designer.known_for' | t }}</p><p class="dz-hero__stat-value">{%- if section.settings.known_for != blank -%}{{ section.settings.known_for }}{%- else -%}{{ 'sections.designer.empty_value' | t }}{%- endif -%}</p></div>
         </div>
-        <a class="dz-hero__cta" href="{{ cta }}"><span>{{ section.settings.cta_label | default: 'Shop the frames' }}</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="dz-hero__cta" href="{{ cta }}"><span>{%- if section.settings.cta_label != blank -%}{{ section.settings.cta_label }}{%- else -%}{{ 'sections.designer.shop_frames' | t }}{%- endif -%}</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
   </div>

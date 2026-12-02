@@ -585,11 +585,35 @@
     color: #FFFFFF;
     cursor: pointer;
   }
+  .pc-card { display: flex; flex-direction: column; gap: 4px; }
+  .pc-card__media { position: relative; aspect-ratio: 282 / 360; background: #EFEAE4; border-radius: 2px; overflow: hidden; }
+  .pc-card__media img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; display: block; padding: 12px; box-sizing: border-box; }
+  .pc-card__heart { position: absolute; inset-block-start: 12px; inset-inline-end: 12px; width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 1px solid #DDD8D0; display: flex; align-items: center; justify-content: center; color: #0A1128; }
+  .pc-card__heart svg { width: 16px; height: 16px; }
+  .pc-card__try { position: absolute; inset-block-end: 12px; inset-inline-start: 12px; padding: 6px 12px; border-radius: 999px; background: #fff; color: #0A1128; font-size: 1.2rem; font-weight: 500; text-decoration: none; }
+  .pc-card__add { position: absolute; inset-block-end: 12px; inset-inline-end: 12px; width: 32px; height: 32px; border-radius: 50%; background: #fff; color: #0A1128; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; }
+  .pc-card__brand { margin: 8px 0 0; font-size: 1.2rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #43485C; }
+  .pc-card__name { font-size: 1.4rem; line-height: 2.1rem; color: #0A1128; text-decoration: none; }
+  .pc-card__price { margin: 0; font-size: 1.4rem; font-weight: 600; color: #0A1128; }
 {%- endstyle -%}
 
+{% unless collection.handle == 'ann-valentin' %}
+{%- liquid
+  assign active_count = 0
+  for filter in collection.filters
+    assign active_count = active_count | plus: filter.active_values.size
+  endfor
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+  assign sort_label = ''
+  for option in collection.sort_options
+    if option.value == sort_by
+      assign sort_label = option.name
+    endif
+  endfor
+-%}
 {%- paginate collection.products by 12 -%}
   <div class="pc-col-body">
-    <aside class="pc-col-sidebar" aria-label="Filters">
+    <aside class="pc-col-sidebar" aria-label="{{ 'sections.parischic_collection.filters' | t }}">
       {%- render 'facets',
         results: collection,
         enable_filtering: true,
@@ -600,36 +624,30 @@
     </aside>
 
     <div class="pc-col-products">
-      {%- assign active_count = 0 -%}
-      {%- for filter in collection.filters -%}
-        {%- for value in filter.active_values -%}
-          {%- assign active_count = active_count | plus: 1 -%}
-        {%- endfor -%}
-      {%- endfor -%}
       <div class="pc-col-mobile-bar">
         <button type="button" class="pc-col-mobile-bar__filter" data-pc-open-filters>
-          Filter{%- if active_count > 0 -%} ({{ active_count }}){%- endif -%}
+          {{- 'products.facets.filter_button' | t -}}
+          {%- if active_count > 0 -%}&nbsp;({{ active_count }}){%- endif -%}
         </button>
         <details class="pc-col-mobile-bar__sort">
-          <summary>Sort</summary>
+          <summary>{{ 'sections.designer.sort' | t }}</summary>
           <div class="pc-col-sort__menu pc-mobile-sort__menu">
-            <a class="pc-col-sort__option pc-col-sort__option--active" href="{{ collection.url }}?sort_by={{ collection.default_sort_by | escape }}" data-sort="{{ collection.default_sort_by | escape }}">
-              <span>Featured</span>
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a class="pc-col-sort__option" href="{{ collection.url }}?sort_by=price-ascending" data-sort="price-ascending"><span>Price: Low to High</span></a>
-            <a class="pc-col-sort__option" href="{{ collection.url }}?sort_by=price-descending" data-sort="price-descending"><span>Price: High to Low</span></a>
-            <a class="pc-col-sort__option" href="{{ collection.url }}?sort_by=created-descending" data-sort="created-descending"><span>Newest</span></a>
+            {%- for option in collection.sort_options -%}
+              <a class="pc-col-sort__option{% if option.value == sort_by %} pc-col-sort__option--active{% endif %}" href="{{ collection.url }}?sort_by={{ option.value | escape }}" data-sort="{{ option.value | escape }}">
+                <span>{%- if option.value == 'created-descending' -%}{{ 'sections.parischic_collection.sort_newest' | t }}{%- else -%}{{ option.name | escape }}{%- endif -%}</span>
+              </a>
+            {%- endfor -%}
           </div>
         </details>
       </div>
+
       <div class="pc-col-toolbar">
         <span
           class="pc-col-toolbar__count"
           id="ProductCountDesktop"
           data-product-count="{{ collection.products_count }}"
           data-total-count="{{ collection.all_products_count }}"
-        >{{ collection.products_count }} frames</span>
+        >{{ 'sections.parischic_collection.frames' | t: count: collection.products_count }}</span>
         {%- for filter in collection.filters -%}
           {%- for value in filter.active_values -%}
             <facet-remove>
@@ -641,22 +659,23 @@
           {%- endfor -%}
         {%- endfor -%}
         {%- if active_count > 0 -%}
-          <a class="pc-col-toolbar__clear" href="{{ collection.url }}">Clear all</a>
+          <a class="pc-col-toolbar__clear" href="{{ collection.url }}">{{ 'sections.parischic_collection.clear_all' | t }}</a>
         {%- endif -%}
         <span class="pc-col-toolbar__spacer"></span>
         <details class="pc-col-sort" id="PcSortForm">
           <summary class="pc-col-sort__button">
-            <span class="pc-col-sort__label">Sort: Featured</span>
+            <span class="pc-col-sort__label">{{ 'sections.designer.sort' | t }}: {% if sort_by == 'created-descending' %}{{ 'sections.parischic_collection.sort_newest' | t }}{% else %}{{ sort_label | escape }}{% endif %}</span>
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6L8 10l4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </summary>
           <div class="pc-col-sort__menu">
-            <a class="pc-col-sort__option pc-col-sort__option--active" href="{{ collection.url }}?sort_by={{ collection.default_sort_by | escape }}" data-sort="{{ collection.default_sort_by | escape }}">
-              <span>Featured</span>
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a class="pc-col-sort__option" href="{{ collection.url }}?sort_by=price-ascending" data-sort="price-ascending"><span>Price: Low to High</span></a>
-            <a class="pc-col-sort__option" href="{{ collection.url }}?sort_by=price-descending" data-sort="price-descending"><span>Price: High to Low</span></a>
-            <a class="pc-col-sort__option" href="{{ collection.url }}?sort_by=created-descending" data-sort="created-descending"><span>Newest</span></a>
+            {%- for option in collection.sort_options -%}
+              <a class="pc-col-sort__option{% if option.value == sort_by %} pc-col-sort__option--active{% endif %}" href="{{ collection.url }}?sort_by={{ option.value | escape }}" data-sort="{{ option.value | escape }}">
+                <span>{%- if option.value == 'created-descending' -%}{{ 'sections.parischic_collection.sort_newest' | t }}{%- else -%}{{ option.name | escape }}{%- endif -%}</span>
+                {%- if option.value == sort_by -%}
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                {%- endif -%}
+              </a>
+            {%- endfor -%}
           </div>
         </details>
       </div>
@@ -665,212 +684,41 @@
       {%- assign unavailable_products = collection.products | where: 'available', false -%}
       <div id="ProductGridContainer">
         <div class="collection">
-        <ul class="pc-col-grid" id="product-grid" data-id="{{ section.id }}" role="list">
-        {%- for product in available_products -%}
-          <li>
-            {% render 'card-product',
-              card_product: product,
-              media_aspect_ratio: 'square',
-              image_shape: 'default',
-              show_secondary_image: false,
-              show_vendor: true,
-              show_rating: false,
-              lazy_load: true,
-              section_id: section.id
-            %}
-          </li>
-        {%- endfor -%}
-        {%- for product in unavailable_products -%}
-          <li>
-            {% render 'card-product',
-              card_product: product,
-              media_aspect_ratio: 'square',
-              image_shape: 'default',
-              show_secondary_image: false,
-              show_vendor: true,
-              show_rating: false,
-              lazy_load: true,
-              section_id: section.id
-            %}
-          </li>
-        {%- endfor -%}
-        </ul>
+          <ul class="pc-col-grid" id="product-grid" data-id="{{ section.id }}" role="list">
+            {%- for product in available_products -%}
+              <li>
+                {% render 'pc-collection-card', product: product %}
+              </li>
+            {%- endfor -%}
+            {%- for product in unavailable_products -%}
+              <li>
+                {% render 'pc-collection-card', product: product %}
+              </li>
+            {%- endfor -%}
+          </ul>
         </div>
       </div>
 
       <div class="pc-col-loadmore">
-        <span class="pc-col-loadmore__count">Showing {{ collection.products.size }} of {{ collection.products_count }}</span>
+        <span class="pc-col-loadmore__count">{{ 'sections.parischic_collection.showing' | t: shown: collection.products.size, total: paginate.total_items }}</span>
         {%- if paginate.next -%}
-          <a class="pc-col-loadmore__button" href="{{ paginate.next.url }}">Load more</a>
+          <a class="pc-col-loadmore__button" href="{{ paginate.next.url }}">{{ 'sections.parischic_collection.load_more' | t }}</a>
         {%- endif -%}
       </div>
     </div>
   </div>
 {%- endpaginate -%}
 
-<div class="pc-mock-filters" aria-hidden="true">
-  <div class="pc-mock-filters__overlay" data-pc-close-filters></div>
-  <div class="pc-mock-filters__panel" role="dialog" aria-modal="true" aria-label="Filters">
-    <div class="pc-mock-filters__header">
-      <span>Filters</span>
-      <button type="button" class="pc-mock-filters__close" data-pc-close-filters aria-label="Close">
-        <svg viewBox="0 0 20 20" fill="none"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-      </button>
-    </div>
-    <div class="pc-mock-filters__body">
-      <details class="pc-mock-filters__group" open>
-        <summary class="pc-mock-filters__summary">Designer <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10l4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="pc-mock-filters__content"><div class="pc-mock-filters__chips">
-          <button type="button" class="pc-mock-filters__chip pc-mock-filters__chip--active">Anne et Valentin</button>
-          <button type="button" class="pc-mock-filters__chip pc-mock-filters__chip--active">Bali Eyewear</button>
-          <button type="button" class="pc-mock-filters__chip pc-mock-filters__chip--active">izipizi</button>
-          <button type="button" class="pc-mock-filters__chip">Le Petit Lunetier</button>
-          <button type="button" class="pc-mock-filters__chip">Lesca</button>
-        </div></div>
-      </details>
-      <details class="pc-mock-filters__group">
-        <summary class="pc-mock-filters__summary">Shape <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10l4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="pc-mock-filters__content"><div class="pc-mock-filters__shapes">
-          <button type="button" class="pc-mock-filters__shape pc-mock-filters__chip--active"><svg viewBox="0 0 28 14" fill="none"><circle cx="8" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M13 7h2" stroke="currentColor" stroke-width="1.5"/></svg><span>Round</span></button>
-          <button type="button" class="pc-mock-filters__shape"><svg viewBox="0 0 28 14" fill="none"><rect x="2" y="2" width="10" height="10" stroke="currentColor" stroke-width="1.5"/><rect x="16" y="2" width="10" height="10" stroke="currentColor" stroke-width="1.5"/><path d="M12 7h4" stroke="currentColor" stroke-width="1.5"/></svg><span>Square</span></button>
-          <button type="button" class="pc-mock-filters__shape"><svg viewBox="0 0 28 14" fill="none"><path d="M2 12L8 3h5l-4 9M26 12L20 3h-5l4 9" stroke="currentColor" stroke-width="1.5"/></svg><span>Cat-eye</span></button>
-          <button type="button" class="pc-mock-filters__shape"><svg viewBox="0 0 28 14" fill="none"><path d="M2 7c3-6 9-6 12 0-3 6-9 6-12 0zM14 7c3-6 9-6 12 0-3 6-9 6-12 0z" stroke="currentColor" stroke-width="1.5"/></svg><span>Aviator</span></button>
-          <button type="button" class="pc-mock-filters__shape"><svg viewBox="0 0 28 14" fill="none"><ellipse cx="8" cy="7" rx="6" ry="4" stroke="currentColor" stroke-width="1.5"/><ellipse cx="20" cy="7" rx="6" ry="4" stroke="currentColor" stroke-width="1.5"/></svg><span>Oval</span></button>
-          <button type="button" class="pc-mock-filters__shape"><svg viewBox="0 0 28 14" fill="none"><rect x="2" y="3" width="10" height="8" stroke="currentColor" stroke-width="1.5"/><rect x="16" y="3" width="10" height="8" stroke="currentColor" stroke-width="1.5"/><path d="M12 7h4" stroke="currentColor" stroke-width="1.5"/></svg><span>Rectangle</span></button>
-        </div></div>
-      </details>
-      <details class="pc-mock-filters__group">
-        <summary class="pc-mock-filters__summary">Colour <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10l4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="pc-mock-filters__content"><div class="pc-mock-filters__swatches">
-          <button type="button" class="pc-mock-filters__swatch" style="background:#111111" aria-label="Black"></button>
-          <button type="button" class="pc-mock-filters__swatch" style="background:#6B6B6B" aria-label="Tortoise"></button>
-          <button type="button" class="pc-mock-filters__swatch" style="background:#F2F2F2" aria-label="Clear"></button>
-          <button type="button" class="pc-mock-filters__swatch" style="background:#1F2A44" aria-label="Navy"></button>
-          <button type="button" class="pc-mock-filters__swatch" style="background:#8B5A2B" aria-label="Honey"></button>
-        </div></div>
-      </details>
-      <details class="pc-mock-filters__group" open>
-        <summary class="pc-mock-filters__summary">Material <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10l4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="pc-mock-filters__content"><div class="pc-mock-filters__chips">
-          <button type="button" class="pc-mock-filters__chip pc-mock-filters__chip--active">Acetate</button>
-          <button type="button" class="pc-mock-filters__chip">Metal</button>
-        </div></div>
-      </details>
-      <details class="pc-mock-filters__group">
-        <summary class="pc-mock-filters__summary">Size <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10l4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="pc-mock-filters__content"><div class="pc-mock-filters__chips">
-          <button type="button" class="pc-mock-filters__chip pc-mock-filters__chip--active">Narrow</button>
-          <button type="button" class="pc-mock-filters__chip">Medium</button>
-          <button type="button" class="pc-mock-filters__chip">Wide</button>
-        </div></div>
-      </details>
-      <details class="pc-mock-filters__group" open>
-        <summary class="pc-mock-filters__summary">Price <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10l4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="pc-mock-filters__content">
-          <div class="pc-mock-filters__price-track">
-            <span class="pc-mock-filters__handle pc-mock-filters__handle--min"></span>
-            <span class="pc-mock-filters__handle pc-mock-filters__handle--max"></span>
-          </div>
-          <div class="pc-mock-filters__inputs">
-            <div class="pc-mock-filters__field"><label>Min</label><input type="text" value="Min" aria-label="Min price"></div>
-            <div class="pc-mock-filters__field"><label>Max</label><input type="text" value="Max" aria-label="Max price"></div>
-          </div>
-        </div>
-      </details>
-    </div>
-    <div class="pc-mock-filters__footer">
-      <button type="button" class="pc-mock-filters__clear" data-pc-close-filters>Clear all</button>
-      <button type="button" class="pc-mock-filters__apply" data-pc-close-filters>Show 32 frames</button>
-    </div>
-  </div>
-</div>
-
 <script>
   document.addEventListener('click', function (event) {
     var trigger = event.target.closest('[data-pc-open-filters]');
-    if (trigger) {
-      var mock = document.querySelector('.pc-mock-filters');
-      if (mock) {
-        mock.style.display = 'block';
-        mock.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-      }
-      return;
-    }
-    var close = event.target.closest('[data-pc-close-filters]');
-    if (close) {
-      var mock = document.querySelector('.pc-mock-filters');
-      if (mock) {
-        mock.style.display = 'none';
-        mock.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-      }
-      return;
-    }
-    var chip = event.target.closest('.pc-mock-filters__chip, .pc-mock-filters__shape');
-    if (chip) chip.classList.toggle('pc-mock-filters__chip--active');
+    if (!trigger) return;
+    var open = document.querySelector('.mobile-facets__open');
+    if (open) open.click();
   });
-
-  (function () {
-    function syncDesktopCount() {
-      var src = document.querySelector('#ProductCount');
-      var dest = document.querySelector('#ProductCountDesktop');
-      if (!src || !dest) return;
-      var n = src.getAttribute('data-product-count');
-      if (n && dest.getAttribute('data-product-count') !== n) dest.setAttribute('data-product-count', n);
-      var label = (n || '0') + ' frames';
-      if (dest.textContent.trim() !== label) dest.textContent = label;
-    }
-    function syncLabels() {
-      var count = document.querySelector('#ProductCount');
-      var total = count ? count.getAttribute('data-product-count') : '{{ collection.products_count }}';
-      var label = 'Show ' + total + ' frames';
-      document.querySelectorAll('.pc-col-sidebar .mobile-facets__clear').forEach(function (clear) {
-        if (clear.textContent.trim() !== 'Clear all') clear.textContent = 'Clear all';
-      });
-      document.querySelectorAll('.pc-col-sidebar .mobile-facets__footer .button--primary').forEach(function (apply) {
-        if (apply.textContent.trim() !== label) apply.textContent = label;
-      });
-      document.querySelectorAll('.pc-col-sidebar price-range.facets__price').forEach(function (range) {
-        var fields = range.querySelectorAll('.field__label');
-        if (fields[0] && fields[0].textContent.trim() !== 'Min') fields[0].textContent = 'Min';
-        if (fields[1] && fields[1].textContent.trim() !== 'Max') fields[1].textContent = 'Max';
-      });
-      syncDesktopCount();
-    }
-    function syncSort() {
-      var params = new URLSearchParams(window.location.search);
-      var value = params.get('sort_by') || '';
-      document.querySelectorAll('.pc-col-sort, .pc-col-mobile-bar__sort').forEach(function (sort) {
-        var options = [...sort.querySelectorAll('.pc-col-sort__option')];
-        if (!options.length) return;
-        var active = options.find(function (o) { return o.getAttribute('data-sort') === value; }) || options[0];
-        options.forEach(function (o) { o.classList.toggle('pc-col-sort__option--active', o === active); });
-        var label = sort.querySelector('.pc-col-sort__label');
-        if (label) {
-          var name = active ? active.querySelector('span').textContent : 'Featured';
-          label.textContent = name === 'Featured' ? 'Sort: Featured' : name;
-        }
-        options.forEach(function (o) {
-          o.addEventListener('click', function (e) {
-            var url = new URL(window.location.href);
-            url.searchParams.set('sort_by', o.getAttribute('data-sort'));
-            e.preventDefault();
-            window.location.href = url.toString();
-          });
-        });
-      });
-    }
-    syncLabels();
-    syncSort();
-    new MutationObserver(function () { syncLabels(); }).observe(document.body, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ['data-product-count']
-    });
-  })();
 </script>
+
+{% endunless %}
 
 {% schema %}
 {

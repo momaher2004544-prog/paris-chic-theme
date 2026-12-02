@@ -331,7 +331,25 @@
       "known_for": "Known for",
       "frames": "frames",
       "sort": "Sort",
-      "sort_featured": "Featured"
+      "sort_featured": "Featured",
+      "quote_label": "Why we chose them",
+      "shop_frames": "Shop the frames",
+      "empty_value": "—",
+      "more_designers": "More designers",
+      "all_designers": "All designers"
+    },
+    "parischic_collection": {
+      "breadcrumb": "Breadcrumb",
+      "subtitle": "{{ count }} frames from {{ designers }} designers.",
+      "frames": "{{ count }} frames",
+      "filters": "Filters",
+      "shape": "Shape",
+      "colour": "Colour",
+      "price": "Price",
+      "sort_newest": "New Collection",
+      "clear_all": "Clear all",
+      "showing": "Showing {{ shown }} of {{ total }}",
+      "load_more": "Load more"
     },
     "trust_badges": {
       "secure_checkout": "Secure Checkout",
