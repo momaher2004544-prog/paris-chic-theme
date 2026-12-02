@@ -588,6 +588,7 @@
   @media screen and (max-width: 749px) {
     .pc-mock-filters__panel { width: 100%; max-width: none; }
   }
+  body.pc-filter-open main, body.pc-filter-open header, body.pc-filter-open footer { visibility: hidden !important; }
   .pc-mock-filters[hidden] { display: none !important; }
   #product-grid > li[hidden] { display: none !important; }
   .pc-mock-filters__panel { background: #FBF7F2; }
@@ -829,11 +830,13 @@
         if (panel.parentNode !== document.body) document.body.appendChild(panel);
         panel.hidden = false;
         document.body.style.overflow = 'hidden';
+        document.body.classList.add('pc-filter-open');
         return;
       }
       if (event.target.closest('[data-pc-close-filters]')) {
         panel.hidden = true;
         document.body.style.overflow = '';
+        document.body.classList.remove('pc-filter-open');
         return;
       }
       var chip = event.target.closest('.pc-mock-filters__chip, .pc-mock-filters__shape');
@@ -846,6 +849,7 @@
         applyFilters();
         panel.hidden = true;
         document.body.style.overflow = '';
+        document.body.classList.remove('pc-filter-open');
       }
     });
 
