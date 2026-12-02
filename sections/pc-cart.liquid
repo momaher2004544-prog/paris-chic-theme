@@ -53,10 +53,39 @@
   .pc-cart__empty p{margin:0 0 24px;color:#43485C}
   .pc-cart__empty a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding-inline:24px;background:#A4161A;color:#F8F5F2;text-decoration:none;border-radius:2px;font-size:1.4rem;font-weight:600;text-transform:uppercase}
   @media screen and (max-width:749px){
-    .pc-cart__layout{grid-template-columns:1fr;gap:32px}
-    .pc-cart__title{font-size:2.8rem}
-    .pc-cart__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    .pc-cart__media{flex-basis:96px;width:96px;height:96px}
+    .pc-cart__wrap{padding-inline:12px}
+    .pc-cart__title-row{padding-block:16px 20px}
+    .pc-cart__title{font-size:2.4rem}
+    .pc-cart__layout{grid-template-columns:1fr;gap:20px;padding-block-end:32px}
+    .pc-cart__item{gap:12px;padding-block:12px}
+    .pc-cart__media{flex-basis:80px;width:80px;height:80px}
+    .pc-cart__wish{width:22px;height:22px;font-size:1.2rem;inset-block-start:4px;inset-inline-start:4px}
+    .pc-cart__vendor,.pc-cart__variant{font-size:1.1rem;line-height:1.6rem}
+    .pc-cart__name{font-size:1.3rem;line-height:1.9rem}
+    .pc-cart__price{font-size:1.2rem}
+    .pc-cart__actions{gap:12px}
+    .pc-cart__qty-wrap{width:76px;height:28px}
+    .pc-cart__qty-btn{width:22px;height:26px;font-size:1.4rem}
+    .pc-cart__qty{height:26px;font-size:1.2rem}
+    .pc-cart__remove{font-size:1.1rem}
+    .pc-cart__summary{padding:16px;border-radius:4px}
+    .pc-cart__summary h2{font-size:2rem;margin-block-end:16px}
+    .pc-cart__row{font-size:1.3rem;line-height:2rem;margin-block-end:8px}
+    .pc-cart__total{font-size:2rem;margin-block:16px}
+    .pc-cart__promo input{height:38px;font-size:1.3rem}
+    .pc-cart__promo button{height:38px;font-size:1.2rem}
+    .pc-cart__checkout{min-height:44px;font-size:1.2rem}
+    .pc-cart__meta{font-size:1.1rem;line-height:1.6rem}
+    .pc-cart__related{padding-block:20px 48px}
+    .pc-cart__related h2{font-size:2rem;margin-block-end:16px}
+    .pc-cart__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .pc-card__try{display:none}
+    .pc-card__media{aspect-ratio:1 / 1}
+    .pc-card__media img{padding:8px}
+    .pc-card__brand,.pc-card__name,.pc-card__price{font-size:1.2rem;line-height:1.8rem}
+    .pc-card__heart{width:24px;height:24px;inset-block-start:6px;inset-inline-end:6px}
+    .pc-card__heart svg{width:12px;height:12px}
+    .pc-card__add{width:24px;height:24px;inset-block-end:6px;inset-inline-end:6px;font-size:1.4rem}
   }
 </style>
 <div class="pc-cart">
