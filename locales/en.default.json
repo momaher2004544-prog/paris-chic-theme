@@ -382,6 +382,14 @@
       "meet_designers": "Meet the designers",
       "your_cart": "Your Cart"
     },
+    "pc_wishlist": {
+      "title": "My Wishlist",
+      "empty_title": "Your wishlist is empty",
+      "empty_text": "Save the frames you love and find them here.",
+      "explore": "Explore the collection",
+      "add_to_cart": "Add to cart",
+      "remove": "Remove from wishlist"
+    },
     "designers_list": {
       "breadcrumb": "Breadcrumb",
       "home": "Home",

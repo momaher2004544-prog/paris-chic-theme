@@ -676,5 +676,33 @@
         });
       })();
     </script>
+    <style>
+      [data-wish-handle].is-active svg{fill:#A4161A;stroke:#A4161A}
+    </style>
+    <script>
+      (function () {
+        var KEY = 'pc_wishlist';
+        function list() {
+          try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; }
+        }
+        function mark() {
+          var saved = list();
+          document.querySelectorAll('[data-wish-handle]').forEach(function (btn) {
+            btn.classList.toggle('is-active', saved.indexOf(btn.dataset.wishHandle) !== -1);
+          });
+        }
+        document.addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-wish-handle]');
+          if (!btn) return;
+          var handle = btn.dataset.wishHandle;
+          var saved = list();
+          var i = saved.indexOf(handle);
+          if (i === -1) saved.push(handle); else saved.splice(i, 1);
+          localStorage.setItem(KEY, JSON.stringify(saved));
+          btn.classList.toggle('is-active', i === -1);
+        });
+        mark();
+      })();
+    </script>
   </body>
 </html>
