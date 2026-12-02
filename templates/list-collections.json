@@ -1,17 +1,11 @@
 {
   "sections": {
-    "main": {
-      "type": "main-list-collections",
-      "settings": {
-        "title": "Collections",
-        "sort": "alphabetical",
-        "image_ratio": "square",
-        "columns_desktop": 3,
-        "columns_mobile": "2"
-      }
+    "pc-designers-list": {
+      "type": "pc-designers-list",
+      "settings": {}
     }
   },
   "order": [
-    "main"
+    "pc-designers-list"
   ]
 }

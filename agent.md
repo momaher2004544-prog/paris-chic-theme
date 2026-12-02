@@ -182,3 +182,14 @@ Format:
 - FILES: sections/pc-brand-page.liquid, sections/parischic-collection-optical-head.liquid, sections/parischic-collection-optical-products.liquid, assets/brand-{anne,bali,izipizi,le-petit,lesca}.*
 - VERIFIED: All 5 /collections/<handle> pages return 200 with 0 Liquid errors; correct brand H1 and hero asset on each (checked via preview HTML).
 - NOTES: lepetit-lunetier template filename in repo does not match the store handle; default collection.json now drives all brand pages via the case block, so no Admin template suffix is needed.
+
+### 2026-12-01 23:50 — Designers listing page (Figma 05) at /collections
+- DID: Built sections/pc-designers-list.liquid and wired templates/list-collections.json. Page has breadcrumb, Our designers intro and 5 alternating image/text rows (01-05) with Figma taglines/story excerpts and "Meet the designer" links to each brand collection page. Copied 5 distinct row images from assetsNEW/images/<brand> into assets/designers-*. Added EN/AR keys under sections.designers_list.
+- FILES: sections/pc-designers-list.liquid (new), templates/list-collections.json, locales/en.default.json, locales/ar.json, assets/designers-* (5 new)
+- VERIFIED: /collections and /ar/collections return 200, 0 Liquid errors; 5 rows, 5 images, 5 correct Meet-the-designer links confirmed in preview HTML.
+- NOTES: Only remaining "Translation missing" is a pre-existing JSON-LD breadcrumb key (general.breadcrumb.home), unrelated to this page.
+
+### 2026-12-02 00:10 — Designers page images swapped to exact Figma assets
+- DID: Downloaded the 5 row images straight from the Figma "Designers – Desktop – UI polish" frame (imageRefs, with the specified crops for izipizi + Le Petit Lunetier) and replaced the placeholder assetsNEW copies. Removed the unused designers-* assets.
+- FILES: sections/pc-designers-list.liquid, assets/figma-designers-{anne,bali,izipizi-761d21,lepetit-2e9f17,lesca}.png (new)
+- VERIFIED: /collections returns 200, 0 Liquid errors; all 5 Figma image URLs load with 200.

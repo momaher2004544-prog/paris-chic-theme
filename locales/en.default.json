@@ -351,6 +351,23 @@
       "showing": "Showing {{ shown }} of {{ total }}",
       "load_more": "Load more"
     },
+      "designers_list": {
+      "breadcrumb": "Breadcrumb",
+      "home": "Home",
+      "title": "Our designers",
+      "intro": "A carefully curated world of independent eyewear designers, each defined by a distinctive vision, a creative philosophy and a story worth discovering.",
+      "meet": "Meet the designer",
+      "tag_01": "Frames that dress the face",
+      "tag_02": "A little freedom in every frame",
+      "tag_03": "Everyday eyewear, with a sense of fun",
+      "tag_04": "A fresh take on everyday eyewear",
+      "tag_05": "Character shaped by heritage",
+      "story_01": "Born from the vision of two opticians in Toulouse, France, Anne & Valentin began with a desire to create distinctive glasses for their friends...",
+      "story_02": "BALI Eyewear is an independent French brand born in Paris, inspired by the freedom of travel, vibrant colours and the feeling of discovering somewhere new...",
+      "story_03": "Founded in Paris in 2010 by three friends, IZIPIZI began with a simple idea: making reading glasses easy to find in everyday places...",
+      "story_04": "Founded in 2015, Le Petit Lunetier began with a question: why should finding glasses you love, and seeing well, cost a fortune...",
+      "story_05": "Since 1964, Lesca Lunetier has drawn on the traditions of European eyewear craftsmanship, with a particular connection to France and Germany..."
+    },
     "trust_badges": {
       "secure_checkout": "Secure Checkout",
       "secure_checkout_text": "SSL encrypted payment processing",

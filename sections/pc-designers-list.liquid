@@ -1,0 +1,67 @@
+{% comment %}Phase 5 · Designers listing (Figma 05) — /collections{% endcomment %}
+{%- liquid
+  assign rows = 'ann-valentin,bali,izipizi,lepetit-lunetier,lesca' | split: ','
+  assign brand_names = 'Anne et Valentin,BALI Eyewear,izipizi,Le Petit Lunetier,Lesca' | split: ','
+  assign brand_images = 'figma-designers-anne.png,figma-designers-bali.png,figma-designers-izipizi-761d21.png,figma-designers-lepetit-2e9f17.png,figma-designers-lesca.png' | split: ','
+-%}
+<style>
+  .dzl{background:#FFFFFF;color:#0A1128;font-family:var(--font-body-family)}
+  .dzl__wrap{max-width:1440px;margin-inline:auto;padding:0 clamp(16px,8.3vw,120px)}
+  .dzl__crumb{display:flex;gap:8px;align-items:center;padding-block:16px;margin:0;font-size:1.4rem;line-height:2.1rem}
+  .dzl__crumb a{color:#0A1128;text-decoration:none}
+  .dzl__intro{padding-block:24px 32px}
+  .dzl__intro h1{margin:0 0 16px;font-family:var(--font-heading-family);font-size:4.8rem;line-height:1.2;font-weight:700}
+  .dzl__intro p{margin:0;max-width:720px;font-size:1.6rem;line-height:2.6rem;color:#43485C}
+  .dzl__rows{display:flex;flex-direction:column;gap:56px;padding-block:24px 72px}
+  .dzl__row{display:flex;align-items:center;gap:64px}
+  .dzl__row:nth-child(even){flex-direction:row-reverse}
+  .dzl__media{flex:0 0 560px;width:560px;height:400px;border-radius:4px;overflow:hidden;background:#EFEAE4}
+  .dzl__media img{width:100%;height:100%;object-fit:cover;display:block}
+  .dzl__text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:16px}
+  .dzl__num{font-family:var(--font-heading-family);font-size:4rem;line-height:4.8rem;font-weight:700;color:#A4161A}
+  .dzl__rule{width:48px;height:2px;background:#A4161A}
+  .dzl__name{margin:0;font-family:var(--font-heading-family);font-size:4rem;line-height:5.2rem;font-weight:700}
+  .dzl__tag{margin:0;font-size:1.6rem;line-height:2.4rem;font-weight:600;color:#A4161A}
+  .dzl__story{margin:0;font-size:1.8rem;line-height:3rem;color:#43485C}
+  .dzl__link{font-size:1.4rem;line-height:2rem;font-weight:600;color:#0A1128;text-decoration:underline;text-underline-offset:3px}
+  [dir="rtl"] .dzl__row,[dir="rtl"] .dzl__row:nth-child(even){flex-direction:row}
+  @media screen and (max-width:749px){
+    .dzl__intro h1{font-size:3.2rem}
+    .dzl__intro p{font-size:1.4rem;line-height:2.1rem}
+    .dzl__rows{gap:40px;padding-block:8px 40px}
+    .dzl__row,.dzl__row:nth-child(even),[dir="rtl"] .dzl__row{flex-direction:column;align-items:stretch;gap:16px}
+    .dzl__media{width:100%;flex:auto;height:280px}
+    .dzl__name{font-size:3.2rem;line-height:4rem}
+    .dzl__story{font-size:1.6rem;line-height:2.6rem}
+  }
+</style>
+<div class="dzl">
+  <div class="dzl__wrap">
+    <nav class="dzl__crumb" aria-label="{{ 'sections.designers_list.breadcrumb' | t }}">
+      <a href="{{ routes.root_url }}">{{ 'sections.designers_list.home' | t }}</a><span>/</span><span>{{ 'sections.designers_list.title' | t }}</span>
+    </nav>
+    <div class="dzl__intro">
+      <h1>{{ 'sections.designers_list.title' | t }}</h1>
+      <p>{{ 'sections.designers_list.intro' | t }}</p>
+    </div>
+    <div class="dzl__rows">
+      {%- for handle in rows -%}
+        {%- assign idx = forloop.index0 -%}
+        {%- assign suffix = idx | plus: 1 | prepend: '0' -%}
+        <div class="dzl__row">
+          <div class="dzl__media">
+            <a href="{{ routes.collections_url }}/{{ handle }}"><img src="{{ brand_images[idx] | asset_url }}" width="1124" height="900" loading="lazy" alt="{{ brand_names[idx] | escape }}"></a>
+          </div>
+          <div class="dzl__text">
+            <span class="dzl__num">0{{ suffix }}</span>
+            <span class="dzl__rule" aria-hidden="true"></span>
+            <h2 class="dzl__name">{{ brand_names[idx] }}</h2>
+            <p class="dzl__tag">{{ 'sections.designers_list.tag_' | append: suffix | t }}</p>
+            <p class="dzl__story">{{ 'sections.designers_list.story_' | append: suffix | t }}</p>
+            <a class="dzl__link" href="{{ routes.collections_url }}/{{ handle }}">{{ 'sections.designers_list.meet' | t }} →</a>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
