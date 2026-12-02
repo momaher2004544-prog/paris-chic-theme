@@ -595,8 +595,9 @@
   .pc-mock-filters__header { background: #FBF7F2; align-items: flex-start; }
   .pc-mock-filters__count { display: block; margin-top: 4px; font-size: 1.2rem; font-weight: 400; color: #43485C; }
   .pc-mock-filters__summary { font-size: 1.4rem; font-weight: 600; }
-  .pc-mock-filters__chip--active { background: #A4161A; border-color: #A4161A; color: #FFFFFF; }
-  .pc-mock-filters__range { width: 100%; accent-color: #A4161A; margin: 0 0 12px; }
+   .pc-mock-filters__chip--active { background: #A4161A; border-color: #A4161A; color: #FFFFFF; }
+   .pc-mock-filters__swatch.is-active { outline: 2px solid #A4161A; outline-offset: 2px; }
+   .pc-mock-filters__range { width: 100%; accent-color: #A4161A; margin: 0 0 12px; }
   .pc-mock-filters__apply { letter-spacing: 0.02em; }
   .pc-card { display: flex; flex-direction: column; gap: 4px; }
   .pc-card__media { position: relative; aspect-ratio: 282 / 360; background: #EFEAE4; border-radius: 2px; overflow: hidden; }
@@ -700,13 +701,13 @@
           <ul class="pc-col-grid" id="product-grid" data-id="{{ section.id }}" role="list">
             {%- for product in available_products -%}
               <li>
-                {%- capture card_attrs -%}data-vendor="{{ product.vendor | escape }}" data-price="{{ product.price }}"{%- endcapture -%}
+                {%- capture card_attrs -%}data-vendor="{{ product.vendor | escape }}" data-price="{{ product.price }}" data-tags="{{ product.tags | join: ',' | escape }}"{%- endcapture -%}
                 {% render 'pc-collection-card', product: product, card_attributes: card_attrs %}
               </li>
             {%- endfor -%}
             {%- for product in unavailable_products -%}
               <li>
-                {%- capture card_attrs -%}data-vendor="{{ product.vendor | escape }}" data-price="{{ product.price }}"{%- endcapture -%}
+                {%- capture card_attrs -%}data-vendor="{{ product.vendor | escape }}" data-price="{{ product.price }}" data-tags="{{ product.tags | join: ',' | escape }}"{%- endcapture -%}
                 {% render 'pc-collection-card', product: product, card_attributes: card_attrs %}
               </li>
             {%- endfor -%}
@@ -769,11 +770,11 @@
         <summary class="pc-mock-filters__summary">Colour <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 6L8 10l4.5-4"/></svg></summary>
         <div class="pc-mock-filters__content">
           <div class="pc-mock-filters__swatches">
-            <span class="pc-mock-filters__swatch" style="background:#2B2B2B"></span>
-            <span class="pc-mock-filters__swatch" style="background:#6E6E6E"></span>
-            <span class="pc-mock-filters__swatch" style="background:#EDE7DE"></span>
-            <span class="pc-mock-filters__swatch" style="background:#3A3A3A"></span>
-            <span class="pc-mock-filters__swatch" style="background:#B4B4B4"></span>
+            <span class="pc-mock-filters__swatch" data-colour="black" style="background:#2B2B2B"></span>
+            <span class="pc-mock-filters__swatch" data-colour="grey" style="background:#6E6E6E"></span>
+            <span class="pc-mock-filters__swatch" data-colour="gold" style="background:#EDE7DE"></span>
+            <span class="pc-mock-filters__swatch" data-colour="brown" style="background:#3A3A3A"></span>
+            <span class="pc-mock-filters__swatch" data-colour="silver" style="background:#B4B4B4"></span>
           </div>
         </div>
       </details>
@@ -842,8 +843,11 @@
       }
       var chip = event.target.closest('.pc-mock-filters__chip, .pc-mock-filters__shape');
       if (chip) chip.classList.toggle('pc-mock-filters__chip--active');
+      var swatch = event.target.closest('.pc-mock-filters__swatch');
+      if (swatch) swatch.classList.toggle('is-active');
       if (event.target.closest('.pc-mock-filters__clear')) {
         panel.querySelectorAll('.pc-mock-filters__chip--active').forEach(function (el) { el.classList.remove('pc-mock-filters__chip--active'); });
+        panel.querySelectorAll('.pc-mock-filters__swatch.is-active').forEach(function (el) { el.classList.remove('is-active'); });
         panel.querySelectorAll('.pc-mock-filters__field input').forEach(function (input) { input.value = ''; });
       }
       if (event.target.closest('.pc-mock-filters__apply')) {
@@ -854,29 +858,39 @@
       }
     });
 
+    function norm(value) {
+      return (value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    }
+
     function applyFilters() {
       var cards = Array.prototype.slice.call(document.querySelectorAll('#product-grid > li'));
       var designers = Array.prototype.slice.call(panel.querySelectorAll('.pc-mock-filters__group'))
         .filter(function (group) { return group.querySelector('summary').textContent.indexOf('Designer') !== -1; })
         .reduce(function (acc, group) {
           return acc.concat(Array.prototype.slice.call(group.querySelectorAll('.pc-mock-filters__chip--active'))
-            .map(function (chip) { return chip.textContent.trim().toLowerCase(); }));
+            .map(function (chip) { return norm(chip.textContent); }));
         }, []);
+      var colours = Array.prototype.slice.call(panel.querySelectorAll('.pc-mock-filters__swatch.is-active'))
+        .map(function (swatch) { return swatch.dataset.colour; });
       var min = Number(panel.querySelectorAll('.pc-mock-filters__field input')[0].value) * 100;
       var max = Number(panel.querySelectorAll('.pc-mock-filters__field input')[1].value) * 100;
       var shown = 0;
       cards.forEach(function (li) {
         var card = li.querySelector('.pc-card');
-        var vendor = (card && card.dataset.vendor ? card.dataset.vendor : '').toLowerCase();
+        var vendor = norm(card && card.dataset.vendor ? card.dataset.vendor : '');
+        var tags = norm(card && card.dataset.tags ? card.dataset.tags : '');
         var price = Number(card && card.dataset.price ? card.dataset.price : 0);
         var vendorOk = !designers.length || designers.some(function (name) { return vendor.indexOf(name) !== -1 || name.indexOf(vendor) !== -1; });
+        var colourOk = !colours.length || colours.some(function (colour) { return tags.indexOf(colour) !== -1; });
         var minOk = !min || price >= min;
         var maxOk = !max || price <= max;
-        li.hidden = !(vendorOk && minOk && maxOk);
+        li.hidden = !(vendorOk && colourOk && minOk && maxOk);
         if (!li.hidden) shown++;
       });
       var apply = panel.querySelector('.pc-mock-filters__apply');
       if (apply) apply.textContent = 'SHOW ' + shown + ' FRAMES';
+      var count = document.querySelector('.pc-col-loadmore__count');
+      if (count) count.textContent = 'Showing ' + shown + ' of ' + cards.length;
     }
   })();
 </script>
