@@ -832,13 +832,13 @@
         window.scrollTo(0, 0);
         panel.hidden = false;
         document.body.style.overflow = 'hidden';
-        document.querySelectorAll('header, main, footer').forEach(function (el) { el.style.visibility = 'hidden'; });
+        document.querySelectorAll('sticky-header, .header-wrapper, header-group, .shopify-section-group-header-group, header, main, footer').forEach(function (el) { el.style.visibility = 'hidden'; });
         return;
       }
       if (event.target.closest('[data-pc-close-filters]')) {
         panel.hidden = true;
         document.body.style.overflow = '';
-        document.querySelectorAll('header, main, footer').forEach(function (el) { el.style.visibility = ''; });
+        document.querySelectorAll('sticky-header, .header-wrapper, header-group, .shopify-section-group-header-group, header, main, footer').forEach(function (el) { el.style.visibility = ''; });
         return;
       }
       var chip = event.target.closest('.pc-mock-filters__chip, .pc-mock-filters__shape');
@@ -854,7 +854,7 @@
         applyFilters();
         panel.hidden = true;
         document.body.style.overflow = '';
-        document.querySelectorAll('header, main, footer').forEach(function (el) { el.style.visibility = ''; });
+        document.querySelectorAll('sticky-header, .header-wrapper, header-group, .shopify-section-group-header-group, header, main, footer').forEach(function (el) { el.style.visibility = ''; });
       }
     });
 
