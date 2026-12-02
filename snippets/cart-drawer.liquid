@@ -45,7 +45,7 @@
   /* Figma 06 · Cart drawer */
   cart-drawer .drawer__inner{background:#F8F5F2!important;color:#0A1128;font-family:var(--font-body-family);padding:24px!important}
   cart-drawer .drawer__header{padding:0 0 16px!important;border-block-end:1px solid #DDD8D0}
-  cart-drawer .drawer__heading{font-family:var(--font-heading-family)!important;font-size:2.8rem!important;line-height:1.4!important;font-weight:600!important;color:#111!important}
+  cart-drawer .drawer__heading{font-family:var(--font-heading-family)!important;font-size:2.8rem!important;line-height:1.4!important;font-weight:600!important;color:#111!important;text-transform:capitalize}
   cart-drawer .cart-drawer__item-count{font-size:1.4rem;color:#111}
   cart-drawer .drawer__close{color:#111}
   cart-drawer .cart-drawer__message{background:#F5F5F5;padding:10px 12px;font-size:1.4rem;color:#333}
@@ -62,7 +62,7 @@
   cart-drawer .cart-item__price{font-size:1.4rem;font-weight:600;color:#111}
   cart-drawer .cart-item__remove{font-size:1.2rem;color:#6B6B6B;text-decoration:underline}
   cart-drawer .cart-drawer__footer{background:transparent!important;padding:16px 0!important}
-  cart-drawer .cart-drawer__subtotal,.cart-drawer .totals{display:flex;align-items:baseline;justify-content:space-between;gap:16px;width:100%;font-size:1.6rem;line-height:2.6rem;color:#333}
+  cart-drawer .cart-drawer__subtotal,.cart-drawer .totals{display:flex;align-items:baseline;justify-content:space-between;gap:16px;width:100%;font-size:1.6rem;line-height:2.6rem;color:#111;margin-block-end:12px}
   cart-drawer .totals__total{font-family:var(--font-heading-family);font-size:2rem;font-weight:600;color:#111;margin:0}
   cart-drawer .totals__total-value{font-family:var(--font-heading-family);font-size:2rem;font-weight:600;color:#111;margin:0}
   cart-drawer .cart-drawer__shipping-card{background:transparent;border:0;margin:0;padding:0}
@@ -81,6 +81,8 @@
   cart-drawer .cart-drawer__empty-content a.button{background:#A4161A;color:#F8F5F2;border-radius:2px}
   cart-drawer .cart-drawer__empty-content{display:flex;flex-direction:column;align-items:center;gap:14px}
 
+  cart-drawer .cart-drawer__recommendations,cart-drawer #Details-CartDrawer,cart-drawer .cart-drawer__shipping-card,cart-drawer .tax-note{display:none!important}
+  cart-drawer .cart-drawer__payments{margin-block-start:12px;font-size:1.2rem;color:#43485C;white-space:pre-wrap;text-align:center}
   cart-drawer .cart-drawer__warnings{padding-block:120px 0}
   cart-drawer .pc-cart-empty__icon{display:flex;justify-content:center;color:#111}
   cart-drawer .pc-cart-empty__text{margin:0;font-size:1.6rem;color:#6B6B6B}
@@ -138,7 +140,7 @@
       {%- endif -%}
       <div class="drawer__header">
         <div>
-          <h2 class="drawer__heading">{{ 'sections.cart.title' | t }}</h2>
+                <h2 class="drawer__heading">{{ 'sections.cart.title' | t }} ({{ cart.item_count }})</h2>
           <span class="cart-drawer__item-count">{{ 'sections.pc_cart.item_count' | t: count: cart.item_count }}</span>
         </div>
         <button
@@ -599,8 +601,13 @@
             <span class="cart-drawer__subtotal-value">{{ cart.items_subtotal_price | money }}</span>
           </div>
 
+          <div class="cart-drawer__subtotal">
+            <span class="cart-drawer__subtotal-label">{{ 'sections.pc_cart.delivery' | t }}</span>
+            <span class="cart-drawer__subtotal-value">{{ 'sections.pc_cart.free' | t }}</span>
+          </div>
+
           <div class="totals" role="status">
-            <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2>
+            <h2 class="totals__total">{{ 'sections.pc_cart.total' | t }}</h2>
             <p class="totals__total-value">{{ cart.total_price | money_with_currency }}</p>
           </div>
 
@@ -674,11 +681,12 @@
               disabled
             {% endif %}
           >
-            {{ 'sections.cart.checkout' | t }}
+            {{ 'sections.pc_cart.checkout' | t }}
           </button>
           <a href="{{ routes.cart_url }}" class="cart-drawer__view-cart">
             {{ 'sections.pc_cart.view_bag' | t }}
           </a>
+          <div class="cart-drawer__payments">{{ 'sections.pc_cart.payments' | t }}</div>
         </div>
       </div>
     </div>
