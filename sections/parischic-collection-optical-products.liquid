@@ -597,7 +597,7 @@
   .pc-card__price { margin: 0; font-size: 1.4rem; font-weight: 600; color: #0A1128; }
 {%- endstyle -%}
 
-{% unless collection.handle == 'ann-valentin' %}
+{% unless collection.handle == 'ann-valentin' or collection.handle == 'bali' or collection.handle == 'izipizi' or collection.handle == 'lepetit-lunetier' or collection.handle == 'lesca' %}
 {%- liquid
   assign active_count = 0
   for filter in collection.filters

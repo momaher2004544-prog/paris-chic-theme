@@ -1,10 +1,59 @@
-{% comment %}Phase 4 designer page — rendered on brand collections without admin template suffix{% endcomment %}
-{%- if collection.handle == 'ann-valentin' -%}
-  {%- liquid
-    assign brand = 'Anne et Valentin'
-    assign hero_src = 'figma-designer-anne-et-valentin.png' | asset_url
-    assign sort_by = collection.sort_by | default: collection.default_sort_by
-  -%}
+{% comment %}Phase 4 designer pages — all brands, driven by existing brand collection settings{% endcomment %}
+{%- assign brand = blank -%}
+{%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+{%- case collection.handle -%}
+      {%- when 'ann-valentin' -%}
+          {%- assign brand = 'Anne et Valentin' -%}
+          {%- assign city = 'TOULOUSE · FRANCE' -%}
+          {%- assign hero_asset = 'brand-anne.jpg' -%}
+          {%- assign story = "<p>Born from the vision of two opticians in Toulouse, France, Anne & Valentin began with a desire to create distinctive glasses for their friends. Their idea was simple: eyewear should express who you are, not disguise it.</p>" -%}
+          {%- assign story_full = "<p>That philosophy continues through collections shaped by expressive lines, thoughtful colour combinations and a strong sense of individuality. The brand works closely with its manufacturing partners, including long-standing factories in France's Jura region, to bring its designs to life.</p>" -%}
+          {%- assign quote = "<p>“Anne & Valentin stood out to us for its confident use of shape and colour, and its belief that personal style should never feel like a uniform.”</p>" -%}
+          {%- assign founded = '1980' -%}
+          {%- assign from_city = 'Toulouse, France' -%}
+          {%- assign known_for = 'Expressive shapes & colour' -%}
+      {%- when 'bali' -%}
+          {%- assign brand = 'BALI Eyewear' -%}
+          {%- assign city = 'PARIS · FRANCE' -%}
+          {%- assign hero_asset = 'brand-bali.jpg' -%}
+          {%- assign story = "<p>BALI Eyewear is an independent French brand born in Paris, inspired by the freedom of travel, vibrant colours and the feeling of discovering somewhere new. The name BALI reflects those lasting travel memories and the sense of openness that inspires the brand's creative vision.</p>" -%}
+          {%- assign story_full = "<p>Designed in Paris, its collections bring together clean lines, contemporary shapes and a balance between simplicity and character. The brand also places importance on carefully selected materials, durability and a more considered approach to creating eyewear. The result is a design language that feels relaxed yet distinctive.</p>" -%}
+          {%- assign quote = "<p>We chose BALI Eyewear for its effortless balance of simplicity and individuality. We appreciate designs that feel modern and considered without trying too hard, and BALI captures that spirit beautifully. Its frames bring a subtle sense of adventure to everyday eyewear.</p>" -%}
+          {%- assign founded = '' -%}
+          {%- assign from_city = 'Paris, France' -%}
+          {%- assign known_for = 'Clean lines & colour' -%}
+      {%- when 'izipizi' -%}
+          {%- assign brand = 'IZIPIZI' -%}
+          {%- assign city = 'PARIS · FRANCE' -%}
+          {%- assign hero_asset = 'brand-izipizi.jpg' -%}
+          {%- assign story = "<p>Founded in Paris in 2010 by three friends, IZIPIZI began with a simple idea: making reading glasses easy to find in everyday places. Two years later, the founders gave the concept a fresh direction, bringing fashion and lifestyle into the world of reading eyewear.</p>" -%}
+          {%- assign story_full = "<p>Today, IZIPIZI designs eyewear in Paris for the whole family, from reading and screen glasses to sunglasses, children's and sports eyewear. Its approach combines practical design with playful colours and easy-to-wear shapes. The brand has been a Certified B Corporation since 2023.</p>" -%}
+          {%- assign quote = "<p>We chose IZIPIZI because thoughtful design can be practical, expressive and enjoyable all at once. Its playful approach to colour, distinctive shapes and everyday functionality brings a fresh perspective to eyewear.</p>" -%}
+          {%- assign founded = '2010' -%}
+          {%- assign from_city = 'Paris, France' -%}
+          {%- assign known_for = 'Playful colour' -%}
+      {%- when 'lepetit-lunetier' -%}
+          {%- assign brand = 'Le Petit Lunetier' -%}
+          {%- assign city = 'PARIS · FRANCE' -%}
+          {%- assign hero_asset = 'brand-le-petit.webp' -%}
+          {%- assign story = "<p>Founded in 2015, Le Petit Lunetier began with a question: why should finding glasses you love, and seeing well, cost a fortune? Created by opticians and designers, the Paris-based brand set out to make eyewear more accessible without overlooking design, quality or the service that comes with it.</p>" -%}
+          {%- assign story_full = "<p>By designing and assembling its frames in Paris and selling directly to customers, it has built an approach that puts thoughtful design within easier reach. Its collections bring together contemporary shapes, considered materials and everyday practicality.</p>" -%}
+          {%- assign quote = "<p>We chose Le Petit Lunetier because good design should feel easy to live with. Its frames offer a considered balance of style, comfort and everyday versatility, making them a natural choice for people who want something distinctive without making it complicated.</p>" -%}
+          {%- assign founded = '2015' -%}
+          {%- assign from_city = 'Paris, France' -%}
+          {%- assign known_for = 'Everyday design' -%}
+      {%- when 'lesca' -%}
+          {%- assign brand = 'Lesca' -%}
+          {%- assign city = 'PARIS · FRANCE' -%}
+          {%- assign hero_asset = 'brand-lesca.jpg' -%}
+          {%- assign story = "<p>Since 1964, Lesca Lunetier has drawn on the traditions of European eyewear craftsmanship, with a particular connection to France and Germany. Its story is rooted in the bold design movements of the 1950s and 1960s, when eyewear began to take on a more expressive role in fashion, architecture and everyday style.</p>" -%}
+          {%- assign story_full = "<p>Known for sculptural acetate, generous proportions and distinctive shapes, Lesca works with skilled artisans in smaller workshops and factories rather than relying on mass-production methods. Today, the next generation continues this story, bringing historic designs into conversation with new ideas.</p>" -%}
+          {%- assign quote = "<p>We chose Lesca for its strong sense of identity and its appreciation for design that stands the test of time. We love the way Lesca brings together heritage, material and bold proportions to create eyewear with real presence.</p>" -%}
+          {%- assign founded = '1964' -%}
+          {%- assign from_city = 'Paris, France' -%}
+          {%- assign known_for = 'Sculptural acetate' -%}
+{%- endcase -%}
+{%- if brand != blank -%}
   <style>
     .pc-brand{background:#F8F5F2;color:#0A1128;font-family:var(--font-body-family)}
     .pc-brand__wrap{max-width:1440px;margin-inline:auto;padding-inline:clamp(16px,8.3vw,120px)}
@@ -52,6 +101,7 @@
       .pc-brand__products,.pc-brand__more-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
     }
   </style>
+
   <section class="pc-brand">
     <div class="pc-brand__wrap">
       <nav class="pc-brand__crumb" aria-label="{{ 'sections.designer.breadcrumb_label' | t }}">
@@ -61,28 +111,30 @@
       </nav>
       <div class="pc-brand__hero-grid">
         <div>
-          <div class="pc-brand__media"><img src="{{ hero_src }}" width="1124" height="900" loading="eager" fetchpriority="high" alt="{{ brand | escape }}"></div>
-          <div class="pc-brand__dots" aria-hidden="true">● &nbsp; ○ &nbsp; ○</div>
+          <div class="pc-brand__media"><img src="{{ hero_asset | asset_url }}" width="1124" height="900" loading="eager" fetchpriority="high" alt="{{ brand | escape }}"></div>
+          <div class="pc-brand__dots" aria-hidden="true">&#9679; &nbsp; &#9675; &nbsp; &#9675;</div>
         </div>
         <div class="pc-brand__body">
           <div>
-            <p class="pc-brand__eyebrow">TOULOUSE · FRANCE</p>
+            <p class="pc-brand__eyebrow">{{ city }}</p>
             <h1 class="pc-brand__title">{{ brand }}</h1>
           </div>
           <div class="pc-brand__story">
-            <p>Born from the vision of two opticians in Toulouse, France, Anne &amp; Valentin began with a desire to create distinctive glasses for their friends. Their idea was simple: eyewear should express who you are, not disguise it.</p>
-            <details class="pc-brand__readmore"><summary>{{ 'sections.designer.read_more' | t }}</summary><div>That philosophy continues through collections shaped by expressive lines, thoughtful colour combinations and a strong sense of individuality.</div></details>
+            {{ story }}
+            {%- if story_full != blank -%}
+              <details class="pc-brand__readmore"><summary>{{ 'sections.designer.read_more' | t }}</summary><div>{{ story_full }}</div></details>
+            {%- endif -%}
           </div>
           <div class="pc-brand__quote">
             <p class="pc-brand__quote-label">{{ 'sections.designer.quote_label' | t }}</p>
-            <p>“Anne &amp; Valentin stood out to us for its confident use of shape and colour, and its belief that personal style should never feel like a uniform.”</p>
+            {{ quote }}
           </div>
           <div class="pc-brand__facts">
-            <div><p class="pc-brand__fact-label">{{ 'sections.designer.founded' | t }}</p><p class="pc-brand__fact-value">1980</p></div>
-            <div><p class="pc-brand__fact-label">{{ 'sections.designer.from' | t }}</p><p class="pc-brand__fact-value">Toulouse, France</p></div>
-            <div><p class="pc-brand__fact-label">{{ 'sections.designer.known_for' | t }}</p><p class="pc-brand__fact-value">Expressive shapes &amp; colour</p></div>
+            <div><p class="pc-brand__fact-label">{{ 'sections.designer.founded' | t }}</p><p class="pc-brand__fact-value">{%- if founded != blank -%}{{ founded }}{%- else -%}{{ 'sections.designer.empty_value' | t }}{%- endif -%}</p></div>
+            <div><p class="pc-brand__fact-label">{{ 'sections.designer.from' | t }}</p><p class="pc-brand__fact-value">{{ from_city }}</p></div>
+            <div><p class="pc-brand__fact-label">{{ 'sections.designer.known_for' | t }}</p><p class="pc-brand__fact-value">{{ known_for }}</p></div>
           </div>
-          <a class="pc-brand__cta" href="{{ collection.url }}"><span>{{ 'sections.designer.shop_frames' | t }}</span><span aria-hidden="true">→</span></a>
+          <a class="pc-brand__cta" href="{{ collection.url }}"><span>{{ 'sections.designer.shop_frames' | t }}</span><span aria-hidden="true">&#8594;</span></a>
         </div>
       </div>
 
@@ -111,22 +163,13 @@
       <div class="pc-brand__more">
         <div class="pc-brand__more-head">
           <h2>{{ 'sections.designer.more_designers' | t }}</h2>
-          <a href="{{ routes.all_products_collection_url }}">{{ 'sections.designer.all_designers' | t }} →</a>
+          <a href="{{ routes.all_products_collection_url }}">{{ 'sections.designer.all_designers' | t }} &#8594;</a>
         </div>
         <div class="pc-brand__more-grid">
-          {%- assign cards = 'bali,izipizi,le-petit-lunetier,lesca' | split: ',' -%}
-          {%- for handle in cards -%}
-            {%- case handle -%}
-              {%- when 'bali' -%}{%- assign card_name = 'Bali Eyewear' -%}{%- assign card_asset = 'figma-designer-bali.png' -%}
-              {%- when 'izipizi' -%}{%- assign card_name = 'izipizi' -%}{%- assign card_asset = 'figma-designer-izipizi-381087.png' -%}
-              {%- when 'le-petit-lunetier' -%}{%- assign card_name = 'Le Petit Lunetier' -%}{%- assign card_asset = 'figma-designer-le-petit-lunetier.png' -%}
-              {%- when 'lesca' -%}{%- assign card_name = 'Lesca' -%}{%- assign card_asset = 'figma-designer-lesca.png' -%}
-            {%- endcase -%}
-            <a class="pc-brand__more-card" href="{{ routes.collections_url }}/{{ handle }}">
-              <img src="{{ card_asset | asset_url }}" width="1124" height="900" loading="lazy" alt="{{ card_name | escape }}">
-              <p>{{ card_name | escape }}</p>
-            </a>
-          {%- endfor -%}
+      <a class="pc-brand__more-card" href="{{ routes.collections_url }}/bali"><img src="{{ 'brand-bali.jpg' | asset_url }}" width="1124" height="900" loading="lazy" alt="Bali Eyewear"><p>Bali Eyewear</p></a>
+      <a class="pc-brand__more-card" href="{{ routes.collections_url }}/izipizi"><img src="{{ 'brand-izipizi.jpg' | asset_url }}" width="1124" height="900" loading="lazy" alt="izipizi"><p>izipizi</p></a>
+      <a class="pc-brand__more-card" href="{{ routes.collections_url }}/lepetit-lunetier"><img src="{{ 'brand-le-petit.webp' | asset_url }}" width="1124" height="900" loading="lazy" alt="Le Petit Lunetier"><p>Le Petit Lunetier</p></a>
+      <a class="pc-brand__more-card" href="{{ routes.collections_url }}/lesca"><img src="{{ 'brand-lesca.jpg' | asset_url }}" width="1124" height="900" loading="lazy" alt="Lesca"><p>Lesca</p></a>
         </div>
       </div>
     </div>

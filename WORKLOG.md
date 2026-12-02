@@ -90,3 +90,9 @@
 - FILES: sections/pc-brand-page.liquid, locales/en.default.json, locales/ar.json
 - VERIFIED: /collections/ann-valentin HTML has 0 Liquid errors; hero two-column layout, 1980/Toulouse facts, 4 designer cards with correct alt text and valid image URLs.
 - NOTES: Leftover harmless symlink in Brave app bundle could not be removed (permission denied); remove manually if desired.
+
+### 2026-12-01 23:30 — Designer pages for all 5 brands
+- DID: Rewrote sections/pc-brand-page.liquid with a case on collection.handle covering ann-valentin, bali, izipizi, lepetit-lunetier, lesca; reused existing brand story/quote/facts from the brand collection templates; copied 5 hero images from /Users/momaher/Downloads/price/assetsNEW/images/<brand> into assets/brand-*. Guarded the generic collection sections off for all brand handles. Fixed lepetit handle to the store's real handle "lepetit-lunetier".
+- FILES: sections/pc-brand-page.liquid, sections/parischic-collection-optical-head.liquid, sections/parischic-collection-optical-products.liquid, assets/brand-{anne,bali,izipizi,le-petit,lesca}.*
+- VERIFIED: All 5 /collections/<handle> pages return 200 with 0 Liquid errors; correct brand H1 and hero asset on each (checked via preview HTML).
+- NOTES: lepetit-lunetier template filename in repo does not match the store handle; default collection.json now drives all brand pages via the case block, so no Admin template suffix is needed.
