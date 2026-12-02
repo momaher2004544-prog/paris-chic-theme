@@ -19,8 +19,11 @@
   .pc-cart__variant{font-size:1.2rem;line-height:1.8rem;color:#43485C}
   .pc-cart__price{font-size:1.4rem;line-height:2.1rem;font-weight:600}
   .pc-cart__actions{display:flex;align-items:center;gap:16px;margin-block-start:4px}
-  .pc-cart__qty{width:64px;height:32px;padding:0 8px;border:1px solid #DDD8D0;border-radius:2px;background:#fff;font-family:inherit;font-size:1.4rem}
-  .pc-cart__remove{font-size:1.2rem;color:#43485C;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer}
+  .pc-cart__qty-wrap{display:flex;align-items:center;width:84px;height:32px;border:1px solid #DDD8D0;border-radius:2px;background:#fff}
+  .pc-cart__qty-btn{width:26px;height:30px;border:0;background:transparent;font-family:inherit;font-size:1.6rem;line-height:1;color:#0A1128;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+  .pc-cart__qty{flex:1 1 auto;width:32px;min-width:0;height:30px;border:0;background:transparent;text-align:center;font-family:inherit;font-size:1.4rem;-moz-appearance:textfield}
+  .pc-cart__qty::-webkit-outer-spin-button,.pc-cart__qty::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .pc-cart__remove{font-size:1.2rem;color:#0A1128;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;cursor:pointer}
   .pc-cart__continue{display:inline-block;margin-block-start:24px;font-size:1.4rem;font-weight:600;color:#0A1128;text-decoration:underline;text-underline-offset:3px}
   .pc-cart__summary{background:#EFEAE4;border-radius:8px;padding:24px 28px}
   .pc-cart__summary h2{margin:0 0 24px;font-family:var(--font-heading-family);font-size:2.8rem;line-height:1.4;font-weight:600}
@@ -87,7 +90,11 @@
                   <form action="{{ routes.cart_url }}" method="post">
                     <input type="hidden" name="form_type" value="update">
                     <input type="hidden" name="utf8" value="✓">
-                    <input class="pc-cart__qty" type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="{{ 'products.product.quantity.label' | t }}">
+                    <div class="pc-cart__qty-wrap">
+                      <button type="button" class="pc-cart__qty-btn" data-step="-1" aria-label="Decrease quantity">−</button>
+                      <input class="pc-cart__qty" type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="{{ 'products.product.quantity.label' | t }}">
+                      <button type="button" class="pc-cart__qty-btn" data-step="1" aria-label="Increase quantity">+</button>
+                    </div>
                     <button type="submit" class="pc-cart__remove" hidden>{{ 'sections.pc_cart.update' | t }}</button>
                   </form>
                   <a class="pc-cart__remove" href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0">{{ 'sections.pc_cart.remove' | t }}</a>
@@ -136,5 +143,13 @@
 <script>
   document.querySelectorAll('.pc-cart__qty').forEach(function(input){
     input.addEventListener('change',function(){ input.form.requestSubmit(); });
+  });
+  document.querySelectorAll('.pc-cart__qty-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var input = btn.parentElement.querySelector('.pc-cart__qty');
+      var next = Math.max(0, parseInt(input.value, 10) + parseInt(btn.dataset.step, 10));
+      input.value = next;
+      input.form.requestSubmit();
+    });
   });
 </script>
