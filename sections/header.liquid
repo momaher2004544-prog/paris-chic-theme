@@ -343,6 +343,16 @@
       margin-left: 37px;
     }
   }
+  @media screen and (min-width: 750px) {
+    .header .list-menu--inline { flex-wrap: nowrap !important; }
+    .header__menu-item { white-space: nowrap; }
+  }
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .header--middle-left { grid-template-areas: 'heading navigation icons' !important; grid-template-columns: auto 1fr auto !important; column-gap: 12px !important; }
+    .header.header--middle-left .header__inline-menu { margin-left: 0 !important; justify-self: start; }
+    .header__menu-item { padding: 0.6rem 0.7rem !important; font-size: 1.3rem !important; }
+    .header__heading-logo-wrapper img { max-height: 44px; }
+  }
   @media screen and (max-width: 989px) {
     .header-lang-bar {
       display: inline-flex;

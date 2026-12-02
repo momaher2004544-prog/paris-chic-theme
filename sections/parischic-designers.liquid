@@ -112,6 +112,10 @@
   }
   #sp-designers-{{ section.id }} .sp-ds__arrow:hover { background: #0A1128; color: #F8F5F2; }
   #sp-designers-{{ section.id }} .sp-ds__arrow svg { width: 18px; height: 18px; }
+  @media (min-width: 750px) and (max-width: 1199px) {
+    #sp-designers-{{ section.id }} .sp-ds__track { gap: 12px; overflow-x: visible; }
+    #sp-designers-{{ section.id }} .sp-ds__card { flex: 1 1 calc((100% - 48px) / 5); width: auto; height: 240px; }
+  }
   @media (max-width: 749px) {
     #sp-designers-{{ section.id }} .sp-ds__arrows { display: none; }
     #sp-designers-{{ section.id }} .sp-ds__inner { padding: 0 16px; margin-left: 0; }
