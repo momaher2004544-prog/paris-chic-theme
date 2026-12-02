@@ -823,11 +823,14 @@
       var trigger = event.target.closest('[data-pc-open-filters]');
       if (trigger) {
         event.preventDefault();
+        if (panel.parentNode !== document.body) document.body.appendChild(panel);
         panel.hidden = false;
+        document.body.style.overflow = 'hidden';
         return;
       }
       if (event.target.closest('[data-pc-close-filters]')) {
         panel.hidden = true;
+        document.body.style.overflow = '';
         return;
       }
       var chip = event.target.closest('.pc-mock-filters__chip, .pc-mock-filters__shape');
@@ -839,6 +842,7 @@
       if (event.target.closest('.pc-mock-filters__apply')) {
         applyFilters();
         panel.hidden = true;
+        document.body.style.overflow = '';
       }
     });
 
