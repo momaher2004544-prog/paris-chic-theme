@@ -585,6 +585,14 @@
     color: #FFFFFF;
     cursor: pointer;
   }
+  .pc-mock-filters[hidden] { display: none !important; }
+  .pc-mock-filters__panel { background: #FBF7F2; }
+  .pc-mock-filters__header { background: #FBF7F2; align-items: flex-start; }
+  .pc-mock-filters__count { display: block; margin-top: 4px; font-size: 1.2rem; font-weight: 400; color: #43485C; }
+  .pc-mock-filters__summary { font-size: 1.4rem; font-weight: 600; }
+  .pc-mock-filters__chip--active { background: #A4161A; border-color: #A4161A; color: #FFFFFF; }
+  .pc-mock-filters__range { width: 100%; accent-color: #A4161A; margin: 0 0 12px; }
+  .pc-mock-filters__apply { letter-spacing: 0.02em; }
   .pc-card { display: flex; flex-direction: column; gap: 4px; }
   .pc-card__media { position: relative; aspect-ratio: 282 / 360; background: #EFEAE4; border-radius: 2px; overflow: hidden; }
   .pc-card__media img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; display: block; padding: 12px; box-sizing: border-box; }
@@ -709,13 +717,124 @@
   </div>
 {%- endpaginate -%}
 
+<div class="pc-mock-filters" id="pc-mock-filters" hidden>
+  <div class="pc-mock-filters__overlay" data-pc-close-filters></div>
+  <div class="pc-mock-filters__panel" role="dialog" aria-modal="true" aria-label="Filters">
+    <div class="pc-mock-filters__header">
+      <div>
+        <span>Filters</span>
+        <span class="pc-mock-filters__count">{{ collection.products_count }} products</span>
+      </div>
+      <button type="button" class="pc-mock-filters__close" data-pc-close-filters aria-label="Close filters">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+
+    <div class="pc-mock-filters__body">
+      <details class="pc-mock-filters__group" open>
+        <summary class="pc-mock-filters__summary">Designer <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 6L8 10l4.5-4"/></svg></summary>
+        <div class="pc-mock-filters__content">
+          <div class="pc-mock-filters__chips">
+            <button type="button" class="pc-mock-filters__chip pc-mock-filters__chip--active">Anne et Valentin</button>
+            <button type="button" class="pc-mock-filters__chip">Bali Eyewear</button>
+            <button type="button" class="pc-mock-filters__chip">izipizi</button>
+            <button type="button" class="pc-mock-filters__chip">Le Petit Lunetier</button>
+            <button type="button" class="pc-mock-filters__chip">Lesca</button>
+          </div>
+        </div>
+      </details>
+
+      <details class="pc-mock-filters__group" open>
+        <summary class="pc-mock-filters__summary">Shape <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 6L8 10l4.5-4"/></svg></summary>
+        <div class="pc-mock-filters__content">
+          <div class="pc-mock-filters__shapes">
+            <button type="button" class="pc-mock-filters__shape"><svg viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="5"/><circle cx="22" cy="8" r="5"/><path d="M13 8h4"/></svg><span>Round</span></button>
+            <button type="button" class="pc-mock-filters__shape"><svg viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="11" height="10" rx="2"/><rect x="17" y="3" width="11" height="10" rx="2"/><path d="M13 8h4"/></svg><span>Square</span></button>
+            <button type="button" class="pc-mock-filters__shape"><svg viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 11c3-7 8-8 11-3 3-5 8-4 11 3"/><path d="M14 8h2"/></svg><span>Cat-eye</span></button>
+            <button type="button" class="pc-mock-filters__shape"><svg viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 11h26M5 11c1-5 6-6 8-1M25 11c-1-5-6-6-8-1"/><path d="M13 8h4"/></svg><span>Aviator</span></button>
+            <button type="button" class="pc-mock-filters__shape"><svg viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="8" cy="8" rx="5" ry="4"/><ellipse cx="22" cy="8" rx="5" ry="4"/><path d="M13 8h4"/></svg><span>Oval</span></button>
+            <button type="button" class="pc-mock-filters__shape"><svg viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="9" height="6" rx="1"/><rect x="18" y="5" width="9" height="6" rx="1"/><path d="M12 8h6"/></svg><span>Rectangle</span></button>
+          </div>
+        </div>
+      </details>
+
+      <details class="pc-mock-filters__group" open>
+        <summary class="pc-mock-filters__summary">Colour <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 6L8 10l4.5-4"/></svg></summary>
+        <div class="pc-mock-filters__content">
+          <div class="pc-mock-filters__swatches">
+            <span class="pc-mock-filters__swatch" style="background:#2B2B2B"></span>
+            <span class="pc-mock-filters__swatch" style="background:#6E6E6E"></span>
+            <span class="pc-mock-filters__swatch" style="background:#EDE7DE"></span>
+            <span class="pc-mock-filters__swatch" style="background:#3A3A3A"></span>
+            <span class="pc-mock-filters__swatch" style="background:#B4B4B4"></span>
+          </div>
+        </div>
+      </details>
+
+      <details class="pc-mock-filters__group" open>
+        <summary class="pc-mock-filters__summary">Material <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 6L8 10l4.5-4"/></svg></summary>
+        <div class="pc-mock-filters__content">
+          <div class="pc-mock-filters__chips">
+            <button type="button" class="pc-mock-filters__chip pc-mock-filters__chip--active">Acetate</button>
+            <button type="button" class="pc-mock-filters__chip">Metal</button>
+          </div>
+        </div>
+      </details>
+
+      <details class="pc-mock-filters__group" open>
+        <summary class="pc-mock-filters__summary">Size <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 6L8 10l4.5-4"/></svg></summary>
+        <div class="pc-mock-filters__content">
+          <div class="pc-mock-filters__chips">
+            <button type="button" class="pc-mock-filters__chip pc-mock-filters__chip--active">Narrow</button>
+            <button type="button" class="pc-mock-filters__chip">Medium</button>
+            <button type="button" class="pc-mock-filters__chip">Wide</button>
+          </div>
+        </div>
+      </details>
+
+      <details class="pc-mock-filters__group" open>
+        <summary class="pc-mock-filters__summary">Price <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 6L8 10l4.5-4"/></svg></summary>
+        <div class="pc-mock-filters__content">
+          <input class="pc-mock-filters__range" type="range" min="0" max="5000" value="2500" aria-label="Price">
+          <div class="pc-mock-filters__inputs">
+            <div class="pc-mock-filters__field"><label>Min</label><input type="number" placeholder="Min"></div>
+            <div class="pc-mock-filters__field"><label>Max</label><input type="number" placeholder="Max"></div>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="pc-mock-filters__footer">
+      <button type="button" class="pc-mock-filters__clear">CLEAR ALL</button>
+      <button type="button" class="pc-mock-filters__apply">SHOW {{ collection.products_count }} FRAMES</button>
+    </div>
+  </div>
+</div>
+
 <script>
-  document.addEventListener('click', function (event) {
-    var trigger = event.target.closest('[data-pc-open-filters]');
-    if (!trigger) return;
-    var open = document.querySelector('.mobile-facets__open');
-    if (open) open.click();
-  });
+  (function () {
+    var panel = document.getElementById('pc-mock-filters');
+    if (!panel) return;
+
+    document.addEventListener('click', function (event) {
+      var trigger = event.target.closest('[data-pc-open-filters]');
+      if (trigger) {
+        event.preventDefault();
+        panel.hidden = false;
+        return;
+      }
+      if (event.target.closest('[data-pc-close-filters]')) {
+        panel.hidden = true;
+        return;
+      }
+      var chip = event.target.closest('.pc-mock-filters__chip, .pc-mock-filters__shape');
+      if (chip) chip.classList.toggle('pc-mock-filters__chip--active');
+      if (event.target.closest('.pc-mock-filters__clear')) {
+        panel.querySelectorAll('.pc-mock-filters__chip--active').forEach(function (el) { el.classList.remove('pc-mock-filters__chip--active'); });
+      }
+      if (event.target.closest('.pc-mock-filters__apply')) panel.hidden = true;
+    });
+  })();
 </script>
 
 {% endunless %}
