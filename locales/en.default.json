@@ -351,7 +351,7 @@
       "showing": "Showing {{ shown }} of {{ total }}",
       "load_more": "Load more"
     },
-      "pc_cart": {
+    "pc_cart": {
       "title": "My Cart",
       "clear_all": "Clear all",
       "continue": "Continue shopping",
@@ -372,9 +372,17 @@
       "explore": "Explore the collection",
       "related": "You may also like",
       "remove": "Remove",
-      "update": "Update"
+      "update": "Update",
+      "item_count": {
+        "one": "{{ count }} item",
+        "other": "{{ count }} items"
+      },
+      "view_bag": "View bag",
+      "added": "✓ {{ title }} was added to your Cart",
+      "meet_designers": "Meet the designers",
+      "your_cart": "Your Cart"
     },
-      "designers_list": {
+    "designers_list": {
       "breadcrumb": "Breadcrumb",
       "home": "Home",
       "title": "Our designers",

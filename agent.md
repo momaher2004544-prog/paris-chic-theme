@@ -199,3 +199,9 @@ Format:
 - FILES: sections/pc-cart.liquid (new), templates/cart.json, locales/en.default.json, locales/ar.json
 - VERIFIED: /cart and /ar/cart return 200, 0 Liquid errors; empty state renders. Attempted live add-to-cart to test item rows but store returned 422 for the test variant (catalog availability), so item row rendering not visually verified.
 - NOTES: Quantity auto-submits via vanilla JS; checkout points to /checkout; Clear all uses routes.cart_clear_url.
+
+### 2026-12-02 01:00 — Cart drawer (Figma 06) restyled
+- DID: Restyled sections/cart-drawer.liquid / snippets/cart-drawer.liquid to Figma: 460px cream panel, Your Cart (n) heading, 88px item media, qty/remove/price rows, Subtotal/Delivery/Total, rouge Checkout + outline View bag, payments caption, centered empty state with bag icon + Meet the designers + Explore the collection. Item count, Subtotal, trust lines, related title and empty copy now use EN/AR locale keys.
+- FILES: snippets/cart-drawer.liquid, locales/en.default.json, locales/ar.json
+- VERIFIED: /cart and /ar/cart return 200 with 0 Liquid errors; empty-drawer markup and Figma CSS present in rendered HTML.
+- NOTES: The transient "✓ <product> was added to your Cart" toast needs a cart-add event hook and is not implemented; checkout remains Shopify-hosted.

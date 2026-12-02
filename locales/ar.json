@@ -634,7 +634,7 @@
       "showing": "عرض {{ shown }} من {{ total }}",
       "load_more": "عرض المزيد"
     },
-      "pc_cart": {
+    "pc_cart": {
       "title": "سلة المشتريات",
       "clear_all": "مسح الكل",
       "continue": "متابعة التسوق",
@@ -655,9 +655,17 @@
       "explore": "استكشف المجموعة",
       "related": "قد يعجبك أيضاً",
       "remove": "إزالة",
-      "update": "تحديث"
+      "update": "تحديث",
+      "item_count": {
+        "one": "{{ count }} عنصر",
+        "other": "{{ count }} عناصر"
+      },
+      "view_bag": "عرض السلة",
+      "added": "✓ تمت إضافة {{ title }} إلى سلتك",
+      "meet_designers": "تعرّف على المصممين",
+      "your_cart": "سلتك"
     },
-      "designers_list": {
+    "designers_list": {
       "breadcrumb": "مسار التنقل",
       "home": "الرئيسية",
       "title": "مصممونا",
